@@ -20,6 +20,7 @@ function ensureClient() {
 export async function rpcRegister(params: {
   username: string;
   display_name: string;
+  department?: string;
   avatar_color: string;
   pin: string;
 }): Promise<ApiResult<{ token: string; expires_at: string; user: UserPublic }>> {
@@ -28,6 +29,7 @@ export async function rpcRegister(params: {
     const { data, error } = await client.rpc('twomeet_register', {
       p_username: params.username,
       p_display_name: params.display_name,
+      p_department: params.department?.trim() || null,
       p_avatar_color: params.avatar_color,
       p_pin: params.pin,
     });
@@ -86,7 +88,8 @@ export async function rpcGetMe(token: string): Promise<ApiResult<UserPublic>> {
 export async function rpcUpdateProfile(
   token: string,
   display_name: string,
-  avatar_color: string
+  avatar_color: string,
+  department?: string
 ): Promise<ApiResult<UserPublic>> {
   try {
     const client = ensureClient();
@@ -94,6 +97,7 @@ export async function rpcUpdateProfile(
       p_token: token,
       p_display_name: display_name,
       p_avatar_color: avatar_color,
+      p_department: department?.trim() || null,
     });
     if (error) return { ok: false, error: 'NETWORK_ERROR' };
     if (!data?.ok) return { ok: false, error: data?.error || 'GENERIC' };

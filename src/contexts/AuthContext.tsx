@@ -18,10 +18,15 @@ interface AuthContextValue {
   register: (payload: {
     username: string;
     display_name: string;
+    department?: string;
     avatar_color: string;
     pin: string;
   }) => Promise<ApiResult<UserPublic>>;
-  updateProfile: (display_name: string, avatar_color: string) => Promise<ApiResult<UserPublic>>;
+  updateProfile: (
+    display_name: string,
+    avatar_color: string,
+    department?: string
+  ) => Promise<ApiResult<UserPublic>>;
   logout: () => Promise<void>;
 }
 
@@ -116,6 +121,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     async (payload: {
       username: string;
       display_name: string;
+      department?: string;
       avatar_color: string;
       pin: string;
     }): Promise<ApiResult<UserPublic>> => {
@@ -132,9 +138,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   );
 
   const updateProfile = useCallback(
-    async (display_name: string, avatar_color: string): Promise<ApiResult<UserPublic>> => {
+    async (
+      display_name: string,
+      avatar_color: string,
+      department?: string
+    ): Promise<ApiResult<UserPublic>> => {
       if (!token) return { ok: false, error: 'UNAUTHORIZED' };
-      const res = await rpcUpdateProfile(token, display_name, avatar_color);
+      const res = await rpcUpdateProfile(token, display_name, avatar_color, department);
       if (res.ok && res.data) {
         setUser(res.data);
         const stored = readStoredSession();

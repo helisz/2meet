@@ -2,6 +2,7 @@ export interface UserPublic {
   id: string;
   username: string;
   display_name: string;
+  department?: string | null;
   avatar_color: string;
   created_at?: string;
 }

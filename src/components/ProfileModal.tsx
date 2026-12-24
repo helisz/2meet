@@ -23,6 +23,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
   const { t } = useTranslation();
   const { user, updateProfile } = useAuth();
   const [displayName, setDisplayName] = useState(user?.display_name ?? '');
+  const [department, setDepartment] = useState(user?.department ?? '');
   const [color, setColor] = useState(user?.avatar_color ?? '#007B69');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -30,6 +31,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
   useEffect(() => {
     if (isOpen && user) {
       setDisplayName(user.display_name);
+      setDepartment(user.department ?? '');
       setColor(user.avatar_color);
       setError(null);
     }
@@ -38,8 +40,13 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
   const handleSave = async () => {
     setError(null);
     const trimmed = displayName.trim();
+    const trimmedDept = department.trim();
     if (!trimmed || trimmed.length > 40) {
       setError(t('auth.errors.INVALID_DISPLAY_NAME'));
+      return;
+    }
+    if (trimmedDept.length > 60) {
+      setError(t('auth.errors.INVALID_DEPARTMENT'));
       return;
     }
     if (!/^#[0-9A-Fa-f]{6}$/.test(color)) {
@@ -48,7 +55,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
     }
 
     setSaving(true);
-    const res = await updateProfile(trimmed, color);
+    const res = await updateProfile(trimmed, color, trimmedDept || undefined);
     setSaving(false);
 
     if (res.ok) {
@@ -65,9 +72,9 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
       onClose={onClose}
       placement="center"
       classNames={{
-        base: 'bg-surface border border-line rounded-none',
-        header: 'border-b border-line/70',
-        footer: 'border-t border-line/70',
+        base: 'bg-surface border border-ink rounded-none',
+        header: 'border-b border-ink/40',
+        footer: 'border-t border-ink/40',
       }}
     >
       <ModalContent>
@@ -75,45 +82,82 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
           {t('auth.profileTitle')}
         </ModalHeader>
         <ModalBody className="py-5 space-y-5">
-          <div className="flex items-center gap-4 p-3 rounded-none bg-subtle/70 border border-line/70">
+          <div className="flex items-center gap-4 p-3 border border-ink bg-subtle/70">
             <UserAvatar name={displayName || user?.username || '?'} color={color} size="lg" />
-            <div>
-              <p className="font-medium text-ink">{displayName || user?.display_name}</p>
-              <p className="text-xs text-ink-muted">@{user?.username}</p>
+            <div className="min-w-0">
+              <p className="font-medium text-ink truncate">{displayName || user?.display_name}</p>
+              <p className="font-mono text-xs text-ink-muted truncate">@{user?.username}</p>
+              {department.trim() && (
+                <p className="text-xs text-emerald-600 font-medium truncate">{department.trim()}</p>
+              )}
             </div>
           </div>
 
-          <Input
-            label={t('auth.displayName')}
-            value={displayName}
-            onValueChange={setDisplayName}
-            maxLength={40}
-            variant="bordered"
-            classNames={{
-              inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-none',
-            }}
-          />
+          <div className="space-y-1.5">
+            <label htmlFor="profile-display-name" className="block text-sm font-medium text-ink">
+              {t('auth.displayName')} <span className="text-signal">*</span>
+            </label>
+            <Input
+              id="profile-display-name"
+              aria-label={t('auth.displayName')}
+              value={displayName}
+              onValueChange={setDisplayName}
+              maxLength={40}
+              variant="bordered"
+              classNames={{
+                inputWrapper: 'bg-surface border border-ink rounded-none h-10 shadow-none',
+              }}
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label
+              htmlFor="profile-department"
+              className="flex items-center justify-between text-sm font-medium text-ink"
+            >
+              <span>{t('auth.department')}</span>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+                {t('auth.optional')}
+              </span>
+            </label>
+            <Input
+              id="profile-department"
+              aria-label={t('auth.department')}
+              placeholder={t('auth.departmentPlaceholder')}
+              value={department}
+              onValueChange={setDepartment}
+              maxLength={60}
+              variant="bordered"
+              classNames={{
+                inputWrapper: 'bg-surface border border-ink rounded-none h-10 shadow-none',
+              }}
+            />
+          </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-medium text-ink-secondary">
+            <label className="block text-sm font-medium text-ink">
               {t('auth.avatarColor')}
             </label>
-            <ColorPicker value={color} onChange={setColor} />
+            <div className="p-3 border border-ink bg-subtle/40">
+              <ColorPicker value={color} onChange={setColor} />
+            </div>
           </div>
 
           {error && (
-            <p className="text-sm text-danger bg-danger/10 px-3 py-2 rounded-none">{error}</p>
+            <p className="text-sm text-signal bg-signal-50 border border-signal px-3 py-2">
+              {error}
+            </p>
           )}
         </ModalBody>
         <ModalFooter>
-          <Button variant="flat" onPress={onClose} className="rounded-none">
+          <Button variant="flat" onPress={onClose} className="rounded-none border border-ink/40">
             {t('detail.cancel')}
           </Button>
           <Button
             color="primary"
             isLoading={saving}
             onPress={handleSave}
-            className="rounded-none font-medium"
+            className="rounded-none font-medium border border-ink"
           >
             {t('auth.saveProfile')}
           </Button>

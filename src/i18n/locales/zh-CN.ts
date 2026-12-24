@@ -39,6 +39,9 @@ const zhCN = {
     usernameHint: '3–24 位小写字母、数字、点号、下划线或连字符',
     displayName: '显示名称',
     displayNamePlaceholder: '例如 Alex Chen',
+    department: '部门 / 团队',
+    departmentPlaceholder: '例如 Product / Engineering',
+    optional: '选填',
     avatarColor: '头像颜色',
     customHex: '自定义 Hex',
     pin: '4 位数字 PIN',
@@ -52,6 +55,7 @@ const zhCN = {
     errors: {
       INVALID_USERNAME: '用户名需为 3–24 位小写字母、数字或 _ . -',
       INVALID_DISPLAY_NAME: '请输入 1–40 个字符的显示名称',
+      INVALID_DEPARTMENT: '部门 / 团队名称不能超过 60 个字符',
       INVALID_COLOR: '请输入有效的 6 位十六进制颜色值（如 #007B69）',
       INVALID_PIN: 'PIN 必须是 4 位纯数字',
       USERNAME_EXISTS: '该用户名已被使用，请换一个或直接登录',

@@ -39,6 +39,9 @@ const en = {
     usernameHint: '3–24 lowercase letters, numbers, dot, underscore, or hyphen',
     displayName: 'Display name',
     displayNamePlaceholder: 'e.g. Alex Chen',
+    department: 'Department / Team',
+    departmentPlaceholder: 'e.g. Product / Engineering',
+    optional: 'Optional',
     avatarColor: 'Avatar color',
     customHex: 'Custom hex',
     pin: '4-digit PIN',
@@ -52,6 +55,7 @@ const en = {
     errors: {
       INVALID_USERNAME: 'Username must be 3–24 lowercase letters, numbers, or _ . -',
       INVALID_DISPLAY_NAME: 'Display name must be 1–40 characters',
+      INVALID_DEPARTMENT: 'Department / team must be 60 characters or fewer',
       INVALID_COLOR: 'Enter a valid 6-digit hex color (e.g. #007B69)',
       INVALID_PIN: 'PIN must be exactly 4 digits',
       USERNAME_EXISTS: 'Username is already taken. Try signing in instead.',
