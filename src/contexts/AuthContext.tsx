@@ -75,32 +75,30 @@ function writeStoredSession(session: StoredSession | null) {
 }
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<UserPublic | null>(null);
-  const [token, setToken] = useState<string | null>(null);
-  const [initializing, setInitializing] = useState(true);
+  const [initialSession] = useState<StoredSession | null>(() => readStoredSession());
+  const [user, setUser] = useState<UserPublic | null>(() => initialSession?.user ?? null);
+  const [token, setToken] = useState<string | null>(() => initialSession?.token ?? null);
+  const [initializing, setInitializing] = useState<boolean>(
+    () => Boolean(initialSession && isSupabaseConfigured)
+  );
 
   useEffect(() => {
     let active = true;
-    const stored = readStoredSession();
-    if (!stored) {
+    if (!initialSession) {
       setInitializing(false);
       return;
     }
-
-    // Optimistically restore session immediately so UI stays snappy
-    setToken(stored.token);
-    setUser(stored.user);
 
     if (!isSupabaseConfigured) {
       setInitializing(false);
       return;
     }
 
-    rpcGetMe(stored.token).then((res) => {
+    rpcGetMe(initialSession.token).then((res) => {
       if (!active) return;
       if (res.ok && res.data) {
         setUser(res.data);
-        writeStoredSession({ ...stored, user: res.data });
+        writeStoredSession({ ...initialSession, user: res.data });
       } else if (res.error === 'UNAUTHORIZED') {
         setUser(null);
         setToken(null);
@@ -112,7 +110,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => {
       active = false;
     };
-  }, []);
+  }, [initialSession]);
 
   const login = useCallback(async (username: string, pin: string): Promise<ApiResult<UserPublic>> => {
     const res = await rpcLogin({ username, pin });

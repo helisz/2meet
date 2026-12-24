@@ -106,15 +106,20 @@ export const MeetingDetailPage: React.FC = () => {
 
   // Track pending optimistic vote toggles to avoid Realtime clobbering local state
   const pendingSlotIdsRef = useRef<Set<string>>(new Set());
+  // Guard against out-of-order responses overwriting newer meeting loads
+  const loadSeqRef = useRef(0);
 
   const loadDetail = useCallback(
     async (silent = false) => {
       if (!id) return;
+      const seq = ++loadSeqRef.current;
       if (silent) setRefreshing(true);
       else setLoading(true);
       setErrorCode(null);
 
       const res = await rpcGetMeetingDetail(id, token);
+      if (seq !== loadSeqRef.current) return;
+
       if (res.ok && res.data) {
         setDetail((prev) => {
           if (!prev || pendingSlotIdsRef.current.size === 0) return res.data!;
