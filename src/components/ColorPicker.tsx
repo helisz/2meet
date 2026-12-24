@@ -40,9 +40,9 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({ value, onChange }) => 
       <div className="flex items-center gap-2.5">
         <input
           type="color"
-          value={/^#[0-9A-Fa-f]{6}$/.test(value) ? value : '#007B69'}
+          value={/^#[0-9A-Fa-f]{6}$/.test(value) ? value : '#107A57'}
           onChange={(e) => onChange(e.target.value.toUpperCase())}
-          className="w-9 h-9 rounded-none border border-line bg-surface cursor-pointer p-0.5"
+          className="w-9 h-9 rounded-[10px] border border-line bg-surface cursor-pointer p-0.5"
           aria-label={t('auth.customHex')}
         />
         <Input
@@ -51,11 +51,11 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({ value, onChange }) => 
           labelPlacement="outside-left"
           value={value}
           onValueChange={(v) => onChange(v.toUpperCase())}
-          placeholder="#007B69"
+          placeholder="#107A57"
           maxLength={7}
           className="max-w-[140px]"
           classNames={{
-            inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-none',
+            inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-[10px]',
           }}
         />
       </div>

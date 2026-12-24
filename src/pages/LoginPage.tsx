@@ -101,7 +101,7 @@ export const LoginPage: React.FC = () => {
   };
 
   const inputWrapperClass =
-    'bg-surface border border-ink hover:border-emerald-500 focus-within:!border-emerald-500 rounded-none h-11 shadow-none';
+    'bg-surface border border-line hover:border-emerald-500 focus-within:!border-emerald-500 rounded-[10px] h-11 shadow-none';
 
   return (
     <div
@@ -121,7 +121,7 @@ export const LoginPage: React.FC = () => {
         </div>
 
         {redirectTo !== '/' && redirectTo.includes('/meetings/') && (
-          <div className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-500 rounded-none px-3.5 py-2.5 flex items-center gap-2">
+          <div className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-500 rounded-[10px] px-3.5 py-2.5 flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{t('auth.redirectNotice')}</span>
           </div>
@@ -136,11 +136,11 @@ export const LoginPage: React.FC = () => {
               setError(null);
             }}
             fullWidth
-            radius="none"
+            radius="md"
             classNames={{
-              tabList: 'bg-subtle p-1 border border-ink rounded-none',
-              cursor: 'bg-surface border border-ink/40 shadow-none rounded-none',
-              tab: 'h-9 text-sm font-medium rounded-none',
+              tabList: 'bg-subtle p-1 border border-line rounded-[10px]',
+              cursor: 'bg-surface border border-line shadow-none rounded-[10px]',
+              tab: 'h-9 text-sm font-medium rounded-[10px]',
               tabContent: 'group-data-[selected=true]:text-ink text-ink-secondary',
             }}
           >
@@ -325,9 +325,9 @@ export const LoginPage: React.FC = () => {
               </div>
 
               {/* Right column: Avatar preview & color picker */}
-              <div className="flex flex-col gap-4 md:border-l md:border-ink/25 md:pl-8">
+              <div className="flex flex-col gap-4 md:border-l md:border-line md:pl-8">
                 {/* Live identity preview card */}
-                <div className="flex items-center gap-4 p-4 border border-ink bg-subtle/70">
+                <div className="flex items-center gap-4 p-4 border border-line bg-subtle/70">
                   <UserAvatar
                     name={displayName || username || '?'}
                     color={avatarColor}
@@ -353,7 +353,7 @@ export const LoginPage: React.FC = () => {
                   <label className="block text-sm font-medium text-ink">
                     {t('auth.avatarColor')}
                   </label>
-                  <div className="p-4 border border-ink bg-subtle/40">
+                  <div className="p-4 border border-line bg-subtle/40">
                     <ColorPicker value={avatarColor} onChange={setAvatarColor} />
                   </div>
                 </div>
@@ -370,12 +370,12 @@ export const LoginPage: React.FC = () => {
             </div>
           )}
 
-          <div className={mode === 'register' ? 'pt-2 border-t border-ink/20 flex justify-end' : ''}>
+          <div className={mode === 'register' ? 'pt-3 border-t border-line flex justify-end' : ''}>
             <Button
               type="submit"
               color="primary"
               isLoading={submitting}
-              className={`h-11 rounded-none font-medium text-sm bg-emerald-500 hover:bg-emerald-600 text-canvas border border-ink shadow-none ${
+              className={`td-btn-primary h-11 text-sm ${
                 mode === 'register' ? 'w-full md:w-auto md:min-w-[200px]' : 'w-full'
               }`}
             >

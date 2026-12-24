@@ -24,7 +24,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
   const { user, updateProfile } = useAuth();
   const [displayName, setDisplayName] = useState(user?.display_name ?? '');
   const [department, setDepartment] = useState(user?.department ?? '');
-  const [color, setColor] = useState(user?.avatar_color ?? '#007B69');
+  const [color, setColor] = useState(user?.avatar_color ?? '#107A57');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -72,9 +72,9 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
       onClose={onClose}
       placement="center"
       classNames={{
-        base: 'bg-surface border border-ink rounded-none',
-        header: 'border-b border-ink/40',
-        footer: 'border-t border-ink/40',
+        base: 'bg-surface border border-line rounded-[14px] shadow-card',
+        header: 'border-b border-line',
+        footer: 'border-t border-line',
       }}
     >
       <ModalContent>
@@ -82,7 +82,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
           {t('auth.profileTitle')}
         </ModalHeader>
         <ModalBody className="py-5 space-y-5">
-          <div className="flex items-center gap-4 p-3 border border-ink bg-subtle/70">
+          <div className="flex items-center gap-4 p-3 border border-line bg-subtle/70">
             <UserAvatar name={displayName || user?.username || '?'} color={color} size="lg" />
             <div className="min-w-0">
               <p className="font-medium text-ink truncate">{displayName || user?.display_name}</p>
@@ -105,7 +105,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
               maxLength={40}
               variant="bordered"
               classNames={{
-                inputWrapper: 'bg-surface border border-ink rounded-none h-10 shadow-none',
+                inputWrapper: 'bg-surface border border-line rounded-[10px] h-10 shadow-none',
               }}
             />
           </div>
@@ -129,7 +129,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
               maxLength={60}
               variant="bordered"
               classNames={{
-                inputWrapper: 'bg-surface border border-ink rounded-none h-10 shadow-none',
+                inputWrapper: 'bg-surface border border-line rounded-[10px] h-10 shadow-none',
               }}
             />
           </div>
@@ -138,7 +138,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
             <label className="block text-sm font-medium text-ink">
               {t('auth.avatarColor')}
             </label>
-            <div className="p-3 border border-ink bg-subtle/40">
+            <div className="p-3 border border-line bg-subtle/40">
               <ColorPicker value={color} onChange={setColor} />
             </div>
           </div>
@@ -150,14 +150,14 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
           )}
         </ModalBody>
         <ModalFooter>
-          <Button variant="flat" onPress={onClose} className="rounded-none border border-ink/40">
+          <Button variant="flat" onPress={onClose} className="rounded-[10px] border border-line">
             {t('detail.cancel')}
           </Button>
           <Button
             color="primary"
             isLoading={saving}
             onPress={handleSave}
-            className="rounded-none font-medium border border-ink"
+            className="rounded-[10px] font-medium border border-line"
           >
             {t('auth.saveProfile')}
           </Button>

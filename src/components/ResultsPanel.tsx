@@ -158,8 +158,8 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
               <span
                 className={`font-mono text-xs font-semibold px-1.5 py-0.5 border ${
                   options.rank <= 3 && slotVotes.length > 0
-                    ? 'bg-mustard text-ink border-ink'
-                    : 'bg-subtle text-ink-muted border-ink/40'
+                    ? 'bg-mustard text-ink border-line'
+                    : 'bg-subtle text-ink-muted border-line'
                 }`}
               >
                 #{String(options.rank).padStart(2, '0')}
@@ -167,7 +167,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
             )}
 
             {options.showDate && (
-              <span className="font-mono text-xs text-ink-secondary bg-subtle border border-ink/30 px-1.5 py-0.5">
+              <span className="font-mono text-xs text-ink-secondary bg-subtle border border-line px-1.5 py-0.5">
                 {formatted.full}
               </span>
             )}
@@ -179,7 +179,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
             {isAllFree && (
               <Chip
                 size="sm"
-                className="bg-mustard text-ink border border-ink h-5 text-[10px] font-semibold"
+                className="bg-mustard text-ink border border-line h-5 text-[10px] font-semibold"
               >
                 {t('detail.results.allAvailable')}
               </Chip>
@@ -216,13 +216,13 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
           </span>
         </div>
 
-        {/* Tiered flat blueprint progress bar */}
-        <div className="w-full h-3 bg-subtle border border-ink/50 overflow-hidden">
+        {/* Tiered Tandem progress bar */}
+        <div className="w-full h-2.5 rounded-full bg-subtle border border-line overflow-hidden">
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: pct / 100 }}
             transition={BP_BAR}
-            className={`h-full origin-left ${barColor}`}
+            className={`h-full rounded-full origin-left ${barColor}`}
           />
         </div>
 
@@ -234,7 +234,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
                 {slotVotes.map((v) => (
                   <span
                     key={v.id}
-                    className="inline-flex items-center gap-1.5 text-xs bg-subtle border border-ink/30 px-2 py-0.5 text-ink-secondary"
+                    className="inline-flex items-center gap-1.5 text-xs bg-subtle border border-line px-2.5 py-0.5 rounded-full text-ink-secondary"
                   >
                     <span
                       className="w-2 h-2 rounded-full"
@@ -288,7 +288,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
             <span>{t('detail.results.topPicksTitle')}</span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 border border-ink bg-surface divide-y sm:divide-y-0 sm:divide-x divide-ink">
+          <div className="grid grid-cols-1 sm:grid-cols-3 rounded-[14px] overflow-hidden border border-line bg-surface shadow-card divide-y sm:divide-y-0 sm:divide-x divide-line">
             {topPicks.map((slot, idx) => {
               const slotVotes = votesBySlot.get(slot.id) || [];
               const pct =
@@ -302,13 +302,15 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
                 <div
                   key={slot.id}
                   className={`p-4 flex flex-col justify-between gap-3 ${
-                    idx === 0 ? 'bg-mustard-50/70' : 'bg-surface'
+                    idx === 0 ? 'bg-mustard-50/75' : 'bg-surface'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`font-mono text-xs font-semibold px-1.5 py-0.5 border border-ink ${
-                        idx === 0 ? 'bg-mustard text-ink' : 'bg-subtle text-ink-secondary'
+                      className={`font-mono text-xs font-semibold px-2 py-0.5 rounded-full border ${
+                        idx === 0
+                          ? 'bg-mustard text-ink border-mustard-600/30'
+                          : 'bg-subtle text-ink-secondary border-line'
                       }`}
                     >
                       #{String(idx + 1).padStart(2, '0')}
@@ -331,7 +333,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-ink/20">
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-line">
                     <div className="flex -space-x-1.5">
                       {slotVotes.slice(0, 5).map((v) => (
                         <Tooltip key={v.id} content={v.user.display_name} delay={120}>
@@ -345,7 +347,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
                         </Tooltip>
                       ))}
                       {slotVotes.length > 5 && (
-                        <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-subtle border border-ink text-[10px] font-mono font-semibold text-ink">
+                        <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-subtle border border-line text-[10px] font-mono font-semibold text-ink">
                           +{slotVotes.length - 5}
                         </span>
                       )}
@@ -362,9 +364,9 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
       )}
 
       {/* 2. Controls Bar: Sort modes + Hide Past + List/Matrix layout */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-subtle/70 border border-ink px-3.5 py-2.5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-subtle/80 border border-line rounded-[12px] px-3.5 py-2.5">
         {/* Sort buttons */}
-        <div className="flex flex-wrap items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1.5">
           {(
             [
               { key: 'date', label: t('detail.results.sortDate') },
@@ -376,10 +378,10 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
               key={item.key}
               type="button"
               onClick={() => setSortMode(item.key)}
-              className={`px-2.5 py-1 text-xs font-medium border transition-colors ${
+              className={`px-3 py-1 rounded-[8px] text-xs font-medium border transition-colors ${
                 sortMode === item.key
-                  ? 'bg-emerald-500 text-canvas border-ink'
-                  : 'bg-surface text-ink-secondary border-ink/40 hover:border-ink hover:text-ink'
+                  ? 'bg-emerald-500 text-white border-emerald-600'
+                  : 'bg-surface text-ink-secondary border-line hover:border-line-strong hover:text-ink'
               }`}
             >
               {item.label}
@@ -392,24 +394,24 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
           <button
             type="button"
             onClick={() => setHidePast((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium border transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-medium border transition-colors ${
               hidePast
-                ? 'bg-ink text-canvas border-ink'
-                : 'bg-surface text-ink-secondary border-ink/40 hover:border-ink hover:text-ink'
+                ? 'bg-ink text-white border-ink'
+                : 'bg-surface text-ink-secondary border-line hover:border-line-strong hover:text-ink'
             }`}
           >
             <EyeOff className="w-3.5 h-3.5" />
             <span>{t('detail.results.hidePast')}</span>
           </button>
 
-          <div className="inline-flex border border-ink bg-surface">
+          <div className="inline-flex rounded-[8px] overflow-hidden border border-line bg-surface">
             <button
               type="button"
               onClick={() => setLayout('list')}
               aria-label={t('detail.results.layoutList')}
-              className={`inline-flex items-center gap-1 px-2 py-1 text-xs font-medium transition-colors ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium transition-colors ${
                 layout === 'list'
-                  ? 'bg-emerald-500 text-canvas'
+                  ? 'bg-emerald-500 text-white'
                   : 'text-ink-secondary hover:text-ink'
               }`}
             >
@@ -420,9 +422,9 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
               type="button"
               onClick={() => setLayout('matrix')}
               aria-label={t('detail.results.layoutMatrix')}
-              className={`inline-flex items-center gap-1 px-2 py-1 text-xs font-medium border-l border-ink transition-colors ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium border-l border-line transition-colors ${
                 layout === 'matrix'
-                  ? 'bg-emerald-500 text-canvas'
+                  ? 'bg-emerald-500 text-white'
                   : 'text-ink-secondary hover:text-ink'
               }`}
             >
@@ -443,14 +445,14 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
         <div className="warm-card overflow-x-auto">
           <table className="w-full border-collapse text-left">
             <thead>
-              <tr className="bg-subtle border-b border-ink">
-                <th className="sticky left-0 z-10 bg-subtle px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-ink-secondary border-r border-ink min-w-[180px]">
+              <tr className="bg-subtle border-b border-line">
+                <th className="sticky left-0 z-10 bg-subtle px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-ink-secondary border-r border-line min-w-[180px]">
                   {t('detail.results.slotColumn')}
                 </th>
                 {participants.map((p) => (
                   <th
                     key={p.id}
-                    className="px-2.5 py-2.5 text-center border-r border-ink/20 min-w-[52px]"
+                    className="px-2.5 py-2.5 text-center border-r border-line min-w-[52px]"
                   >
                     <Tooltip content={p.display_name} delay={120}>
                       <div className="flex flex-col items-center gap-1">
@@ -467,7 +469,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-ink/25">
+            <tbody className="divide-y divide-line/25">
               {matrixRows.map(({ slot, rank, isPast }) => {
                 const slotVotes = votesBySlot.get(slot.id) || [];
                 const votedSet = new Set(slotVotes.map((v) => v.user_id));
@@ -482,7 +484,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
                     } hover:bg-subtle/60 transition-colors`}
                   >
                     <td
-                      className={`sticky left-0 z-10 px-4 py-2.5 border-r border-ink ${
+                      className={`sticky left-0 z-10 px-4 py-2.5 border-r border-line ${
                         isPast ? 'bg-subtle/80' : isBest ? 'bg-mustard-50' : 'bg-surface'
                       }`}
                     >
@@ -491,8 +493,8 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
                           <span
                             className={`font-mono text-[10px] font-semibold px-1 py-0.5 border ${
                               rank <= 3 && slotVotes.length > 0
-                                ? 'bg-mustard text-ink border-ink'
-                                : 'bg-subtle text-ink-muted border-ink/30'
+                                ? 'bg-mustard text-ink border-line'
+                                : 'bg-subtle text-ink-muted border-line'
                             }`}
                           >
                             #{String(rank).padStart(2, '0')}
@@ -514,14 +516,14 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
                       return (
                         <td
                           key={p.id}
-                          className="px-2 py-2.5 text-center border-r border-ink/20"
+                          className="px-2 py-2.5 text-center border-r border-line"
                         >
                           <span
                             title={`${p.display_name}: ${ok ? t('detail.selectedYou') : '-'}`}
-                            className={`inline-block w-4 h-4 border ${
+                            className={`inline-block w-4 h-4 rounded-[5px] border ${
                               ok
-                                ? 'bg-emerald-500 border-ink'
-                                : 'bg-surface border-ink/25'
+                                ? 'bg-emerald-500 border-emerald-600'
+                                : 'bg-surface border-line'
                             }`}
                           />
                         </td>
@@ -532,7 +534,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
                       <span
                         className={
                           isBest
-                            ? 'bg-mustard px-1.5 py-0.5 border border-ink text-ink'
+                            ? 'bg-mustard px-2 py-0.5 rounded-full border border-mustard-600/30 text-ink'
                             : 'text-ink-secondary'
                         }
                       >
@@ -547,7 +549,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
         </div>
       ) : sortMode === 'overall' ? (
         /* 4B. Overall Flat Ranking List */
-        <section className="warm-card overflow-hidden divide-y divide-ink/20">
+        <section className="warm-card overflow-hidden divide-y divide-line/20">
           {overallSortedSlots.map((slot, idx) =>
             renderSlotRow(slot, {
               showDate: true,
@@ -568,7 +570,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
                 key={date}
                 className={`warm-card overflow-hidden ${isPast ? 'opacity-70 bg-subtle/40' : ''}`}
               >
-                <div className="px-5 py-3 bg-subtle/60 border-b border-ink/40 flex items-center justify-between gap-2">
+                <div className="px-5 py-3 bg-subtle/60 border-b border-line flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
                     <span className="font-mono text-sm font-medium text-ink">
                       {formatted.full}
@@ -590,7 +592,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
                   )}
                 </div>
 
-                <div className="divide-y divide-ink/20">
+                <div className="divide-y divide-line/20">
                   {daySlots.map((slot) => {
                     const count = votesBySlot.get(slot.id)?.length || 0;
                     const isTopInScope =

@@ -84,14 +84,14 @@ export const MultiCalendar: React.FC<MultiCalendarProps> = ({
   const canGoPrev = viewYear > todayY || (viewYear === todayY && viewMonth > todayM - 1);
 
   return (
-    <div className="bg-surface border border-line rounded-none p-4 sm:p-5 select-none">
+    <div className="bg-surface border border-line rounded-[10px] p-4 sm:p-5 select-none">
       {/* Month header */}
       <div className="flex items-center justify-between mb-4">
         <button
           type="button"
           onClick={prevMonth}
           disabled={!canGoPrev}
-          className="p-2 rounded-none border border-line hover:bg-subtle disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
+          className="p-2 rounded-[10px] border border-line hover:bg-subtle disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
           aria-label="Previous month"
         >
           <ChevronLeft className="w-4 h-4 text-ink-secondary" />
@@ -102,7 +102,7 @@ export const MultiCalendar: React.FC<MultiCalendarProps> = ({
         <button
           type="button"
           onClick={nextMonth}
-          className="p-2 rounded-none border border-line hover:bg-subtle transition-colors"
+          className="p-2 rounded-[10px] border border-line hover:bg-subtle transition-colors"
           aria-label="Next month"
         >
           <ChevronRight className="w-4 h-4 text-ink-secondary" />
@@ -131,7 +131,7 @@ export const MultiCalendar: React.FC<MultiCalendarProps> = ({
               type="button"
               disabled={cell.isPast}
               onClick={() => toggleDate(cell.key!)}
-              className={`h-10 rounded-none text-sm font-medium transition-all duration-150 relative flex items-center justify-center ${
+              className={`h-10 rounded-[10px] text-sm font-medium transition-all duration-150 relative flex items-center justify-center ${
                 cell.isPast
                   ? 'text-ink-muted/35 cursor-not-allowed bg-transparent'
                   : isSelected

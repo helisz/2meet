@@ -1,20 +1,17 @@
 /**
- * 与复古科幻 / 工程图纸（Retro-Futurism / Technical Blueprint）配色和谐统一的头像色板
- * 包含深翡翠绿、薄荷青、灰橄榄、深炭黑绿、琥珀芥末黄、信号朱红及低饱和工业辅色
+ * 与 Tandem (dose) 柔和日光纸面 + 半透明塑料色彩体系和谐统一的头像色板
  */
 export const AVATAR_COLOR_PRESETS = [
-  // 核心工业绿/青系
-  { hex: '#007B69', label: 'Emerald' },     // 深翡翠绿（主色）
-  { hex: '#005C4E', label: 'Deep Teal' },   // 深青绿
-  { hex: '#3D8C7D', label: 'Seafoam' },     // 蓝绿海泡
-  { hex: '#5E857B', label: 'Sage Slate' },  // 灰绿石板
-  { hex: '#1F2D2B', label: 'Ink Green' },   // 深炭黑绿
-  // 强调与工业暖冷平衡色
-  { hex: '#C79221', label: 'Mustard' },     // 沉稳琥珀黄
-  { hex: '#D93829', label: 'Signal Red' },  // 信号朱红
-  { hex: '#B55B3D', label: 'Rust Oxide' },  // 氧化锈橙
-  { hex: '#4B6378', label: 'Blueprint' },   // 工程蓝灰
-  { hex: '#6B7A72', label: 'Olive Muted' }, // 灰橄榄绿
+  { hex: '#107A57', label: 'Emerald' },
+  { hex: '#0B6346', label: 'Deep Mint' },
+  { hex: '#3B9E7E', label: 'Seafoam' },
+  { hex: '#4B82A6', label: 'Sky Slate' },
+  { hex: '#7D6BA8', label: 'Soft Iris' },
+  { hex: '#C96A7C', label: 'Blush Rose' },
+  { hex: '#D4854E', label: 'Apricot' },
+  { hex: '#C99A2E', label: 'Warm Honey' },
+  { hex: '#5F746C', label: 'Sage Gray' },
+  { hex: '#2B3D37', label: 'Forest Ink' },
 ] as const;
 
 export const QUICK_SLOT_TEMPLATES: Array<{ start_time: string; end_time: string }> = [

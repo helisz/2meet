@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import {
-  Button,
   Dropdown,
   DropdownItem,
   DropdownMenu,
   DropdownTrigger,
 } from '@heroui/react';
-import { Globe, LogIn, LogOut, Plus, Settings } from 'lucide-react';
+import { Globe, LogIn, LogOut, Settings } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/AuthContext';
@@ -44,58 +43,61 @@ export const Header: React.FC = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-canvas/85 backdrop-blur-md border-b border-line/80">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          {/* Brand */}
-          <Link
-            to="/"
-            className="flex items-center gap-2.5 group shrink-0"
-            aria-label="2Meet Home"
-          >
-            <LogoMark className="w-8 h-8 shrink-0 transition-transform duration-150 group-hover:scale-[1.04]" />
-            <span className="font-display text-xl font-semibold text-ink tracking-wide">
-              {t('app.name')}
-            </span>
-          </Link>
+      <header
+        className="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md"
+        style={{
+          boxShadow: '0 1px 0 #D6DFD4, 0 2px 0 rgba(255, 255, 255, 0.75)',
+        }}
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-[70px] flex items-center justify-between gap-4">
+          {/* Left: Brand + Nav links (Tandem tray style) */}
+          <div className="flex items-center gap-7 min-w-0">
+            <Link
+              to="/"
+              className="flex items-center gap-2.5 group shrink-0"
+              aria-label="2Meet Home"
+            >
+              <LogoMark className="w-8 h-8 transition-transform duration-150 group-hover:-translate-y-0.5" />
+              <span className="font-display text-[22px] font-bold text-ink tracking-[-0.035em] leading-none">
+                {t('app.name')}
+              </span>
+            </Link>
 
-          {/* Center nav (desktop) */}
-          <nav className="hidden md:flex items-center gap-1">
-            <Link
-              to="/browse"
-              className={`px-3 py-1.5 rounded-none text-sm font-medium transition-colors ${
-                location.pathname.startsWith('/browse')
-                  ? 'bg-subtle text-ink'
-                  : 'text-ink-secondary hover:text-ink hover:bg-subtle/60'
-              }`}
-            >
-              {t('nav.browse')}
-            </Link>
-            <Link
-              to="/create"
-              className={`px-3 py-1.5 rounded-none text-sm font-medium transition-colors flex items-center gap-1.5 ${
-                location.pathname.startsWith('/create')
-                  ? 'bg-subtle text-ink'
-                  : 'text-ink-secondary hover:text-ink hover:bg-subtle/60'
-              }`}
-            >
-              <Plus className="w-3.5 h-3.5" />
-              {t('nav.create')}
-            </Link>
-          </nav>
+            <nav className="hidden md:flex items-center gap-6">
+              <Link
+                to="/browse"
+                className={`text-sm font-medium transition-colors underline underline-offset-[6px] decoration-2 ${
+                  location.pathname.startsWith('/browse')
+                    ? 'text-ink decoration-emerald-500'
+                    : 'text-ink-secondary decoration-transparent hover:text-ink hover:decoration-emerald-400'
+                }`}
+              >
+                {t('nav.browse')}
+              </Link>
+              <Link
+                to="/create"
+                className={`text-sm font-medium transition-colors underline underline-offset-[6px] decoration-2 ${
+                  location.pathname.startsWith('/create')
+                    ? 'text-ink decoration-emerald-500'
+                    : 'text-ink-secondary decoration-transparent hover:text-ink hover:decoration-emerald-400'
+                }`}
+              >
+                {t('nav.create')}
+              </Link>
+            </nav>
+          </div>
 
           {/* Right actions */}
-          <div className="flex items-center gap-2 shrink-0">
-            {/* Language switcher */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <Dropdown placement="bottom-end">
               <DropdownTrigger>
-                <Button
-                  size="sm"
-                  variant="bordered"
-                  className="min-w-0 px-2.5 h-9 rounded-none border-line bg-surface hover:bg-subtle text-ink-secondary font-medium"
-                  startContent={<Globe className="w-3.5 h-3.5" />}
+                <button
+                  type="button"
+                  className="td-btn-secondary h-9 px-3 text-xs font-medium text-ink-secondary"
                 >
-                  {currentLangShort}
-                </Button>
+                  <Globe className="w-3.5 h-3.5" />
+                  <span>{currentLangShort}</span>
+                </button>
               </DropdownTrigger>
               <DropdownMenu
                 aria-label={t('nav.language')}
@@ -109,18 +111,17 @@ export const Header: React.FC = () => {
               </DropdownMenu>
             </Dropdown>
 
-            {/* User area */}
             {user ? (
               <Dropdown placement="bottom-end">
                 <DropdownTrigger>
                   <button
                     type="button"
-                    className="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full border border-line bg-surface hover:bg-subtle transition-colors"
+                    className="td-btn-secondary h-9 pl-1.5 pr-3 rounded-full"
                   >
                     <UserAvatar
                       name={user.display_name}
                       color={user.avatar_color}
-                      size="sm"
+                      size="xs"
                     />
                     <span className="hidden sm:inline text-sm font-medium text-ink max-w-[110px] truncate">
                       {user.display_name}
@@ -147,16 +148,15 @@ export const Header: React.FC = () => {
                 </DropdownMenu>
               </Dropdown>
             ) : (
-              <Button
-                size="sm"
-                color="primary"
-                onPress={handleLoginClick}
-                className="h-9 rounded-none font-medium px-3.5"
-                startContent={<LogIn className="w-3.5 h-3.5" />}
+              <button
+                type="button"
+                onClick={handleLoginClick}
+                className="td-btn-primary h-9 px-4 text-sm"
               >
+                <LogIn className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">{t('nav.login')}</span>
                 <span className="sm:hidden">{t('auth.tabLogin')}</span>
-              </Button>
+              </button>
             )}
           </div>
         </div>

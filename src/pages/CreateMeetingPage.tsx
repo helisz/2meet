@@ -164,7 +164,7 @@ export const CreateMeetingPage: React.FC = () => {
                 isRequired
                 variant="bordered"
                 classNames={{
-                  inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-none',
+                  inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-[10px]',
                 }}
               />
               <div className="text-right text-[11px] text-ink-muted">
@@ -182,7 +182,7 @@ export const CreateMeetingPage: React.FC = () => {
                 minRows={3}
                 variant="bordered"
                 classNames={{
-                  inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-none',
+                  inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-[10px]',
                 }}
               />
               <div className="text-right text-[11px] text-ink-muted">
@@ -218,7 +218,7 @@ export const CreateMeetingPage: React.FC = () => {
                       key={opt.value}
                       type="button"
                       onClick={() => setVisibility(opt.value)}
-                      className={`text-left p-3.5 rounded-none border transition-all ${
+                      className={`text-left p-3.5 rounded-[10px] border transition-all ${
                         active
                           ? 'bg-emerald-50/70 border-emerald-400 ring-1 ring-emerald-300'
                           : 'bg-surface border-line hover:border-line-strong'
@@ -237,7 +237,7 @@ export const CreateMeetingPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-2 border-t border-line/70">
+            <div className="pt-2 border-t border-line">
               <Switch
                 isSelected={autoVoteCreator}
                 onValueChange={setAutoVoteCreator}
@@ -255,7 +255,7 @@ export const CreateMeetingPage: React.FC = () => {
           <div className="lg:col-span-2 space-y-3">
             <div className="flex items-center justify-between">
               <label className="text-sm font-medium text-ink">{t('create.selectDates')}</label>
-              <span className="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-none">
+              <span className="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-[10px]">
                 {t('create.selectedDatesCount', { count: selectedDates.length })}
               </span>
             </div>
@@ -291,7 +291,7 @@ export const CreateMeetingPage: React.FC = () => {
       )}
 
       {error && (
-        <div className="text-sm text-danger bg-danger/10 border border-danger/20 px-4 py-3 rounded-none">
+        <div className="text-sm text-danger bg-danger/10 border border-danger/20 px-4 py-3 rounded-[10px]">
           {error}
         </div>
       )}
@@ -302,7 +302,7 @@ export const CreateMeetingPage: React.FC = () => {
           <Button
             variant="flat"
             onPress={() => navigate('/')}
-            className="rounded-none"
+            className="rounded-[10px]"
           >
             {t('detail.cancel')}
           </Button>
@@ -314,7 +314,7 @@ export const CreateMeetingPage: React.FC = () => {
               setStep(1);
             }}
             startContent={<ArrowLeft className="w-4 h-4" />}
-            className="rounded-none"
+            className="rounded-[10px]"
           >
             {t('create.prevStep')}
           </Button>
@@ -325,7 +325,7 @@ export const CreateMeetingPage: React.FC = () => {
             color="primary"
             onPress={handleNextStep}
             endContent={<ArrowRight className="w-4 h-4" />}
-            className="rounded-none font-medium px-6"
+            className="rounded-[10px] font-medium px-6"
           >
             {t('create.nextStep')}
           </Button>
@@ -334,7 +334,7 @@ export const CreateMeetingPage: React.FC = () => {
             color="primary"
             isLoading={submitting}
             onPress={handleSubmit}
-            className="rounded-none font-medium px-6"
+            className="rounded-[10px] font-medium px-6"
           >
             {submitting ? t('create.submitting') : t('create.submit')}
           </Button>

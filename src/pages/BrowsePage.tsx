@@ -68,7 +68,7 @@ export const BrowsePage: React.FC = () => {
           color="primary"
           onPress={() => navigate('/create')}
           startContent={<Plus className="w-4 h-4" />}
-          className="rounded-none font-medium self-start sm:self-auto"
+          className="rounded-[10px] font-medium self-start sm:self-auto"
         >
           {t('browse.createBtn')}
         </Button>
@@ -84,11 +84,11 @@ export const BrowsePage: React.FC = () => {
           variant="bordered"
           className="sm:max-w-xs"
           classNames={{
-            inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-none',
+            inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-[10px]',
           }}
         />
 
-        <div className="flex flex-wrap gap-1.5 bg-subtle/80 border border-line p-1 rounded-none self-start">
+        <div className="flex flex-wrap gap-1.5 bg-subtle/80 border border-line p-1 rounded-[10px] self-start">
           {(
             [
               { key: 'all', label: t('browse.filterAll') },
@@ -101,7 +101,7 @@ export const BrowsePage: React.FC = () => {
               key={item.key}
               type="button"
               onClick={() => setFilter(item.key)}
-              className={`px-3 py-1.5 rounded-none text-xs font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-[10px] text-xs font-medium transition-colors ${
                 filter === item.key
                   ? 'bg-surface text-ink shadow-none'
                   : 'text-ink-secondary hover:text-ink'
@@ -118,15 +118,15 @@ export const BrowsePage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className="warm-card p-5 space-y-3">
-              <Skeleton className="h-6 w-2/3 rounded-none" />
-              <Skeleton className="h-4 w-full rounded-none" />
-              <Skeleton className="h-4 w-1/2 rounded-none" />
+              <Skeleton className="h-6 w-2/3 rounded-[10px]" />
+              <Skeleton className="h-4 w-full rounded-[10px]" />
+              <Skeleton className="h-4 w-1/2 rounded-[10px]" />
             </div>
           ))}
         </div>
       ) : filtered.length === 0 ? (
         <div className="warm-card py-16 px-6 text-center space-y-4">
-          <div className="w-14 h-14 mx-auto rounded-none bg-subtle border border-line flex items-center justify-center text-ink-muted">
+          <div className="w-14 h-14 mx-auto rounded-[10px] bg-subtle border border-line flex items-center justify-center text-ink-muted">
             <CalendarDays className="w-7 h-7 stroke-[1.6]" />
           </div>
           <div className="space-y-1">
@@ -139,7 +139,7 @@ export const BrowsePage: React.FC = () => {
             color="primary"
             onPress={() => navigate('/create')}
             startContent={<Plus className="w-4 h-4" />}
-            className="rounded-none font-medium"
+            className="rounded-[10px] font-medium"
           >
             {t('browse.emptyAction')}
           </Button>
@@ -186,7 +186,7 @@ export const BrowsePage: React.FC = () => {
                 )}
               </div>
 
-              <div className="pt-3 border-t border-line/70 flex items-center justify-between gap-3 text-xs text-ink-muted">
+              <div className="pt-3 border-t border-line flex items-center justify-between gap-3 text-xs text-ink-muted">
                 <div className="flex items-center gap-2 min-w-0">
                   <UserAvatar
                     name={m.creator.display_name}

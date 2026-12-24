@@ -5,46 +5,30 @@ interface LogoMarkProps {
 }
 
 /**
- * Custom Retro-Futurism / Technical Blueprint geometric emblem for 2Meet:
- * two intersecting orbital rings meeting at a mustard node with a signal-red corner anchor.
+ * Minimalist 2Meet emblem rendered in Tandem's moulded-plastic tactile style:
+ * two overlapping circles meeting at a single shared dot on a bevelled emerald tile.
  */
-export const LogoMark: React.FC<LogoMarkProps> = ({ className = 'w-8 h-8' }) => {
+export const LogoMark: React.FC<LogoMarkProps> = ({ className = 'w-9 h-9' }) => {
   return (
-    <svg
-      viewBox="0 0 36 36"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
+    <span
+      className={`inline-flex items-center justify-center rounded-[10px] shrink-0 select-none ${className}`}
+      style={{
+        background: 'linear-gradient(180deg, #178E67 0%, #0E704F 100%)',
+        boxShadow:
+          'inset 0 1px 0 rgba(168, 223, 198, 0.65), inset 0 -2px 1px rgba(6, 58, 42, 0.45), 0 0 0 1px #084D37, 0 2px 0 #084D37, 0 6px 12px -6px rgba(8, 77, 55, 0.45)',
+      }}
       aria-hidden="true"
     >
-      {/* Square blueprint frame */}
-      <rect x="0.75" y="0.75" width="34.5" height="34.5" fill="#007B69" stroke="#1F2D2B" strokeWidth="1.5" />
-
-      {/* Subtle crosshair grid lines */}
-      <line x1="18" y1="3" x2="18" y2="33" stroke="#84D2B4" strokeWidth="0.75" strokeOpacity="0.45" />
-      <line x1="3" y1="18" x2="33" y2="18" stroke="#84D2B4" strokeWidth="0.75" strokeOpacity="0.45" />
-
-      {/* Diagonal orbital axis */}
-      <line x1="6" y1="28" x2="30" y2="8" stroke="#F0BC42" strokeWidth="1" strokeOpacity="0.7" />
-
-      {/* Two intersecting rings ("2 Meet") */}
-      <circle cx="14" cy="18" r="7.25" stroke="#F2F1D7" strokeWidth="1.8" />
-      <circle cx="22" cy="18" r="7.25" stroke="#84D2B4" strokeWidth="1.8" />
-
-      {/* Intersection meeting node */}
-      <rect
-        x="15.75"
-        y="15.75"
-        width="4.5"
-        height="4.5"
-        transform="rotate(45 18 18)"
-        fill="#F0BC42"
-        stroke="#1F2D2B"
-        strokeWidth="0.9"
-      />
-
-      {/* Signal vermilion corner anchor dot */}
-      <rect x="28.5" y="4.5" width="3" height="3" fill="#D93829" />
-    </svg>
+      <svg
+        viewBox="0 0 32 32"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-[72%] h-[72%]"
+      >
+        <circle cx="12.2" cy="16" r="6.4" stroke="#FAFDFB" strokeWidth="2.1" />
+        <circle cx="19.8" cy="16" r="6.4" stroke="#A8DFC6" strokeWidth="2.1" />
+        <circle cx="16" cy="16" r="2.2" fill="#FAFDFB" />
+      </svg>
+    </span>
   );
 };

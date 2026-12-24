@@ -457,9 +457,9 @@ export const MeetingDetailPage: React.FC = () => {
   if (loading) {
     return (
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
-        <Skeleton className="h-8 w-1/3 rounded-none" />
-        <Skeleton className="h-24 w-full rounded-none" />
-        <Skeleton className="h-64 w-full rounded-none" />
+        <Skeleton className="h-8 w-1/3 rounded-[10px]" />
+        <Skeleton className="h-24 w-full rounded-[10px]" />
+        <Skeleton className="h-64 w-full rounded-[10px]" />
       </div>
     );
   }
@@ -469,7 +469,7 @@ export const MeetingDetailPage: React.FC = () => {
     return (
       <div className="max-w-md mx-auto px-4 py-16">
         <div className="warm-card p-8 text-center space-y-5">
-          <div className="w-14 h-14 mx-auto rounded-none bg-mustard-50 border border-mustard-100 text-mustard-700 flex items-center justify-center">
+          <div className="w-14 h-14 mx-auto rounded-[10px] bg-mustard-50 border border-mustard-100 text-mustard-700 flex items-center justify-center">
             <Lock className="w-7 h-7" />
           </div>
           <div className="space-y-1.5">
@@ -479,7 +479,7 @@ export const MeetingDetailPage: React.FC = () => {
           <Button
             color="primary"
             onPress={handleLoginRedirect}
-            className="w-full h-11 rounded-none font-medium"
+            className="w-full h-11 rounded-[10px] font-medium"
           >
             {t('detail.privateGateAction')}
           </Button>
@@ -495,7 +495,7 @@ export const MeetingDetailPage: React.FC = () => {
         <div className="warm-card p-8 text-center space-y-4">
           <h1 className="font-display text-2xl text-ink">{t('detail.notFoundTitle')}</h1>
           <p className="text-sm text-ink-secondary">{t('detail.notFoundDesc')}</p>
-          <Button as={Link} to="/browse" variant="flat" className="rounded-none">
+          <Button as={Link} to="/browse" variant="flat" className="rounded-[10px]">
             {t('detail.backToBrowse')}
           </Button>
         </div>
@@ -577,7 +577,7 @@ export const MeetingDetailPage: React.FC = () => {
               isLoading={refreshing}
               onPress={() => loadDetail(true)}
               startContent={!refreshing && <RefreshCw className="w-3.5 h-3.5" />}
-              className="rounded-none border-line bg-surface hover:bg-subtle h-9 font-medium"
+              className="rounded-[10px] border-line bg-surface hover:bg-subtle h-9 font-medium"
             >
               {refreshing ? t('detail.refreshing') : t('detail.refreshBtn')}
             </Button>
@@ -587,7 +587,7 @@ export const MeetingDetailPage: React.FC = () => {
               color="primary"
               onPress={() => setShareOpen(true)}
               startContent={<Share2 className="w-3.5 h-3.5" />}
-              className="rounded-none h-9 font-medium"
+              className="rounded-[10px] h-9 font-medium"
             >
               {t('detail.shareBtn')}
             </Button>
@@ -595,7 +595,7 @@ export const MeetingDetailPage: React.FC = () => {
         </div>
 
         {/* Meta footer */}
-        <div className="pt-3 border-t border-line/70 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted">
+        <div className="pt-3 border-t border-line flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted">
           <div className="flex items-center gap-2">
             <UserAvatar
               name={meeting.creator.display_name}
@@ -623,13 +623,13 @@ export const MeetingDetailPage: React.FC = () => {
 
         {/* Host management toolbar */}
         {isHost && (
-          <div className="pt-3 border-t border-line/70 flex flex-wrap items-center gap-2">
+          <div className="pt-3 border-t border-line flex flex-wrap items-center gap-2">
             <Button
               size="sm"
               variant="flat"
               onPress={() => openAddSlotsModal(null)}
               startContent={<CalendarPlus className="w-3.5 h-3.5" />}
-              className="rounded-none bg-subtle hover:bg-line/70 text-ink h-8 font-medium"
+              className="rounded-[10px] bg-subtle hover:bg-line/70 text-ink h-8 font-medium"
             >
               {t('detail.addSlotsBtn')}
             </Button>
@@ -639,7 +639,7 @@ export const MeetingDetailPage: React.FC = () => {
               color="danger"
               onPress={() => setConfirmState({ type: 'meeting' })}
               startContent={<Trash2 className="w-3.5 h-3.5" />}
-              className="rounded-none h-8 font-medium ml-auto"
+              className="rounded-[10px] h-8 font-medium ml-auto"
             >
               {t('detail.deleteMeetingBtn')}
             </Button>
@@ -649,7 +649,7 @@ export const MeetingDetailPage: React.FC = () => {
 
       {/* Private meeting manual refresh reminder */}
       {meeting.visibility === 'private' && (
-        <div className="flex items-center justify-between gap-3 bg-mustard-50 border border-mustard-100 text-mustard-700 px-4 py-2.5 rounded-none text-xs sm:text-sm">
+        <div className="flex items-center justify-between gap-3 bg-mustard-50 border border-mustard-100 text-mustard-700 px-4 py-2.5 rounded-[10px] text-xs sm:text-sm">
           <div className="flex items-center gap-2">
             <Info className="w-4 h-4 shrink-0" />
             <span>{t('detail.privateRefreshNotice')}</span>
@@ -659,7 +659,7 @@ export const MeetingDetailPage: React.FC = () => {
             variant="light"
             isLoading={refreshing}
             onPress={() => loadDetail(true)}
-            className="text-mustard-700 font-semibold h-7 shrink-0 rounded-none"
+            className="text-mustard-700 font-semibold h-7 shrink-0 rounded-[10px]"
           >
             {t('detail.refreshBtn')}
           </Button>
@@ -671,10 +671,10 @@ export const MeetingDetailPage: React.FC = () => {
         <Tabs
           selectedKey={viewMode}
           onSelectionChange={(k) => setViewMode(k as 'vote' | 'results')}
-          radius="none"
+          radius="md"
           classNames={{
-            tabList: 'bg-subtle p-1 border border-ink',
-            cursor: 'bg-surface border border-ink/40 shadow-none rounded-none',
+            tabList: 'bg-subtle p-1 border border-line',
+            cursor: 'bg-surface border border-line shadow-none rounded-[10px]',
           }}
         >
           <Tab key="vote" title={t('detail.tabVote')} />
@@ -730,7 +730,7 @@ export const MeetingDetailPage: React.FC = () => {
                 className={`warm-card overflow-hidden ${isPast ? 'opacity-70 bg-subtle/40' : ''}`}
               >
                 {/* Date header */}
-                <div className="px-5 py-3 bg-subtle/50 border-b border-line/70 flex items-center justify-between gap-2">
+                <div className="px-5 py-3 bg-subtle/50 border-b border-line flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
                     <span className="font-medium text-ink font-mono text-sm">{formatted.full}</span>
                     {isPast && (
@@ -755,7 +755,7 @@ export const MeetingDetailPage: React.FC = () => {
                           voteCount: dayVoteCount,
                         })
                       }
-                      className="text-xs text-ink-muted hover:text-danger inline-flex items-center gap-1 px-2 py-1 rounded-none hover:bg-danger/10 transition-colors"
+                      className="text-xs text-ink-muted hover:text-danger inline-flex items-center gap-1 px-2 py-1 rounded-[10px] hover:bg-danger/10 transition-colors"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       <span className="hidden sm:inline">{t('detail.deleteDayBtn')}</span>
@@ -781,7 +781,7 @@ export const MeetingDetailPage: React.FC = () => {
                           type="button"
                           disabled={isPast}
                           onClick={() => handleToggleVote(slot)}
-                          className={`flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-left rounded-none p-2 -m-2 transition-colors ${
+                          className={`flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-left rounded-[10px] p-2 -m-2 transition-colors ${
                             isPast
                               ? 'cursor-not-allowed'
                               : 'cursor-pointer active:translate-y-px'
@@ -789,14 +789,14 @@ export const MeetingDetailPage: React.FC = () => {
                         >
                           <div className="flex items-center gap-3">
                             <motion.span
-                              animate={isMine ? { scale: [1, 0.86, 1.08, 1] } : { scale: 1 }}
+                              animate={isMine ? { scale: [1, 0.88, 1.08, 1] } : { scale: 1 }}
                               transition={BP_FAST}
-                              className={`w-6 h-6 rounded-none border flex items-center justify-center shrink-0 transition-colors duration-150 ${
+                              className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition-colors duration-150 ${
                                 isMine
-                                  ? 'bg-emerald-500 border-ink text-canvas'
+                                  ? 'bg-emerald-500 border-emerald-600 text-white shadow-sm'
                                   : isPast
-                                    ? 'bg-subtle border-ink/30 text-transparent'
-                                    : 'bg-surface border-ink text-transparent hover:border-emerald-500 hover:bg-mint-soft/50'
+                                    ? 'bg-subtle border-line text-transparent'
+                                    : 'bg-surface border-line-strong text-transparent hover:border-emerald-500 hover:bg-emerald-50'
                               }`}
                             >
                               <motion.span
@@ -872,7 +872,7 @@ export const MeetingDetailPage: React.FC = () => {
                               voteCount: slotVotes.length,
                             })
                           }
-                          className="p-2 rounded-none text-ink-muted hover:text-danger hover:bg-danger/10 transition-colors shrink-0"
+                          className="p-2 rounded-[10px] text-ink-muted hover:text-danger hover:bg-danger/10 transition-colors shrink-0"
                           aria-label={t('create.removeSlot')}
                         >
                           <Trash2 className="w-4 h-4" />
@@ -912,7 +912,7 @@ export const MeetingDetailPage: React.FC = () => {
             isDisabled={!user}
             variant="bordered"
             classNames={{
-              inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-none',
+              inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-[10px]',
             }}
           />
           <div className="flex items-center justify-between">
@@ -925,7 +925,7 @@ export const MeetingDetailPage: React.FC = () => {
                 color="primary"
                 isLoading={submittingSuggestion}
                 onPress={handleAddSuggestion}
-                className="rounded-none font-medium px-4"
+                className="rounded-[10px] font-medium px-4"
               >
                 {t('suggestions.submit')}
               </Button>
@@ -934,7 +934,7 @@ export const MeetingDetailPage: React.FC = () => {
                 size="sm"
                 variant="flat"
                 onPress={handleLoginRedirect}
-                className="rounded-none font-medium"
+                className="rounded-[10px] font-medium"
               >
                 {t('nav.login')}
               </Button>
@@ -946,7 +946,7 @@ export const MeetingDetailPage: React.FC = () => {
         {detail.suggestions.length === 0 ? (
           <p className="text-sm text-ink-muted italic py-2">{t('suggestions.empty')}</p>
         ) : (
-          <div className="space-y-3 pt-2 border-t border-line/70">
+          <div className="space-y-3 pt-2 border-t border-line">
             {detail.suggestions.map((sg) => {
               const canDelete = Boolean(
                 user && (sg.user_id === user.id || isHost)
@@ -954,7 +954,7 @@ export const MeetingDetailPage: React.FC = () => {
               return (
                 <div
                   key={sg.id}
-                  className="p-4 rounded-none bg-subtle/50 border border-line/80 space-y-2.5"
+                  className="p-4 rounded-[10px] bg-subtle/50 border border-line space-y-2.5"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2">
@@ -995,7 +995,7 @@ export const MeetingDetailPage: React.FC = () => {
                         variant="bordered"
                         onPress={() => openAddSlotsModal(sg.content)}
                         startContent={<Plus className="w-3.5 h-3.5" />}
-                        className="h-7 rounded-none text-xs border-emerald-200 bg-emerald-50/60 text-emerald-700 hover:bg-emerald-100 font-medium"
+                        className="h-7 rounded-[10px] text-xs border-emerald-200 bg-emerald-50/60 text-emerald-700 hover:bg-emerald-100 font-medium"
                       >
                         {t('suggestions.adoptBtn')}
                       </Button>
@@ -1023,9 +1023,9 @@ export const MeetingDetailPage: React.FC = () => {
         size="3xl"
         scrollBehavior="inside"
         classNames={{
-          base: 'bg-surface border border-line rounded-none',
-          header: 'border-b border-line/70',
-          footer: 'border-t border-line/70',
+          base: 'bg-surface border border-line rounded-[14px] shadow-card',
+          header: 'border-b border-line',
+          footer: 'border-t border-line',
         }}
       >
         <ModalContent>
@@ -1034,7 +1034,7 @@ export const MeetingDetailPage: React.FC = () => {
           </ModalHeader>
           <ModalBody className="py-5 space-y-5">
             {referenceSuggestion && (
-              <div className="p-3.5 rounded-none bg-emerald-50 border border-emerald-200/70 space-y-1">
+              <div className="p-3.5 rounded-[10px] bg-emerald-50 border border-emerald-200/70 space-y-1">
                 <span className="text-[11px] font-semibold uppercase tracking-wide text-emerald-700">
                   {t('detail.referenceSuggestionLabel')}
                 </span>
@@ -1077,7 +1077,7 @@ export const MeetingDetailPage: React.FC = () => {
             )}
 
             {addSlotsError && (
-              <p className="text-sm text-danger bg-danger/10 px-3 py-2 rounded-none">
+              <p className="text-sm text-danger bg-danger/10 px-3 py-2 rounded-[10px]">
                 {addSlotsError}
               </p>
             )}
@@ -1086,7 +1086,7 @@ export const MeetingDetailPage: React.FC = () => {
             <Button
               variant="flat"
               onPress={() => setAddSlotsOpen(false)}
-              className="rounded-none"
+              className="rounded-[10px]"
             >
               {t('detail.cancel')}
             </Button>
@@ -1094,7 +1094,7 @@ export const MeetingDetailPage: React.FC = () => {
               color="primary"
               isLoading={addingSlots}
               onPress={handleConfirmAddSlots}
-              className="rounded-none font-medium"
+              className="rounded-[10px] font-medium"
             >
               {t('detail.addSlotsBtn')}
             </Button>
@@ -1108,9 +1108,9 @@ export const MeetingDetailPage: React.FC = () => {
         onClose={() => setConfirmState(null)}
         placement="center"
         classNames={{
-          base: 'bg-surface border border-line rounded-none',
-          header: 'border-b border-line/70',
-          footer: 'border-t border-line/70',
+          base: 'bg-surface border border-line rounded-[14px] shadow-card',
+          header: 'border-b border-line',
+          footer: 'border-t border-line',
         }}
       >
         <ModalContent>
@@ -1131,7 +1131,7 @@ export const MeetingDetailPage: React.FC = () => {
                   })}
                 </p>
                 {confirmState.voteCount > 0 && (
-                  <p className="text-danger bg-danger/10 px-3 py-2 rounded-none font-medium">
+                  <p className="text-danger bg-danger/10 px-3 py-2 rounded-[10px] font-medium">
                     {t('detail.deleteSlotVotesWarn', { count: confirmState.voteCount })}
                   </p>
                 )}
@@ -1146,14 +1146,14 @@ export const MeetingDetailPage: React.FC = () => {
                   })}
                 </p>
                 {confirmState.voteCount > 0 && (
-                  <p className="text-danger bg-danger/10 px-3 py-2 rounded-none font-medium">
+                  <p className="text-danger bg-danger/10 px-3 py-2 rounded-[10px] font-medium">
                     {t('detail.deleteDayVotesWarn', { votes: confirmState.voteCount })}
                   </p>
                 )}
               </>
             )}
             {confirmState?.type === 'meeting' && (
-              <p className="text-danger bg-danger/10 px-3 py-2.5 rounded-none">
+              <p className="text-danger bg-danger/10 px-3 py-2.5 rounded-[10px]">
                 {t('detail.deleteMeetingDesc')}
               </p>
             )}
@@ -1162,7 +1162,7 @@ export const MeetingDetailPage: React.FC = () => {
             <Button
               variant="flat"
               onPress={() => setConfirmState(null)}
-              className="rounded-none"
+              className="rounded-[10px]"
             >
               {t('detail.cancel')}
             </Button>
@@ -1170,7 +1170,7 @@ export const MeetingDetailPage: React.FC = () => {
               color="danger"
               isLoading={confirmLoading}
               onPress={handleConfirmDelete}
-              className="rounded-none font-medium"
+              className="rounded-[10px] font-medium"
             >
               {t('detail.confirmDelete')}
             </Button>
