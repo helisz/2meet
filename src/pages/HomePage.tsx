@@ -10,9 +10,6 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="relative overflow-x-clip">
-      {/* Subtle morning window daylight band across the paper */}
-      <div className="td-window-light" aria-hidden="true" />
-
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-12">
         {/* Hero: centered bold Serif title + narrower subtitle, no top badge */}
         <motion.section
