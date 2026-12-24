@@ -169,10 +169,10 @@ export function toDateKey(year: number, monthIndex: number, day: number): string
 }
 
 /**
- * Generates Outlook/default mail client mailto URL with safe CRLF line breaks and truncation.
+ * Generates Outlook/default mail client mailto URL with CRLF line breaks.
+ * Uses full body text; UI displays a copy-text fallback hint for clients with URL length limits.
  */
 export function buildMailtoUrl(subject: string, body: string): string {
-  const safeSubject = subject.slice(0, 200);
-  const normalizedBody = body.replace(/\r?\n/g, '\r\n').slice(0, 1400);
-  return `mailto:?subject=${encodeURIComponent(safeSubject)}&body=${encodeURIComponent(normalizedBody)}`;
+  const normalizedBody = body.replace(/\r?\n/g, '\r\n');
+  return `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(normalizedBody)}`;
 }

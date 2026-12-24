@@ -51,7 +51,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
 
   const defaultBody = useMemo(() => {
     const desc = meeting.description
-      ? `\n${meeting.description.slice(0, 160)}${meeting.description.length > 160 ? '…' : ''}\n`
+      ? `\n${meeting.description}\n`
       : t('share.noDesc');
     return t('share.defaultBody', {
       title: meeting.title,
