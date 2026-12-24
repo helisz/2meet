@@ -36,7 +36,7 @@ export const HomePage: React.FC = () => {
         >
           <Link
             to="/create"
-            className="group p-7 rounded-[14px] border border-emerald-700 bg-emerald-500 hover:bg-emerald-600 text-[#FAFDFB] shadow-card flex flex-col justify-between min-h-[210px] transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0.5"
+            className="group warm-card-primary-interactive p-7 text-[#FAFDFB] flex flex-col justify-between min-h-[210px] active:translate-y-0.5"
           >
             <div className="space-y-4">
               <div className="w-11 h-11 rounded-[12px] bg-white/15 border border-white/25 text-white flex items-center justify-center group-hover:bg-white/20 transition-colors">
