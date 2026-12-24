@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Chip,
+  Input,
   Modal,
   ModalBody,
   ModalContent,
@@ -25,8 +26,8 @@ import {
   Globe,
   Lock,
   MessageSquarePlus,
+  Pencil,
   Plus,
-  Radio,
   RefreshCw,
   Share2,
   Trash2,
@@ -44,8 +45,8 @@ import {
   rpcGetMeetingDetail,
   rpcHostDeleteGuestVotes,
   rpcToggleVote,
+  rpcUpdateMeeting,
 } from '../lib/api';
-import { supabase } from '../lib/supabase';
 import {
   formatDateTimeHK,
   formatDateWithWeekday,
@@ -90,6 +91,13 @@ export const MeetingDetailPage: React.FC = () => {
   const [confirmState, setConfirmState] = useState<ConfirmState>(null);
   const [confirmLoading, setConfirmLoading] = useState(false);
 
+  // Edit meeting modal (host only)
+  const [editOpen, setEditOpen] = useState(false);
+  const [editTitle, setEditTitle] = useState('');
+  const [editDesc, setEditDesc] = useState('');
+  const [editSaving, setEditSaving] = useState(false);
+  const [editError, setEditError] = useState<string | null>(null);
+
   // Add slots modal (also used when host adopts a suggestion)
   const [addSlotsOpen, setAddSlotsOpen] = useState(false);
   const [referenceSuggestion, setReferenceSuggestion] = useState<string | null>(null);
@@ -103,7 +111,7 @@ export const MeetingDetailPage: React.FC = () => {
   const [suggestionText, setSuggestionText] = useState('');
   const [submittingSuggestion, setSubmittingSuggestion] = useState(false);
 
-  // Track pending optimistic vote toggles to avoid Realtime clobbering local state
+  // Track pending optimistic vote toggles to avoid refresh clobbering local state
   const pendingSlotIdsRef = useRef<Set<string>>(new Set());
   // Guard against out-of-order responses overwriting newer meeting loads
   const loadSeqRef = useRef(0);
@@ -148,50 +156,45 @@ export const MeetingDetailPage: React.FC = () => {
     loadDetail(false);
   }, [loadDetail]);
 
-  // Realtime ONLY for public meetings (private meetings use manual Refresh to save Supabase quota)
-  useEffect(() => {
-    if (!supabase || !detail || detail.meeting.visibility !== 'public') return;
+  const openEditModal = () => {
+    if (!detail) return;
+    setEditTitle(detail.meeting.title);
+    setEditDesc(detail.meeting.description || '');
+    setEditError(null);
+    setEditOpen(true);
+  };
 
-    const meetingId = detail.meeting.id;
-    const channel = supabase
-      .channel(`twomeet-public-${meetingId}`)
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'twomeet_slot',
-          filter: `meeting_id=eq.${meetingId}`,
-        },
-        () => {
-          loadDetail(true);
-        }
-      )
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'twomeet_vote',
-        },
-        (payload) => {
-          const changedSlotId =
-            (payload.new as { slot_id?: string })?.slot_id ||
-            (payload.old as { slot_id?: string })?.slot_id;
-          if (!changedSlotId) return;
-          if (pendingSlotIdsRef.current.has(changedSlotId)) return;
-          const belongsToMeeting = detail.slots.some((s) => s.id === changedSlotId);
-          if (belongsToMeeting) {
-            loadDetail(true);
-          }
-        }
-      )
-      .subscribe();
+  const handleSaveEdit = async () => {
+    if (!token || !detail) return;
+    const trimmedTitle = editTitle.trim();
+    if (!trimmedTitle) {
+      setEditError(t('create.errors.titleRequired'));
+      return;
+    }
+    setEditError(null);
+    setEditSaving(true);
+    const res = await rpcUpdateMeeting(token, detail.meeting.id, trimmedTitle, editDesc.trim());
+    setEditSaving(false);
 
-    return () => {
-      supabase?.removeChannel(channel);
-    };
-  }, [detail?.meeting.id, detail?.meeting.visibility, detail?.slots.length, loadDetail]);
+    if (res.ok && res.data) {
+      setDetail((prev) =>
+        prev
+          ? {
+              ...prev,
+              meeting: {
+                ...prev.meeting,
+                title: res.data!.title,
+                description: res.data!.description,
+              },
+            }
+          : prev
+      );
+      addToast({ title: t('detail.meetingUpdatedToast'), color: 'success' });
+      setEditOpen(false);
+    } else {
+      setEditError(t(`errors.${res.error || 'GENERIC'}`, t('errors.GENERIC')));
+    }
+  };
 
   const isHost = Boolean(user && detail && detail.meeting.creator_id === user.id);
 
@@ -686,20 +689,21 @@ export const MeetingDetailPage: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            {meeting.visibility === 'public' ? (
-              <span className="inline-flex items-center gap-1 text-emerald-600">
-                <Radio className="w-3 h-3" />
-                {t('detail.realtimeConnected')}
-              </span>
-            ) : (
-              lastUpdated && <span>{t('detail.lastUpdated', { time: lastUpdated })}</span>
-            )}
+            {lastUpdated && <span>{t('detail.lastUpdated', { time: lastUpdated })}</span>}
           </div>
         </div>
 
-        {/* Host management toolbar */}
+        {/* Host management toolbar (left-aligned: Edit -> Add candidate slots -> Delete meeting) */}
         {isHost && (
           <div className="pt-3 border-t border-line flex flex-wrap items-center gap-2">
+            <AppButton
+              intent="secondary"
+              size="sm"
+              onPress={openEditModal}
+              startContent={<Pencil className="w-3.5 h-3.5" />}
+            >
+              {t('detail.editMeetingBtn')}
+            </AppButton>
             <AppButton
               intent="secondary"
               size="sm"
@@ -713,7 +717,6 @@ export const MeetingDetailPage: React.FC = () => {
               size="sm"
               onPress={() => setConfirmState({ type: 'meeting' })}
               startContent={<Trash2 className="w-3.5 h-3.5" />}
-              className="ml-auto"
             >
               {t('detail.deleteMeetingBtn')}
             </AppButton>
@@ -1235,6 +1238,92 @@ export const MeetingDetailPage: React.FC = () => {
           </ModalFooter>
         </ModalContent>
       </Modal>
+      {/* Edit Meeting Modal (Host only) */}
+      <Modal
+        isOpen={editOpen}
+        onClose={() => setEditOpen(false)}
+        size="lg"
+        placement="center"
+        classNames={{
+          base: 'bg-surface border border-line rounded-[14px] shadow-card',
+          header: 'border-b border-line',
+          footer: 'border-t border-line',
+        }}
+      >
+        <ModalContent>
+          <ModalHeader className="font-display text-xl text-ink">
+            {t('detail.editMeetingTitle')}
+          </ModalHeader>
+          <ModalBody className="py-5 space-y-4">
+            <div className="space-y-1.5">
+              <label htmlFor="edit-meeting-title" className="block text-sm font-medium text-ink">
+                {t('create.meetingTitle')} <span className="text-signal">*</span>
+              </label>
+              <Input
+                id="edit-meeting-title"
+                aria-label={t('create.meetingTitle')}
+                value={editTitle}
+                onValueChange={(val) => {
+                  setEditTitle(val);
+                  if (editError) setEditError(null);
+                }}
+                maxLength={200}
+                variant="bordered"
+                classNames={{
+                  inputWrapper: 'bg-surface border border-line rounded-[10px] h-10 shadow-none',
+                }}
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label htmlFor="edit-meeting-desc" className="block text-sm font-medium text-ink">
+                {t('create.meetingDesc')}
+              </label>
+              <Textarea
+                id="edit-meeting-desc"
+                aria-label={t('create.meetingDesc')}
+                value={editDesc}
+                onValueChange={setEditDesc}
+                maxLength={1000}
+                minRows={4}
+                maxRows={10}
+                variant="bordered"
+                classNames={{
+                  inputWrapper: 'bg-surface border border-line rounded-[10px] shadow-none',
+                }}
+              />
+              <div className="text-right text-[11px] text-ink-muted">
+                {editDesc.length} / 1000
+              </div>
+            </div>
+
+            {editError && (
+              <p className="text-sm text-signal bg-signal-50 border border-signal rounded-[10px] px-3 py-2">
+                {editError}
+              </p>
+            )}
+          </ModalBody>
+          <ModalFooter>
+            <AppButton
+              intent="secondary"
+              size="md"
+              onPress={() => setEditOpen(false)}
+              isDisabled={editSaving}
+            >
+              {t('detail.cancel')}
+            </AppButton>
+            <AppButton
+              intent="primary"
+              size="md"
+              isLoading={editSaving}
+              onPress={handleSaveEdit}
+            >
+              {t('detail.editMeetingSave')}
+            </AppButton>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
+
       <GuestVoteModal
         isOpen={guestModalOpen}
         onClose={() => {

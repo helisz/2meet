@@ -327,6 +327,28 @@ export async function rpcDeleteMeeting(
   }
 }
 
+export async function rpcUpdateMeeting(
+  token: string,
+  meetingId: string,
+  title: string,
+  description: string
+): Promise<ApiResult<{ id: string; title: string; description: string | null }>> {
+  try {
+    const client = ensureClient();
+    const { data, error } = await client.rpc('twomeet_update_meeting', {
+      p_token: token,
+      p_meeting_id: meetingId,
+      p_title: title,
+      p_description: description,
+    });
+    if (error) return { ok: false, error: 'NETWORK_ERROR' };
+    if (!data?.ok) return { ok: false, error: data?.error || 'GENERIC' };
+    return { ok: true, data: data.meeting };
+  } catch {
+    return { ok: false, error: 'NETWORK_ERROR' };
+  }
+}
+
 export async function rpcAddSuggestion(
   token: string,
   meetingId: string,
