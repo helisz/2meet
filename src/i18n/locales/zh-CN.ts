@@ -1,10 +1,10 @@
 const zhCN = {
   app: {
-    name: 'TwoMeet',
+    name: '2Meet',
     tagline: '轻量、克制的内部会议时间协调',
     timezone: 'GMT+8',
     timezoneHint: '所有时间均按香港 / 北京时间 (GMT+8) 显示',
-    footerNote: 'TwoMeet · 免邮箱注册 · 一键同步 Outlook 邀约',
+    footerNote: '2Meet',
     configMissingTitle: '尚未配置 Supabase 连接',
     configMissingDesc:
       '请在项目根目录创建 .env.local 并填写 VITE_SUPABASE_URL 与 VITE_SUPABASE_ANON_KEY，然后在 Supabase SQL Editor 中执行 supabase/migrations/001_twomeet_schema.sql。',
@@ -35,10 +35,10 @@ const zhCN = {
     tabLogin: '登录',
     tabRegister: '注册',
     username: '用户名',
-    usernamePlaceholder: '例如 alex.chen',
+    usernamePlaceholder: '例如 john.smith',
     usernameHint: '3–24 位小写字母、数字、点号、下划线或连字符',
     displayName: '显示名称',
-    displayNamePlaceholder: '例如 Alex Chen',
+    displayNamePlaceholder: '例如 John Smith',
     department: '部门 / 团队',
     departmentPlaceholder: '例如 Product / Engineering',
     optional: '选填',

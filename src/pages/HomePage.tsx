@@ -24,7 +24,7 @@ export const HomePage: React.FC = () => {
             transition={{ ...BP_NORMAL, delay: 0.08 }}
             className="w-6 h-px bg-ink origin-right"
           />
-          <span>TWOMEET · 00</span>
+          <span>2MEET · 00</span>
           <motion.span
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}

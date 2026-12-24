@@ -1,10 +1,10 @@
 const en = {
   app: {
-    name: 'TwoMeet',
+    name: '2Meet',
     tagline: 'Calm, lightweight internal meeting scheduling',
     timezone: 'GMT+8',
     timezoneHint: 'All times are shown in Hong Kong time (GMT+8)',
-    footerNote: 'TwoMeet · No email required · One-click Outlook invite',
+    footerNote: '2Meet',
     configMissingTitle: 'Supabase not configured yet',
     configMissingDesc:
       'Create a .env.local file with VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, then run supabase/migrations/001_twomeet_schema.sql in the Supabase SQL Editor.',
@@ -35,10 +35,10 @@ const en = {
     tabLogin: 'Sign in',
     tabRegister: 'Register',
     username: 'Username',
-    usernamePlaceholder: 'e.g. alex.chen',
+    usernamePlaceholder: 'e.g. john.smith',
     usernameHint: '3–24 lowercase letters, numbers, dot, underscore, or hyphen',
     displayName: 'Display name',
-    displayNamePlaceholder: 'e.g. Alex Chen',
+    displayNamePlaceholder: 'e.g. John Smith',
     department: 'Department / Team',
     departmentPlaceholder: 'e.g. Product / Engineering',
     optional: 'Optional',

@@ -1,10 +1,10 @@
 const zhTW = {
   app: {
-    name: 'TwoMeet',
+    name: '2Meet',
     tagline: '輕量、克制的內部會議時間協調',
     timezone: 'GMT+8',
     timezoneHint: '所有時間均按香港 / 台北時間 (GMT+8) 顯示',
-    footerNote: 'TwoMeet · 免電郵註冊 · 一鍵同步 Outlook 邀約',
+    footerNote: '2Meet',
     configMissingTitle: '尚未配置 Supabase 連線',
     configMissingDesc:
       '請在專案根目錄建立 .env.local 並填寫 VITE_SUPABASE_URL 與 VITE_SUPABASE_ANON_KEY，然後在 Supabase SQL Editor 中執行 supabase/migrations/001_twomeet_schema.sql。',
@@ -35,10 +35,10 @@ const zhTW = {
     tabLogin: '登入',
     tabRegister: '註冊',
     username: '使用者名稱',
-    usernamePlaceholder: '例如 alex.chen',
+    usernamePlaceholder: '例如 john.smith',
     usernameHint: '3–24 位小寫字母、數字、點號、底線或連字號',
     displayName: '顯示名稱',
-    displayNamePlaceholder: '例如 Alex Chen',
+    displayNamePlaceholder: '例如 John Smith',
     department: '部門 / 團隊',
     departmentPlaceholder: '例如 Product / Engineering',
     optional: '選填',

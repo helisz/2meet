@@ -6,14 +6,14 @@ import {
   DropdownMenu,
   DropdownTrigger,
 } from '@heroui/react';
-import { CalendarDays, Globe, LogIn, LogOut, Plus, Settings } from 'lucide-react';
+import { Globe, LogIn, LogOut, Plus, Settings } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/AuthContext';
 import { setAppLanguage, type SupportedLang } from '../i18n';
-import { HK_TIMEZONE_LABEL } from '../lib/constants';
 import { UserAvatar } from './UserAvatar';
 import { ProfileModal } from './ProfileModal';
+import { LogoMark } from './LogoMark';
 
 const LANG_OPTIONS: Array<{ key: SupportedLang; label: string; short: string }> = [
   { key: 'zh-TW', label: '繁體中文', short: '繁' },
@@ -50,22 +50,12 @@ export const Header: React.FC = () => {
           <Link
             to="/"
             className="flex items-center gap-2.5 group shrink-0"
-            aria-label="TwoMeet Home"
+            aria-label="2Meet Home"
           >
-            <div className="w-8 h-8 rounded-none border border-ink bg-emerald-500 text-canvas flex items-center justify-center group-hover:bg-emerald-600 transition-colors">
-              <CalendarDays className="w-4 h-4 stroke-[2]" />
-            </div>
-            <div className="flex items-baseline gap-2.5">
-              <span className="font-display text-xl font-semibold text-ink tracking-wide">
-                {t('app.name')}
-              </span>
-              <span
-                className="hidden sm:inline-block font-mono text-[10px] font-medium tracking-wider text-ink-muted bg-subtle border border-ink/40 px-1.5 py-0.5 rounded-none"
-                title={t('app.timezoneHint')}
-              >
-                {HK_TIMEZONE_LABEL}
-              </span>
-            </div>
+            <LogoMark className="w-8 h-8 shrink-0 transition-transform duration-150 group-hover:scale-[1.04]" />
+            <span className="font-display text-xl font-semibold text-ink tracking-wide">
+              {t('app.name')}
+            </span>
           </Link>
 
           {/* Center nav (desktop) */}

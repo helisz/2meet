@@ -42,7 +42,7 @@ const AppShell: React.FC = () => {
 
       <footer className="border-t border-ink py-5 mt-10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2 font-mono text-xs text-ink-muted">
-          <span className="tabular-nums">TwoMeet · {__APP_VERSION__}</span>
+          <span className="tabular-nums">2Meet · {__APP_VERSION__}</span>
           <span>{t('app.timezone')}</span>
         </div>
       </footer>
