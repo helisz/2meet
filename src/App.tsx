@@ -41,9 +41,9 @@ const AppShell: React.FC = () => {
       </main>
 
       <footer className="border-t border-line/70 py-6 mt-10">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-muted">
-          <span>{t('app.footerNote')}</span>
-          <span>{t('app.timezoneHint')}</span>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2 text-xs text-ink-muted">
+          <span className="tabular-nums">TwoMeet · {__APP_VERSION__}</span>
+          <span>{t('app.timezone')}</span>
         </div>
       </footer>
     </div>
