@@ -24,6 +24,17 @@
     font-family: "Newsreader", "Noto Serif TC", "Noto Serif SC", Georgia, serif;
     letter-spacing: -0.02em;
   }
+
+  /* Match browser autofill background to warm card surface */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+    -webkit-text-fill-color: #1f1e1d !important;
+    transition: background-color 9999s ease-in-out 0s;
+    caret-color: #1f1e1d;
+  }
 }
 
 /* Warm subtle scrollbar */

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Input, Tab, Tabs } from '@heroui/react';
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle, KeyRound, User } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/AuthContext';
@@ -92,12 +92,12 @@ export const LoginPage: React.FC = () => {
 
   return (
     <div className="max-w-md mx-auto px-4 py-12 sm:py-16">
-      <div className="warm-card p-6 sm:p-8 space-y-6">
-        <div className="space-y-1.5 text-center">
+      <div className="warm-card p-7 sm:p-9 space-y-6 shadow-soft">
+        <div className="space-y-2 text-center">
           <h1 className="font-display text-3xl font-medium text-ink">
             {mode === 'login' ? t('auth.titleLogin') : t('auth.titleRegister')}
           </h1>
-          <p className="text-sm text-ink-secondary">
+          <p className="text-sm text-ink-secondary leading-relaxed">
             {mode === 'login' ? t('auth.subtitleLogin') : t('auth.subtitleRegister')}
           </p>
         </div>
@@ -118,43 +118,57 @@ export const LoginPage: React.FC = () => {
           fullWidth
           radius="lg"
           classNames={{
-            tabList: 'bg-subtle p-1 border border-line/70',
+            tabList: 'bg-subtle p-1 border border-line/80 rounded-xl',
             cursor: 'bg-surface shadow-sm rounded-lg',
+            tab: 'h-9 text-sm font-medium',
+            tabContent: 'group-data-[selected=true]:text-ink text-ink-secondary',
           }}
         >
           <Tab key="login" title={t('auth.tabLogin')} />
           <Tab key="register" title={t('auth.tabRegister')} />
         </Tabs>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5 pt-1" autoComplete="off">
           <Input
+            name="twomeet-username"
             label={t('auth.username')}
+            labelPlacement="outside"
             placeholder={t('auth.usernamePlaceholder')}
             description={mode === 'register' ? t('auth.usernameHint') : undefined}
             value={username}
             onValueChange={(v) => setUsername(v.toLowerCase())}
-            autoComplete="username"
+            autoComplete="off"
             variant="bordered"
+            startContent={<User className="w-4 h-4 text-ink-muted shrink-0" />}
             classNames={{
-              inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-xl',
+              label: 'text-sm font-medium text-ink-secondary pb-1',
+              inputWrapper:
+                'bg-surface border border-line hover:border-line-strong focus-within:!border-terracotta-500 rounded-xl h-11 shadow-none',
+              input: 'text-sm text-ink placeholder:text-ink-muted/70',
+              description: 'text-xs text-ink-muted pt-1',
             }}
           />
 
           {mode === 'register' && (
             <>
               <Input
+                name="twomeet-display-name"
                 label={t('auth.displayName')}
+                labelPlacement="outside"
                 placeholder={t('auth.displayNamePlaceholder')}
                 value={displayName}
                 onValueChange={setDisplayName}
                 maxLength={40}
                 variant="bordered"
                 classNames={{
-                  inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-xl',
+                  label: 'text-sm font-medium text-ink-secondary pb-1',
+                  inputWrapper:
+                    'bg-surface border border-line hover:border-line-strong focus-within:!border-terracotta-500 rounded-xl h-11 shadow-none',
+                  input: 'text-sm text-ink placeholder:text-ink-muted/70',
                 }}
               />
 
-              <div className="space-y-2 pt-1">
+              <div className="space-y-2.5 pt-1">
                 <div className="flex items-center justify-between">
                   <label className="text-sm font-medium text-ink-secondary">
                     {t('auth.avatarColor')}
@@ -165,13 +179,17 @@ export const LoginPage: React.FC = () => {
                     size="sm"
                   />
                 </div>
-                <ColorPicker value={avatarColor} onChange={setAvatarColor} />
+                <div className="p-3.5 rounded-xl bg-subtle/50 border border-line/80">
+                  <ColorPicker value={avatarColor} onChange={setAvatarColor} />
+                </div>
               </div>
             </>
           )}
 
           <Input
+            name="twomeet-pin"
             label={t('auth.pin')}
+            labelPlacement="outside"
             placeholder={t('auth.pinPlaceholder')}
             value={pin}
             onValueChange={(v) => setPin(v.replace(/\D/g, '').slice(0, 4))}
@@ -180,9 +198,12 @@ export const LoginPage: React.FC = () => {
             maxLength={4}
             autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
             variant="bordered"
+            startContent={<KeyRound className="w-4 h-4 text-ink-muted shrink-0" />}
             classNames={{
-              inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-xl',
-              input: 'tracking-[0.4em] text-lg font-medium',
+              label: 'text-sm font-medium text-ink-secondary pb-1',
+              inputWrapper:
+                'bg-surface border border-line hover:border-line-strong focus-within:!border-terracotta-500 rounded-xl h-11 shadow-none',
+              input: 'tracking-[0.35em] text-base font-medium text-ink placeholder:text-ink-muted/70',
             }}
           />
 
@@ -197,7 +218,7 @@ export const LoginPage: React.FC = () => {
             type="submit"
             color="primary"
             isLoading={submitting}
-            className="w-full h-11 rounded-xl font-medium text-sm"
+            className="w-full h-11 rounded-xl font-medium text-sm bg-terracotta-500 hover:bg-terracotta-600 text-white shadow-sm mt-2"
           >
             {mode === 'login' ? t('auth.submitLogin') : t('auth.submitRegister')}
           </Button>
