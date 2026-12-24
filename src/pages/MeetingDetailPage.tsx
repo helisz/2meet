@@ -1100,6 +1100,23 @@ export const MeetingDetailPage: React.FC = () => {
                 granularity={newGranularity}
                 onGranularityChange={setNewGranularity}
                 onChangeSlotsByDate={setNewSlotsByDate}
+                onRemoveDate={(date) => {
+                  setNewDates((prev) => prev.filter((d) => d !== date));
+                  setNewSlotsByDate((prev) => {
+                    const next = { ...prev };
+                    delete next[date];
+                    return next;
+                  });
+                }}
+                onRemoveDates={(datesToRemove) => {
+                  const removeSet = new Set(datesToRemove);
+                  setNewDates((prev) => prev.filter((d) => !removeSet.has(d)));
+                  setNewSlotsByDate((prev) => {
+                    const next = { ...prev };
+                    for (const d of datesToRemove) delete next[d];
+                    return next;
+                  });
+                }}
               />
             )}
 
