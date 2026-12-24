@@ -15,6 +15,13 @@ import {
   type TimeRangeDraft,
 } from '../components/SlotConfigurator';
 
+const WEEKDAY_ORDER = [1, 2, 3, 4, 5, 6, 0] as const;
+
+function getWeekdayIndex(dateStr: string): number {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+}
+
 export const CreateMeetingPage: React.FC = () => {
   const { t } = useTranslation();
   const { user, token, initializing } = useAuth();
@@ -25,12 +32,35 @@ export const CreateMeetingPage: React.FC = () => {
   const [description, setDescription] = useState('');
   const [visibility, setVisibility] = useState<Visibility>('public');
   const [selectedDates, setSelectedDates] = useState<string[]>([]);
+  const [workingDays, setWorkingDays] = useState<number[]>([1, 2, 3, 4, 5]);
   const [autoVoteCreator, setAutoVoteCreator] = useState(true);
 
   const [granularity, setGranularity] = useState<15 | 30>(30);
   const [slotsByDate, setSlotsByDate] = useState<Record<string, TimeRangeDraft[]>>({});
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const weekdaysShort = t('create.weekdaysShort', { returnObjects: true }) as string[];
+  const offDaysSelected = selectedDates.filter(
+    (d) => !workingDays.includes(getWeekdayIndex(d))
+  );
+
+  const toggleWorkingDay = (dayIdx: number) => {
+    setWorkingDays((prev) =>
+      prev.includes(dayIdx) ? prev.filter((d) => d !== dayIdx) : [...prev, dayIdx]
+    );
+  };
+
+  const handleRemoveOffDays = () => {
+    if (offDaysSelected.length === 0) return;
+    const offSet = new Set(offDaysSelected);
+    setSelectedDates((prev) => prev.filter((d) => !offSet.has(d)));
+    setSlotsByDate((prev) => {
+      const next = { ...prev };
+      for (const d of offDaysSelected) delete next[d];
+      return next;
+    });
+  };
 
   useEffect(() => {
     if (!initializing && !user) {
@@ -257,16 +287,55 @@ export const CreateMeetingPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Right: Calendar */}
-          <div className="lg:col-span-2 space-y-3">
-            <div className="flex items-center justify-between">
-              <label className="text-sm font-medium text-ink">{t('create.selectDates')}</label>
-              <span className="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-[10px]">
-                {t('create.selectedDatesCount', { count: selectedDates.length })}
-              </span>
+          {/* Right: Calendar + Working Days */}
+          <div className="lg:col-span-2 space-y-4">
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between">
+                <label className="text-sm font-medium text-ink">{t('create.selectDates')}</label>
+                <span className="font-mono text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-[8px]">
+                  {t('create.selectedDatesCount', { count: selectedDates.length })}
+                </span>
+              </div>
+              <MultiCalendar selectedDates={selectedDates} onChange={handleDatesChange} />
+              <p className="text-xs text-ink-muted">{t('create.selectDatesHint')}</p>
             </div>
-            <MultiCalendar selectedDates={selectedDates} onChange={handleDatesChange} />
-            <p className="text-xs text-ink-muted">{t('create.selectDatesHint')}</p>
+
+            {/* Working Days panel — consistent card style with Step 2 controls */}
+            <div className="warm-card p-4 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <label className="block text-xs font-semibold text-ink-secondary">
+                  {t('create.workingDays')}
+                </label>
+                {offDaysSelected.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleRemoveOffDays}
+                    className="text-[11px] font-medium text-signal hover:underline"
+                  >
+                    {t('create.removeOffDays', { count: offDaysSelected.length })}
+                  </button>
+                )}
+              </div>
+              <div className="grid grid-cols-7 gap-1.5">
+                {WEEKDAY_ORDER.map((dayIdx) => {
+                  const active = workingDays.includes(dayIdx);
+                  return (
+                    <button
+                      key={dayIdx}
+                      type="button"
+                      onClick={() => toggleWorkingDay(dayIdx)}
+                      className={`h-9 rounded-[8px] border text-xs font-medium transition-colors ${
+                        active
+                          ? 'bg-emerald-500 text-[#FAFDFB] border-emerald-700'
+                          : 'bg-surface text-ink-muted border-line-btn hover:border-line-btn-hover'
+                      }`}
+                    >
+                      {weekdaysShort[dayIdx]}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       ) : (
@@ -274,6 +343,7 @@ export const CreateMeetingPage: React.FC = () => {
           dates={selectedDates}
           slotsByDate={slotsByDate}
           granularity={granularity}
+          workingDays={workingDays}
           onGranularityChange={setGranularity}
           onChangeSlotsByDate={setSlotsByDate}
           onRemoveDate={(date) => {
@@ -281,15 +351,6 @@ export const CreateMeetingPage: React.FC = () => {
             setSlotsByDate((prev) => {
               const next = { ...prev };
               delete next[date];
-              return next;
-            });
-          }}
-          onRemoveDates={(datesToRemove) => {
-            const removeSet = new Set(datesToRemove);
-            setSelectedDates((prev) => prev.filter((d) => !removeSet.has(d)));
-            setSlotsByDate((prev) => {
-              const next = { ...prev };
-              for (const d of datesToRemove) delete next[d];
               return next;
             });
           }}

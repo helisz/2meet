@@ -5,7 +5,6 @@ import { AlertCircle, Building2, User } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/AuthContext';
-import { AVATAR_COLOR_PRESETS } from '../lib/constants';
 import { BP_NORMAL } from '../lib/motion';
 import { AppButton } from '../components/AppButton';
 import { ColorPicker } from '../components/ColorPicker';
@@ -24,7 +23,7 @@ export const LoginPage: React.FC = () => {
   const [username, setUsername] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [department, setDepartment] = useState('');
-  const [avatarColor, setAvatarColor] = useState<string>(AVATAR_COLOR_PRESETS[0].hex);
+  const [avatarColor, setAvatarColor] = useState<string>('#107A57');
   const [pin, setPin] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);

@@ -1,17 +1,19 @@
 /**
- * 与 Tandem (dose) 柔和日光纸面 + 半透明塑料色彩体系和谐统一的头像色板
+ * 12 款按色谱顺序排列的头像预设色（红 → 珊瑚 → 杏橙 → 暖金 → 苔绿 → 翡翠 → 深青 → 蓝 → 靛蓝 → 紫 → 梅红 → 炭绿）
  */
 export const AVATAR_COLOR_PRESETS = [
+  { hex: '#C94B43', label: 'Crimson' },
+  { hex: '#D47259', label: 'Coral' },
+  { hex: '#D98C4E', label: 'Apricot' },
+  { hex: '#C99D2E', label: 'Warm Honey' },
+  { hex: '#758E4F', label: 'Moss Olive' },
   { hex: '#107A57', label: 'Emerald' },
-  { hex: '#0B6346', label: 'Deep Mint' },
-  { hex: '#3B9E7E', label: 'Seafoam' },
-  { hex: '#4B82A6', label: 'Sky Slate' },
-  { hex: '#7D6BA8', label: 'Soft Iris' },
-  { hex: '#C96A7C', label: 'Blush Rose' },
-  { hex: '#D4854E', label: 'Apricot' },
-  { hex: '#C99A2E', label: 'Warm Honey' },
-  { hex: '#5F746C', label: 'Sage Gray' },
-  { hex: '#2B3D37', label: 'Forest Ink' },
+  { hex: '#1E7A7A', label: 'Deep Teal' },
+  { hex: '#3B7EA1', label: 'Ocean Blue' },
+  { hex: '#4E6796', label: 'Slate Indigo' },
+  { hex: '#7562A3', label: 'Iris Purple' },
+  { hex: '#A85C7E', label: 'Plum Rose' },
+  { hex: '#35453E', label: 'Forest Ink' },
 ] as const;
 
 export const QUICK_SLOT_TEMPLATES: Array<{ start_time: string; end_time: string }> = [

@@ -17,7 +17,7 @@
   --td-accent-soft: #C7EBD9;
   --td-glint: rgba(255, 255, 255, 0.85);
   --td-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --td-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+  --td-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .42 -.16'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 @layer base {
@@ -36,6 +36,7 @@
       var(--td-grain),
       radial-gradient(95% 70% at 90% 10%, rgba(235, 229, 200, 0.45), transparent 65%),
       radial-gradient(80% 60% at 10% 8%, rgba(255, 255, 255, 0.65), transparent 55%);
+    background-repeat: repeat, no-repeat, no-repeat;
     background-attachment: fixed;
     color: var(--td-ink);
   }
@@ -44,6 +45,26 @@
     font-family: "Newsreader", "Noto Serif SC", "Noto Serif TC", Georgia, serif;
     font-weight: 700;
     letter-spacing: -0.015em;
+  }
+
+  /* Remove browser default blue focus outline on all form inputs */
+  input,
+  textarea,
+  select,
+  input:focus,
+  textarea:focus,
+  select:focus,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [data-slot="input-wrapper"]:focus-within,
+  [data-slot="trigger"]:focus-visible {
+    outline: none !important;
+  }
+
+  [data-slot="input-wrapper"][data-focus="true"] {
+    border-color: #107A57 !important;
+    box-shadow: none !important;
   }
 
   input:-webkit-autofill,

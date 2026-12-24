@@ -51,15 +51,15 @@ export const Header: React.FC = () => {
         }}
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-[70px] flex items-center justify-between gap-4">
-          {/* Left: Brand + Nav links (Tandem tray style) */}
+          {/* Left: Brand + Nav links */}
           <div className="flex items-center gap-7 min-w-0">
             <Link
               to="/"
-              className="flex items-center gap-2.5 group shrink-0"
+              className="inline-flex items-center gap-2.5 shrink-0"
               aria-label="2Meet Home"
             >
-              <LogoMark className="w-8 h-8 transition-transform duration-150 group-hover:-translate-y-0.5" />
-              <span className="font-display text-[22px] font-bold text-ink tracking-[-0.035em] leading-none">
+              <LogoMark className="w-8 h-8 sm:w-9 sm:h-9" />
+              <span className="font-display text-[1.55em] sm:text-[2em] font-bold text-ink tracking-[-0.025em] leading-none pt-[2px]">
                 {t('app.name')}
               </span>
             </Link>
@@ -88,7 +88,7 @@ export const Header: React.FC = () => {
             </nav>
           </div>
 
-          {/* Right actions */}
+          {/* Right actions — language button & user box share exact height and rounded-[10px] */}
           <div className="flex items-center gap-2.5 shrink-0">
             <Dropdown placement="bottom-end">
               <DropdownTrigger>
@@ -119,7 +119,7 @@ export const Header: React.FC = () => {
                   <AppButton
                     intent="secondary"
                     size="md"
-                    className="min-w-0 pl-1.5 pr-3 rounded-full"
+                    className="min-w-0 pl-2 pr-3"
                   >
                     <UserAvatar
                       name={user.display_name}

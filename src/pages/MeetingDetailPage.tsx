@@ -1052,15 +1052,6 @@ export const MeetingDetailPage: React.FC = () => {
                     return next;
                   });
                 }}
-                onRemoveDates={(datesToRemove) => {
-                  const removeSet = new Set(datesToRemove);
-                  setNewDates((prev) => prev.filter((d) => !removeSet.has(d)));
-                  setNewSlotsByDate((prev) => {
-                    const next = { ...prev };
-                    for (const d of datesToRemove) delete next[d];
-                    return next;
-                  });
-                }}
               />
             )}
 

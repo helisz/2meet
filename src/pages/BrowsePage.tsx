@@ -105,8 +105,8 @@ export const BrowsePage: React.FC = () => {
               onClick={() => setFilter(item.key)}
               className={`px-3 py-1.5 rounded-[8px] text-xs font-medium transition-colors ${
                 filter === item.key
-                  ? 'bg-surface text-ink shadow-sm'
-                  : 'text-ink-secondary hover:text-ink'
+                  ? 'bg-emerald-500 text-[#FAFDFB] border border-emerald-700'
+                  : 'text-ink-secondary hover:text-ink hover:bg-surface/60 border border-transparent'
               }`}
             >
               {item.label}

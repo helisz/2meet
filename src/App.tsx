@@ -4,6 +4,7 @@ import { AlertTriangle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { isSupabaseConfigured } from './lib/supabase';
 import { Header } from './components/Header';
+import { LogoMark } from './components/LogoMark';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
 import { BrowsePage } from './pages/BrowsePage';
@@ -41,9 +42,15 @@ const AppShell: React.FC = () => {
       </main>
 
       <footer className="border-t border-line py-6 mt-12">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2 font-mono text-xs text-ink-muted">
-          <span className="tabular-nums">2Meet · {__APP_VERSION__}</span>
-          <span>{t('app.timezone')}</span>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2 text-xs text-ink-muted">
+          <div className="inline-flex items-center gap-2">
+            <LogoMark variant="bw" className="w-5 h-5" />
+            <span className="font-display text-sm font-bold text-ink-secondary leading-none pt-[1px]">
+              {t('app.name')}
+            </span>
+            <span className="font-mono tabular-nums text-ink-muted">· {__APP_VERSION__}</span>
+          </div>
+          <span className="font-mono">{t('app.timezone')}</span>
         </div>
       </footer>
     </div>
