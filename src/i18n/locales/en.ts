@@ -19,13 +19,23 @@ const en = {
     language: 'Language',
   },
   home: {
-    heroTitle: 'Find a meeting time',
+    heroTitle: 'Find a meeting time\nwithout the back-and-forth',
+    heroSubtitle:
+      'No email sign-up needed. Pick candidate dates, share a link, vote effortlessly, and open a ready-made Outlook invite.',
     createCardTitle: 'Create a meeting',
-    createCardDesc: 'Add details, pick dates, and set time slots.',
+    createCardDesc: 'A guided two-step flow to add details, pick dates, and configure time slots.',
     createCardAction: 'Get started',
-    browseCardTitle: 'Browse meetings',
-    browseCardDesc: 'Public polls and private meetings you joined.',
+    browseCardTitle: 'Browse & vote',
+    browseCardDesc: 'Explore all public polls along with private meetings you created or joined.',
     browseCardAction: 'View meetings',
+    highlights: {
+      lowFrictionTitle: '4-digit PIN sign-in',
+      lowFrictionDesc: 'Simple username and custom avatar palette with 7-day sessions.',
+      realtimeTitle: 'Quota-friendly sync',
+      realtimeDesc: 'Live updates for public polls; manual refresh on private polls.',
+      outlookTitle: 'Outlook-ready invites',
+      outlookDesc: 'Structured invite templates ready to open in your mail app.',
+    },
   },
   auth: {
     titleLogin: 'Sign in',
