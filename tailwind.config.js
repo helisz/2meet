@@ -12,7 +12,8 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"Instrument Sans"', '"Noto Sans TC"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
-        display: ['"Schibsted Grotesk"', '"Noto Sans TC"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+        display: ['"Newsreader"', '"Noto Serif SC"', '"Noto Serif TC"', 'Georgia', 'serif'],
+        serif: ['"Newsreader"', '"Noto Serif SC"', '"Noto Serif TC"', 'Georgia', 'serif'],
         mono: ['"DM Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {

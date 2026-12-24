@@ -110,10 +110,10 @@ export const CreateMeetingPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
       {/* Page Title & Step Indicator */}
       <div className="space-y-4">
-        <h1 className="font-display text-3xl font-medium text-ink">{t('create.title')}</h1>
+        <h1 className="font-display text-3xl font-bold text-ink">{t('create.title')}</h1>
 
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
@@ -121,7 +121,7 @@ export const CreateMeetingPage: React.FC = () => {
               className={`w-7 h-7 rounded-full text-xs font-semibold flex items-center justify-center transition-colors ${
                 step === 1
                   ? 'bg-emerald-500 text-white'
-                  : 'bg-mint-soft0 text-white'
+                  : 'bg-emerald-600 text-white'
               }`}
             >
               {step > 1 ? <Check className="w-3.5 h-3.5" /> : '1'}
@@ -154,28 +154,33 @@ export const CreateMeetingPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
           {/* Left: Form fields */}
           <div className="lg:col-span-3 warm-card p-6 space-y-5">
-            <div className="space-y-1">
+            <div className="space-y-1.5">
+              <label htmlFor="meeting-title" className="block text-sm font-medium text-ink">
+                {t('create.meetingTitle')} <span className="text-signal">*</span>
+              </label>
               <Input
-                label={t('create.meetingTitle')}
-                placeholder={t('create.meetingTitlePlaceholder')}
+                id="meeting-title"
+                aria-label={t('create.meetingTitle')}
                 value={title}
                 onValueChange={setTitle}
                 maxLength={200}
-                isRequired
                 variant="bordered"
                 classNames={{
                   inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-[10px]',
                 }}
               />
-              <div className="text-right text-[11px] text-ink-muted">
+              <div className="text-right font-mono text-[11px] text-ink-muted">
                 {title.length} / 200
               </div>
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-1.5">
+              <label htmlFor="meeting-desc" className="block text-sm font-medium text-ink">
+                {t('create.meetingDesc')}
+              </label>
               <Textarea
-                label={t('create.meetingDesc')}
-                placeholder={t('create.meetingDescPlaceholder')}
+                id="meeting-desc"
+                aria-label={t('create.meetingDesc')}
                 value={description}
                 onValueChange={setDescription}
                 maxLength={1000}
@@ -185,7 +190,7 @@ export const CreateMeetingPage: React.FC = () => {
                   inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-[10px]',
                 }}
               />
-              <div className="text-right text-[11px] text-ink-muted">
+              <div className="text-right font-mono text-[11px] text-ink-muted">
                 {description.length} / 1000
               </div>
             </div>

@@ -60,7 +60,7 @@ export const BrowsePage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="font-display text-3xl font-medium text-ink">{t('browse.title')}</h1>
+          <h1 className="font-display text-3xl font-bold text-ink">{t('browse.title')}</h1>
           <p className="text-sm text-ink-secondary">{t('browse.subtitle')}</p>
         </div>
 
@@ -154,7 +154,7 @@ export const BrowsePage: React.FC = () => {
             >
               <div className="space-y-2.5">
                 <div className="flex items-start justify-between gap-3">
-                  <h2 className="font-display text-xl font-medium text-ink group-hover:text-emerald-600 transition-colors line-clamp-2">
+                  <h2 className="font-display text-xl font-bold text-ink group-hover:text-emerald-600 transition-colors line-clamp-2">
                     {m.title}
                   </h2>
                   <Chip

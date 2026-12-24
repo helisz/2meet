@@ -49,7 +49,7 @@ export const Header: React.FC = () => {
           boxShadow: '0 1px 0 #D6DFD4, 0 2px 0 rgba(255, 255, 255, 0.75)',
         }}
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-[70px] flex items-center justify-between gap-4">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-[70px] flex items-center justify-between gap-4">
           {/* Left: Brand + Nav links (Tandem tray style) */}
           <div className="flex items-center gap-7 min-w-0">
             <Link

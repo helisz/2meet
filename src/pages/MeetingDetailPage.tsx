@@ -456,7 +456,7 @@ export const MeetingDetailPage: React.FC = () => {
   // Loading state
   if (loading) {
     return (
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-6">
         <Skeleton className="h-8 w-1/3 rounded-[10px]" />
         <Skeleton className="h-24 w-full rounded-[10px]" />
         <Skeleton className="h-64 w-full rounded-[10px]" />
@@ -506,7 +506,7 @@ export const MeetingDetailPage: React.FC = () => {
   const { meeting } = detail;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
       {/* Back link */}
       <Link
         to="/browse"
@@ -558,7 +558,7 @@ export const MeetingDetailPage: React.FC = () => {
               </span>
             </div>
 
-            <h1 className="font-display text-2xl sm:text-3xl font-medium text-ink leading-snug">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink leading-snug">
               {meeting.title}
             </h1>
 
@@ -892,7 +892,7 @@ export const MeetingDetailPage: React.FC = () => {
       {/* Time Suggestions Section */}
       <section className="warm-card p-6 space-y-5">
         <div className="space-y-1">
-          <h2 className="font-display text-2xl font-medium text-ink flex items-center gap-2">
+          <h2 className="font-display text-2xl font-bold text-ink flex items-center gap-2">
             <MessageSquarePlus className="w-5 h-5 text-emerald-500" />
             {t('suggestions.title')}
           </h2>
@@ -902,9 +902,8 @@ export const MeetingDetailPage: React.FC = () => {
         {/* Composer */}
         <div className="space-y-2">
           <Textarea
-            placeholder={
-              user ? t('suggestions.placeholder') : t('suggestions.loginToSuggest')
-            }
+            aria-label={t('suggestions.title')}
+            placeholder={user ? undefined : t('suggestions.loginToSuggest')}
             value={suggestionText}
             onValueChange={setSuggestionText}
             maxLength={300}

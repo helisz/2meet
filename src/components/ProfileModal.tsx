@@ -123,7 +123,6 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
             <Input
               id="profile-department"
               aria-label={t('auth.department')}
-              placeholder={t('auth.departmentPlaceholder')}
               value={department}
               onValueChange={setDepartment}
               maxLength={60}

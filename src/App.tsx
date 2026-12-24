@@ -18,7 +18,7 @@ const AppShell: React.FC = () => {
       <Header />
 
       {!isSupabaseConfigured && (
-        <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-4">
+        <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 pt-4">
           <div className="flex items-start gap-3 p-3.5 rounded-[12px] bg-mustard-50 border border-mustard-100 text-mustard-700 text-xs sm:text-sm">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
             <div>
@@ -41,7 +41,7 @@ const AppShell: React.FC = () => {
       </main>
 
       <footer className="border-t border-line py-6 mt-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2 font-mono text-xs text-ink-muted">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2 font-mono text-xs text-ink-muted">
           <span className="tabular-nums">2Meet · {__APP_VERSION__}</span>
           <span>{t('app.timezone')}</span>
         </div>

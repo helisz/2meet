@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Button, Input, Tab, Tabs } from '@heroui/react';
-import { AlertCircle, Building2, KeyRound, User } from 'lucide-react';
+import { AlertCircle, Building2, User } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/AuthContext';
 import { AVATAR_COLOR_PRESETS } from '../lib/constants';
 import { BP_NORMAL } from '../lib/motion';
 import { ColorPicker } from '../components/ColorPicker';
+import { PinInput } from '../components/PinInput';
 import { UserAvatar } from '../components/UserAvatar';
 
 export const LoginPage: React.FC = () => {
@@ -101,7 +102,7 @@ export const LoginPage: React.FC = () => {
   };
 
   const inputWrapperClass =
-    'bg-surface border border-line hover:border-emerald-500 focus-within:!border-emerald-500 rounded-[10px] h-11 shadow-none';
+    'bg-surface border border-line hover:border-line-strong focus-within:!border-emerald-500 rounded-[10px] h-11 shadow-none';
 
   return (
     <div
@@ -112,7 +113,7 @@ export const LoginPage: React.FC = () => {
       <div className="warm-card p-6 sm:p-8 space-y-6">
         {/* Header */}
         <div className="space-y-1.5 text-center">
-          <h1 className="font-display text-3xl font-semibold text-ink">
+          <h1 className="font-display text-3xl font-bold text-ink">
             {mode === 'login' ? t('auth.titleLogin') : t('auth.titleRegister')}
           </h1>
           <p className="text-sm text-ink-secondary">
@@ -121,7 +122,7 @@ export const LoginPage: React.FC = () => {
         </div>
 
         {redirectTo !== '/' && redirectTo.includes('/meetings/') && (
-          <div className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-500 rounded-[10px] px-3.5 py-2.5 flex items-center gap-2">
+          <div className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-500/40 rounded-[10px] px-3.5 py-2.5 flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{t('auth.redirectNotice')}</span>
           </div>
@@ -133,14 +134,15 @@ export const LoginPage: React.FC = () => {
             selectedKey={mode}
             onSelectionChange={(k) => {
               setMode(k as 'login' | 'register');
+              setPin('');
               setError(null);
             }}
             fullWidth
             radius="md"
             classNames={{
               tabList: 'bg-subtle p-1 border border-line rounded-[10px]',
-              cursor: 'bg-surface border border-line shadow-none rounded-[10px]',
-              tab: 'h-9 text-sm font-medium rounded-[10px]',
+              cursor: 'bg-surface border border-line shadow-sm rounded-[8px]',
+              tab: 'h-9 text-sm font-medium rounded-[8px]',
               tabContent: 'group-data-[selected=true]:text-ink text-ink-secondary',
             }}
           >
@@ -158,213 +160,185 @@ export const LoginPage: React.FC = () => {
               exit={{ opacity: 0, y: -4 }}
               transition={BP_NORMAL}
             >
-          {mode === 'login' ? (
-            /* Single-column Sign In */
-            <div className="space-y-5">
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="login-username"
-                  className="block text-sm font-medium text-ink"
-                >
-                  {t('auth.username')}
-                </label>
-                <Input
-                  id="login-username"
-                  name="twomeet-username"
-                  aria-label={t('auth.username')}
-                  placeholder={t('auth.usernamePlaceholder')}
-                  value={username}
-                  onValueChange={(v) => setUsername(v.toLowerCase())}
-                  autoComplete="off"
-                  variant="bordered"
-                  startContent={<User className="w-4 h-4 text-ink-muted shrink-0" />}
-                  classNames={{
-                    inputWrapper: inputWrapperClass,
-                    input: 'text-sm text-ink placeholder:text-ink-muted/70',
-                  }}
-                />
-              </div>
+              {mode === 'login' ? (
+                /* Single-column Sign In */
+                <div className="space-y-5">
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="login-username"
+                      className="block text-sm font-medium text-ink"
+                    >
+                      {t('auth.username')}
+                    </label>
+                    <Input
+                      id="login-username"
+                      name="twomeet-login-id"
+                      aria-label={t('auth.username')}
+                      value={username}
+                      onValueChange={(v) => setUsername(v.toLowerCase())}
+                      autoComplete="off"
+                      variant="bordered"
+                      startContent={<User className="w-4 h-4 text-ink-muted shrink-0" />}
+                      classNames={{
+                        inputWrapper: inputWrapperClass,
+                        input: 'text-sm text-ink',
+                      }}
+                    />
+                  </div>
 
-              <div className="space-y-1.5">
-                <label
-                  htmlFor="login-pin"
-                  className="block text-sm font-medium text-ink"
-                >
-                  {t('auth.pin')}
-                </label>
-                <Input
-                  id="login-pin"
-                  name="twomeet-pin"
-                  aria-label={t('auth.pin')}
-                  placeholder={t('auth.pinPlaceholder')}
-                  value={pin}
-                  onValueChange={(v) => setPin(v.replace(/\D/g, '').slice(0, 4))}
-                  inputMode="numeric"
-                  type="password"
-                  maxLength={4}
-                  autoComplete="current-password"
-                  variant="bordered"
-                  startContent={<KeyRound className="w-4 h-4 text-ink-muted shrink-0" />}
-                  classNames={{
-                    inputWrapper: inputWrapperClass,
-                    input:
-                      'font-mono tracking-[0.35em] text-base font-medium text-ink placeholder:text-ink-muted/70',
-                  }}
-                />
-              </div>
-            </div>
-          ) : (
-            /* Two-column Register on desktop */
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 pt-1">
-              {/* Left column: Account fields */}
-              <div className="space-y-4">
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="reg-username"
-                    className="block text-sm font-medium text-ink"
-                  >
-                    {t('auth.username')} <span className="text-signal">*</span>
-                  </label>
-                  <Input
-                    id="reg-username"
-                    name="twomeet-username"
-                    aria-label={t('auth.username')}
-                    placeholder={t('auth.usernamePlaceholder')}
-                    value={username}
-                    onValueChange={(v) => setUsername(v.toLowerCase())}
-                    autoComplete="off"
-                    variant="bordered"
-                    startContent={<User className="w-4 h-4 text-ink-muted shrink-0" />}
-                    classNames={{
-                      inputWrapper: inputWrapperClass,
-                      input: 'text-sm text-ink placeholder:text-ink-muted/70',
-                    }}
-                  />
-                  <p className="text-xs text-ink-muted leading-snug">
-                    {t('auth.usernameHint')}
-                  </p>
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="login-pin"
+                      className="block text-sm font-medium text-ink"
+                    >
+                      {t('auth.pin')}
+                    </label>
+                    <PinInput
+                      id="login-pin"
+                      value={pin}
+                      onChange={setPin}
+                      ariaLabel={t('auth.pin')}
+                    />
+                  </div>
                 </div>
-
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="reg-display-name"
-                    className="block text-sm font-medium text-ink"
-                  >
-                    {t('auth.displayName')} <span className="text-signal">*</span>
-                  </label>
-                  <Input
-                    id="reg-display-name"
-                    name="twomeet-display-name"
-                    aria-label={t('auth.displayName')}
-                    placeholder={t('auth.displayNamePlaceholder')}
-                    value={displayName}
-                    onValueChange={setDisplayName}
-                    maxLength={40}
-                    variant="bordered"
-                    classNames={{
-                      inputWrapper: inputWrapperClass,
-                      input: 'text-sm text-ink placeholder:text-ink-muted/70',
-                    }}
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="reg-department"
-                    className="flex items-center justify-between text-sm font-medium text-ink"
-                  >
-                    <span>{t('auth.department')}</span>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-ink-muted">
-                      {t('auth.optional')}
-                    </span>
-                  </label>
-                  <Input
-                    id="reg-department"
-                    name="twomeet-department"
-                    aria-label={t('auth.department')}
-                    placeholder={t('auth.departmentPlaceholder')}
-                    value={department}
-                    onValueChange={setDepartment}
-                    maxLength={60}
-                    variant="bordered"
-                    startContent={<Building2 className="w-4 h-4 text-ink-muted shrink-0" />}
-                    classNames={{
-                      inputWrapper: inputWrapperClass,
-                      input: 'text-sm text-ink placeholder:text-ink-muted/70',
-                    }}
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="reg-pin"
-                    className="block text-sm font-medium text-ink"
-                  >
-                    {t('auth.pin')} <span className="text-signal">*</span>
-                  </label>
-                  <Input
-                    id="reg-pin"
-                    name="twomeet-pin"
-                    aria-label={t('auth.pin')}
-                    placeholder={t('auth.pinPlaceholder')}
-                    value={pin}
-                    onValueChange={(v) => setPin(v.replace(/\D/g, '').slice(0, 4))}
-                    inputMode="numeric"
-                    type="password"
-                    maxLength={4}
-                    autoComplete="new-password"
-                    variant="bordered"
-                    startContent={<KeyRound className="w-4 h-4 text-ink-muted shrink-0" />}
-                    classNames={{
-                      inputWrapper: inputWrapperClass,
-                      input:
-                        'font-mono tracking-[0.35em] text-base font-medium text-ink placeholder:text-ink-muted/70',
-                    }}
-                  />
-                </div>
-              </div>
-
-              {/* Right column: Avatar preview & color picker */}
-              <div className="flex flex-col gap-4 md:border-l md:border-line md:pl-8">
-                {/* Live identity preview card */}
-                <div className="flex items-center gap-4 p-4 border border-line bg-subtle/70">
-                  <UserAvatar
-                    name={displayName || username || '?'}
-                    color={avatarColor}
-                    size="lg"
-                  />
-                  <div className="min-w-0">
-                    <p className="font-medium text-ink truncate">
-                      {displayName.trim() || t('auth.displayNamePlaceholder').replace(/^(e\.g\. |例如 )/, '')}
-                    </p>
-                    <p className="font-mono text-xs text-ink-muted truncate">
-                      @{username.trim() || 'username'}
-                    </p>
-                    {department.trim() && (
-                      <p className="text-xs text-emerald-600 font-medium mt-0.5 truncate">
-                        {department.trim()}
+              ) : (
+                /* Two-column Register on desktop */
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 pt-1">
+                  {/* Left column: Account fields */}
+                  <div className="space-y-4">
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="reg-username"
+                        className="block text-sm font-medium text-ink"
+                      >
+                        {t('auth.username')} <span className="text-signal">*</span>
+                      </label>
+                      <Input
+                        id="reg-username"
+                        name="twomeet-reg-id"
+                        aria-label={t('auth.username')}
+                        value={username}
+                        onValueChange={(v) => setUsername(v.toLowerCase())}
+                        autoComplete="off"
+                        variant="bordered"
+                        startContent={<User className="w-4 h-4 text-ink-muted shrink-0" />}
+                        classNames={{
+                          inputWrapper: inputWrapperClass,
+                          input: 'text-sm text-ink',
+                        }}
+                      />
+                      <p className="text-xs text-ink-muted leading-snug">
+                        {t('auth.usernameHint')}
                       </p>
-                    )}
-                  </div>
-                </div>
+                    </div>
 
-                {/* Color picker */}
-                <div className="space-y-2 flex-1">
-                  <label className="block text-sm font-medium text-ink">
-                    {t('auth.avatarColor')}
-                  </label>
-                  <div className="p-4 border border-line bg-subtle/40">
-                    <ColorPicker value={avatarColor} onChange={setAvatarColor} />
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="reg-display-name"
+                        className="block text-sm font-medium text-ink"
+                      >
+                        {t('auth.displayName')} <span className="text-signal">*</span>
+                      </label>
+                      <Input
+                        id="reg-display-name"
+                        name="twomeet-display-name"
+                        aria-label={t('auth.displayName')}
+                        value={displayName}
+                        onValueChange={setDisplayName}
+                        autoComplete="off"
+                        maxLength={40}
+                        variant="bordered"
+                        classNames={{
+                          inputWrapper: inputWrapperClass,
+                          input: 'text-sm text-ink',
+                        }}
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="reg-department"
+                        className="flex items-center justify-between text-sm font-medium text-ink"
+                      >
+                        <span>{t('auth.department')}</span>
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+                          {t('auth.optional')}
+                        </span>
+                      </label>
+                      <Input
+                        id="reg-department"
+                        name="twomeet-department"
+                        aria-label={t('auth.department')}
+                        value={department}
+                        onValueChange={setDepartment}
+                        autoComplete="off"
+                        maxLength={60}
+                        variant="bordered"
+                        startContent={<Building2 className="w-4 h-4 text-ink-muted shrink-0" />}
+                        classNames={{
+                          inputWrapper: inputWrapperClass,
+                          input: 'text-sm text-ink',
+                        }}
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="reg-pin"
+                        className="block text-sm font-medium text-ink"
+                      >
+                        {t('auth.pin')} <span className="text-signal">*</span>
+                      </label>
+                      <PinInput
+                        id="reg-pin"
+                        value={pin}
+                        onChange={setPin}
+                        ariaLabel={t('auth.pin')}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Right column: Avatar preview & color picker */}
+                  <div className="flex flex-col gap-4 md:border-l md:border-line md:pl-8">
+                    {/* Live identity preview card */}
+                    <div className="flex items-center gap-4 p-4 rounded-[12px] border border-line bg-subtle/70">
+                      <UserAvatar
+                        name={displayName || username || '?'}
+                        color={avatarColor}
+                        size="lg"
+                      />
+                      <div className="min-w-0">
+                        <p className="font-medium text-ink truncate">
+                          {displayName.trim() || '—'}
+                        </p>
+                        <p className="font-mono text-xs text-ink-muted truncate">
+                          {username.trim() ? `@${username.trim()}` : '—'}
+                        </p>
+                        {department.trim() && (
+                          <p className="text-xs text-emerald-600 font-medium mt-0.5 truncate">
+                            {department.trim()}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Color picker */}
+                    <div className="space-y-2 flex-1">
+                      <label className="block text-sm font-medium text-ink">
+                        {t('auth.avatarColor')}
+                      </label>
+                      <div className="p-4 rounded-[12px] border border-line bg-subtle/40">
+                        <ColorPicker value={avatarColor} onChange={setAvatarColor} />
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
-          )}
+              )}
             </motion.div>
           </AnimatePresence>
 
           {error && (
-            <div className="text-sm text-signal bg-signal-50 border border-signal px-3.5 py-2.5 flex items-start gap-2">
+            <div className="text-sm text-signal bg-signal-50 border border-signal/40 rounded-[10px] px-3.5 py-2.5 flex items-start gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
