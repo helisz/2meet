@@ -173,8 +173,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
             <Button
               as="a"
               href={mailtoHref}
-              color="primary"
-              className="w-full rounded-[10px] font-medium h-11"
+              className="td-btn-primary w-full h-11 text-sm"
               startContent={<Mail className="w-4 h-4" />}
             >
               {t('share.openOutlook')}
@@ -183,7 +182,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
           </div>
         </ModalBody>
         <ModalFooter>
-          <Button variant="flat" onPress={onClose} className="rounded-[10px]">
+          <Button onPress={onClose} className="td-btn-secondary h-9 px-4 text-sm">
             {t('detail.cancel')}
           </Button>
         </ModalFooter>

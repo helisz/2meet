@@ -13,7 +13,7 @@ export const HomePage: React.FC = () => {
       {/* Subtle morning window daylight band across the paper */}
       <div className="td-window-light" aria-hidden="true" />
 
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-14">
+      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-12">
         {/* Hero: centered bold Serif title + narrower subtitle, no top badge */}
         <motion.section
           initial={{ opacity: 0, y: 10 }}

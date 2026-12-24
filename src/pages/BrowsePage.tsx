@@ -56,7 +56,7 @@ export const BrowsePage: React.FC = () => {
   }, [meetings, search, filter, user?.id]);
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1">
@@ -65,10 +65,9 @@ export const BrowsePage: React.FC = () => {
         </div>
 
         <Button
-          color="primary"
           onPress={() => navigate('/create')}
           startContent={<Plus className="w-4 h-4" />}
-          className="rounded-[10px] font-medium self-start sm:self-auto"
+          className="td-btn-primary h-9 px-4 text-sm self-start sm:self-auto"
         >
           {t('browse.createBtn')}
         </Button>
@@ -84,11 +83,11 @@ export const BrowsePage: React.FC = () => {
           variant="bordered"
           className="sm:max-w-xs"
           classNames={{
-            inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-[10px]',
+            inputWrapper: 'bg-surface border-line-btn hover:border-line-btn-hover rounded-[10px]',
           }}
         />
 
-        <div className="flex flex-wrap gap-1.5 bg-subtle/80 border border-line p-1 rounded-[10px] self-start">
+        <div className="flex flex-wrap gap-1 bg-subtle/80 border border-line-btn p-1 rounded-[10px] self-start">
           {(
             [
               { key: 'all', label: t('browse.filterAll') },

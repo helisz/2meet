@@ -506,7 +506,7 @@ export const MeetingDetailPage: React.FC = () => {
   const { meeting } = detail;
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       {/* Back link */}
       <Link
         to="/browse"
@@ -517,81 +517,80 @@ export const MeetingDetailPage: React.FC = () => {
       </Link>
 
       {/* Meeting header card */}
-      <section className="warm-card p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-          <div className="space-y-2 min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
+      <section className="warm-card p-5 sm:p-6 space-y-4">
+        {/* Top row: Badges (left) + Refresh & Share actions (right) on the exact same row */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <Chip
+              size="sm"
+              variant="flat"
+              className={`h-6 text-[11px] font-medium ${
+                meeting.visibility === 'public'
+                  ? 'bg-mint-soft text-emerald-700 border border-emerald-400/50'
+                  : 'bg-mustard-50 text-mustard-700 border border-mustard-600/40'
+              }`}
+              startContent={
+                meeting.visibility === 'public' ? (
+                  <Globe className="w-3 h-3 ml-1" />
+                ) : (
+                  <Lock className="w-3 h-3 ml-1" />
+                )
+              }
+            >
+              {meeting.visibility === 'public'
+                ? t('detail.publicBadge')
+                : t('detail.privateBadge')}
+            </Chip>
+
+            {isHost && (
               <Chip
                 size="sm"
                 variant="flat"
-                className={`h-6 text-[11px] font-medium ${
-                  meeting.visibility === 'public'
-                    ? 'bg-mint-soft text-emerald-600 border border-mint'
-                    : 'bg-mustard-50 text-mustard-700 border border-mustard-100'
-                }`}
-                startContent={
-                  meeting.visibility === 'public' ? (
-                    <Globe className="w-3 h-3 ml-1" />
-                  ) : (
-                    <Lock className="w-3 h-3 ml-1" />
-                  )
-                }
+                className="bg-emerald-50 text-emerald-700 border border-emerald-400/50 h-6 text-[11px] font-medium"
               >
-                {meeting.visibility === 'public'
-                  ? t('detail.publicBadge')
-                  : t('detail.privateBadge')}
+                {t('detail.hostBadge')}
               </Chip>
-
-              {isHost && (
-                <Chip
-                  size="sm"
-                  variant="flat"
-                  className="bg-emerald-50 text-emerald-700 border border-emerald-200/60 h-6 text-[11px] font-medium"
-                >
-                  {t('detail.hostBadge')}
-                </Chip>
-              )}
-
-              <span className="text-xs text-ink-muted inline-flex items-center gap-1">
-                <Clock className="w-3 h-3" />
-                GMT+8
-              </span>
-            </div>
-
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink leading-snug">
-              {meeting.title}
-            </h1>
-
-            {meeting.description && (
-              <p className="text-sm text-ink-secondary leading-relaxed whitespace-pre-line">
-                {meeting.description}
-              </p>
             )}
+
+            <span className="font-mono text-xs text-ink-muted inline-flex items-center gap-1">
+              <Clock className="w-3 h-3" />
+              GMT+8
+            </span>
           </div>
 
-          {/* Actions */}
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <Button
               size="sm"
-              variant="bordered"
               isLoading={refreshing}
               onPress={() => loadDetail(true)}
               startContent={!refreshing && <RefreshCw className="w-3.5 h-3.5" />}
-              className="rounded-[10px] border-line bg-surface hover:bg-subtle h-9 font-medium"
+              className="td-btn-secondary h-8 px-3 text-xs"
             >
               {refreshing ? t('detail.refreshing') : t('detail.refreshBtn')}
             </Button>
 
             <Button
               size="sm"
-              color="primary"
               onPress={() => setShareOpen(true)}
               startContent={<Share2 className="w-3.5 h-3.5" />}
-              className="rounded-[10px] h-9 font-medium"
+              className="td-btn-primary h-8 px-3.5 text-xs"
             >
               {t('detail.shareBtn')}
             </Button>
           </div>
+        </div>
+
+        {/* Full-width title and description */}
+        <div className="space-y-2">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink leading-snug">
+            {meeting.title}
+          </h1>
+
+          {meeting.description && (
+            <p className="text-sm text-ink-secondary leading-relaxed whitespace-pre-line">
+              {meeting.description}
+            </p>
+          )}
         </div>
 
         {/* Meta footer */}
@@ -626,20 +625,17 @@ export const MeetingDetailPage: React.FC = () => {
           <div className="pt-3 border-t border-line flex flex-wrap items-center gap-2">
             <Button
               size="sm"
-              variant="flat"
               onPress={() => openAddSlotsModal(null)}
               startContent={<CalendarPlus className="w-3.5 h-3.5" />}
-              className="rounded-[10px] bg-subtle hover:bg-line/70 text-ink h-8 font-medium"
+              className="td-btn-secondary h-8 px-3 text-xs"
             >
               {t('detail.addSlotsBtn')}
             </Button>
             <Button
               size="sm"
-              variant="flat"
-              color="danger"
               onPress={() => setConfirmState({ type: 'meeting' })}
               startContent={<Trash2 className="w-3.5 h-3.5" />}
-              className="rounded-[10px] h-8 font-medium ml-auto"
+              className="td-btn-danger h-8 px-3 text-xs ml-auto"
             >
               {t('detail.deleteMeetingBtn')}
             </Button>
@@ -729,15 +725,17 @@ export const MeetingDetailPage: React.FC = () => {
                 key={date}
                 className={`warm-card overflow-hidden ${isPast ? 'opacity-70 bg-subtle/40' : ''}`}
               >
-                {/* Date header */}
-                <div className="px-5 py-3 bg-subtle/50 border-b border-line flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-medium text-ink font-mono text-sm">{formatted.full}</span>
+                {/* Compact date header */}
+                <div className="px-4 py-2.5 bg-subtle/60 border-b border-line flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-xs sm:text-sm font-medium text-ink">
+                      {formatted.full}
+                    </span>
                     {isPast && (
                       <Chip
                         size="sm"
                         variant="flat"
-                        className="bg-line/15 text-ink-muted h-5 text-[11px] font-medium"
+                        className="bg-line/40 text-ink-muted h-5 text-[10px] font-medium"
                       >
                         {t('detail.pastBadge')}
                       </Chip>
@@ -755,7 +753,7 @@ export const MeetingDetailPage: React.FC = () => {
                           voteCount: dayVoteCount,
                         })
                       }
-                      className="text-xs text-ink-muted hover:text-danger inline-flex items-center gap-1 px-2 py-1 rounded-[10px] hover:bg-danger/10 transition-colors"
+                      className="text-xs text-ink-muted hover:text-signal inline-flex items-center gap-1 px-2 py-1 rounded-[8px] hover:bg-signal-50 transition-colors"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       <span className="hidden sm:inline">{t('detail.deleteDayBtn')}</span>
@@ -763,40 +761,41 @@ export const MeetingDetailPage: React.FC = () => {
                   )}
                 </div>
 
-                {/* Slots */}
-                <div className="divide-y divide-line/20">
+                {/* Compact single-row slots */}
+                <div className="divide-y divide-line/70">
                   {slots.map((slot) => {
                     const slotVotes = votesBySlot.get(slot.id) || [];
                     const isMine = Boolean(user && slotVotes.some((v) => v.user_id === user.id));
-                    const visibleVoters = slotVotes.slice(0, 5);
-                    const hiddenVoters = slotVotes.slice(5);
+                    const visibleVoters = slotVotes.slice(0, 6);
+                    const hiddenVoters = slotVotes.slice(6);
 
-                    // Vote View
                     return (
                       <div
                         key={slot.id}
-                        className="flex items-center justify-between gap-3 p-3.5 sm:px-5 hover:bg-subtle/40 transition-colors"
+                        className={`flex items-center justify-between gap-2 px-4 py-2.5 transition-colors ${
+                          isMine && !isPast
+                            ? 'bg-emerald-50/60 hover:bg-emerald-50'
+                            : 'hover:bg-subtle/50'
+                        }`}
                       >
                         <button
                           type="button"
                           disabled={isPast}
                           onClick={() => handleToggleVote(slot)}
-                          className={`flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-left rounded-[10px] p-2 -m-2 transition-colors ${
-                            isPast
-                              ? 'cursor-not-allowed'
-                              : 'cursor-pointer active:translate-y-px'
+                          className={`flex-1 flex items-center justify-between gap-3 text-left min-w-0 ${
+                            isPast ? 'cursor-not-allowed' : 'cursor-pointer'
                           }`}
                         >
-                          <div className="flex items-center gap-3">
+                          <div className="flex items-center gap-3 min-w-0">
                             <motion.span
                               animate={isMine ? { scale: [1, 0.88, 1.08, 1] } : { scale: 1 }}
                               transition={BP_FAST}
-                              className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition-colors duration-150 ${
+                              className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 transition-colors duration-150 ${
                                 isMine
-                                  ? 'bg-emerald-500 border-emerald-600 text-white shadow-sm'
+                                  ? 'bg-emerald-500 border-emerald-600 text-white'
                                   : isPast
                                     ? 'bg-subtle border-line text-transparent'
-                                    : 'bg-surface border-line-strong text-transparent hover:border-emerald-500 hover:bg-emerald-50'
+                                    : 'bg-surface border-line-btn text-transparent hover:border-emerald-500'
                               }`}
                             >
                               <motion.span
@@ -804,85 +803,76 @@ export const MeetingDetailPage: React.FC = () => {
                                 animate={{ scale: isMine ? 1 : 0.3, opacity: isMine ? 1 : 0 }}
                                 transition={BP_FAST}
                               >
-                                <Check className="w-3.5 h-3.5 stroke-[2.6]" />
+                                <Check className="w-3 h-3 stroke-[2.8]" />
                               </motion.span>
                             </motion.span>
 
-                            <div>
-                              <div className="font-mono font-medium text-ink tabular-nums">
-                                {slot.start_time} – {slot.end_time}
-                              </div>
-                              <div className="text-[11px] text-ink-muted">
-                                {isPast
-                                  ? t('detail.pastBadge')
-                                  : isMine
-                                    ? t('detail.selectedYou')
-                                    : t('detail.clickToVote')}
-                              </div>
-                            </div>
+                            <span className="font-mono text-sm font-medium text-ink tabular-nums whitespace-nowrap">
+                              {slot.start_time} – {slot.end_time}
+                            </span>
                           </div>
 
-                        {/* Avatar stack */}
-                        <div className="flex items-center gap-2 pl-9 sm:pl-0">
-                          {slotVotes.length === 0 ? (
-                            <span className="text-xs text-ink-muted italic">
-                              {t('detail.noVotes')}
-                            </span>
-                          ) : (
-                            <>
-                              <div className="flex -space-x-2">
-                                {visibleVoters.map((v) => (
-                                  <Tooltip key={v.id} content={v.user.display_name} delay={150}>
-                                    <div>
-                                      <UserAvatar
-                                        name={v.user.display_name}
-                                        color={v.user.avatar_color}
-                                        size="xs"
-                                      />
-                                    </div>
-                                  </Tooltip>
-                                ))}
-                                {hiddenVoters.length > 0 && (
-                                  <Tooltip
-                                    content={hiddenVoters
-                                      .map((v) => v.user.display_name)
-                                      .join(', ')}
-                                  >
-                                    <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-subtle border border-line text-[10px] font-semibold text-ink-secondary ring-2 ring-white">
-                                      +{hiddenVoters.length}
-                                    </span>
-                                  </Tooltip>
-                                )}
-                              </div>
-                              <span className="text-xs font-medium text-ink-secondary tabular-nums">
-                                {slotVotes.length}
+                          {/* Right: Compact avatar stack + count */}
+                          <div className="flex items-center gap-2 shrink-0">
+                            {slotVotes.length === 0 ? (
+                              <span className="text-xs text-ink-muted">
+                                {t('detail.noVotes')}
                               </span>
-                            </>
-                          )}
-                        </div>
-                      </button>
-
-                      {isHost && (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setConfirmState({
-                              type: 'slot',
-                              slot,
-                              voteCount: slotVotes.length,
-                            })
-                          }
-                          className="p-2 rounded-[10px] text-ink-muted hover:text-danger hover:bg-danger/10 transition-colors shrink-0"
-                          aria-label={t('create.removeSlot')}
-                        >
-                          <Trash2 className="w-4 h-4" />
+                            ) : (
+                              <>
+                                <div className="flex -space-x-1.5">
+                                  {visibleVoters.map((v) => (
+                                    <Tooltip key={v.id} content={v.user.display_name} delay={150}>
+                                      <div>
+                                        <UserAvatar
+                                          name={v.user.display_name}
+                                          color={v.user.avatar_color}
+                                          size="xs"
+                                        />
+                                      </div>
+                                    </Tooltip>
+                                  ))}
+                                  {hiddenVoters.length > 0 && (
+                                    <Tooltip
+                                      content={hiddenVoters
+                                        .map((v) => v.user.display_name)
+                                        .join(', ')}
+                                    >
+                                      <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-subtle border border-line-btn text-[10px] font-mono font-semibold text-ink-secondary ring-2 ring-white">
+                                        +{hiddenVoters.length}
+                                      </span>
+                                    </Tooltip>
+                                  )}
+                                </div>
+                                <span className="font-mono text-xs font-semibold text-ink-secondary tabular-nums min-w-[18px] text-right">
+                                  {slotVotes.length}
+                                </span>
+                              </>
+                            )}
+                          </div>
                         </button>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
+
+                        {isHost && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setConfirmState({
+                                type: 'slot',
+                                slot,
+                                voteCount: slotVotes.length,
+                              })
+                            }
+                            className="p-1.5 rounded-[8px] text-ink-muted hover:text-signal hover:bg-signal-50 transition-colors shrink-0"
+                            aria-label={t('create.removeSlot')}
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
           );
         })}
         </motion.div>
@@ -1083,17 +1073,15 @@ export const MeetingDetailPage: React.FC = () => {
           </ModalBody>
           <ModalFooter>
             <Button
-              variant="flat"
               onPress={() => setAddSlotsOpen(false)}
-              className="rounded-[10px]"
+              className="td-btn-secondary h-9 px-4 text-sm"
             >
               {t('detail.cancel')}
             </Button>
             <Button
-              color="primary"
               isLoading={addingSlots}
               onPress={handleConfirmAddSlots}
-              className="rounded-[10px] font-medium"
+              className="td-btn-primary h-9 px-4 text-sm"
             >
               {t('detail.addSlotsBtn')}
             </Button>
@@ -1159,17 +1147,15 @@ export const MeetingDetailPage: React.FC = () => {
           </ModalBody>
           <ModalFooter>
             <Button
-              variant="flat"
               onPress={() => setConfirmState(null)}
-              className="rounded-[10px]"
+              className="td-btn-secondary h-9 px-4 text-sm"
             >
               {t('detail.cancel')}
             </Button>
             <Button
-              color="danger"
               isLoading={confirmLoading}
               onPress={handleConfirmDelete}
-              className="rounded-[10px] font-medium"
+              className="h-9 px-4 rounded-[10px] font-medium text-sm bg-signal hover:bg-signal-600 text-white border border-signal-700"
             >
               {t('detail.confirmDelete')}
             </Button>

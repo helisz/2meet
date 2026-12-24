@@ -110,7 +110,7 @@ export const CreateMeetingPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       {/* Page Title & Step Indicator */}
       <div className="space-y-4">
         <h1 className="font-display text-3xl font-bold text-ink">{t('create.title')}</h1>
@@ -305,21 +305,19 @@ export const CreateMeetingPage: React.FC = () => {
       <div className="flex items-center justify-between pt-4 border-t border-line">
         {step === 1 ? (
           <Button
-            variant="flat"
             onPress={() => navigate('/')}
-            className="rounded-[10px]"
+            className="td-btn-secondary h-10 px-4 text-sm"
           >
             {t('detail.cancel')}
           </Button>
         ) : (
           <Button
-            variant="flat"
             onPress={() => {
               setError(null);
               setStep(1);
             }}
             startContent={<ArrowLeft className="w-4 h-4" />}
-            className="rounded-[10px]"
+            className="td-btn-secondary h-10 px-4 text-sm"
           >
             {t('create.prevStep')}
           </Button>
@@ -327,19 +325,17 @@ export const CreateMeetingPage: React.FC = () => {
 
         {step === 1 ? (
           <Button
-            color="primary"
             onPress={handleNextStep}
             endContent={<ArrowRight className="w-4 h-4" />}
-            className="rounded-[10px] font-medium px-6"
+            className="td-btn-primary h-10 px-5 text-sm"
           >
             {t('create.nextStep')}
           </Button>
         ) : (
           <Button
-            color="primary"
             isLoading={submitting}
             onPress={handleSubmit}
-            className="rounded-[10px] font-medium px-6"
+            className="td-btn-primary h-10 px-5 text-sm"
           >
             {submitting ? t('create.submitting') : t('create.submit')}
           </Button>

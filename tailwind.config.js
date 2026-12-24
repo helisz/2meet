@@ -23,6 +23,8 @@ export default {
         'subtle-deep': '#E4EFE8',
         line: '#D6DFD4',
         'line-strong': '#B8C9BA',
+        'line-btn': '#9EB0A3',
+        'line-btn-hover': '#6E8577',
         ink: '#172622',
         'ink-secondary': '#344741',
         'ink-muted': '#5F746C',

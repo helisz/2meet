@@ -149,14 +149,13 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
           )}
         </ModalBody>
         <ModalFooter>
-          <Button variant="flat" onPress={onClose} className="rounded-[10px] border border-line">
+          <Button onPress={onClose} className="td-btn-secondary h-9 px-4 text-sm">
             {t('detail.cancel')}
           </Button>
           <Button
-            color="primary"
             isLoading={saving}
             onPress={handleSave}
-            className="rounded-[10px] font-medium border border-line"
+            className="td-btn-primary h-9 px-4 text-sm"
           >
             {t('auth.saveProfile')}
           </Button>

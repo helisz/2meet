@@ -267,7 +267,7 @@ export const SlotConfigurator: React.FC<SlotConfiguratorProps> = ({
               className={`inline-flex items-center gap-1.5 px-3 h-8 rounded-[8px] border text-xs font-medium transition-colors ${
                 settingsOpen
                   ? 'bg-ink text-white border-ink'
-                  : 'bg-surface text-ink border-line hover:bg-subtle'
+                  : 'bg-surface text-ink border-line-btn hover:border-line-btn-hover hover:bg-subtle'
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -626,16 +626,14 @@ export const SlotConfigurator: React.FC<SlotConfiguratorProps> = ({
           </ModalBody>
           <ModalFooter>
             <Button
-              variant="flat"
               onPress={() => setCopyConfirmDate(null)}
-              className="rounded-[10px] border border-line"
+              className="td-btn-secondary h-9 px-4 text-sm"
             >
               {t('detail.cancel')}
             </Button>
             <Button
-              color="primary"
               onPress={handleConfirmCopyToAll}
-              className="rounded-[10px] border border-line font-medium"
+              className="td-btn-primary h-9 px-4 text-sm"
             >
               {t('create.confirmCopy')}
             </Button>
