@@ -120,8 +120,8 @@ export const CreateMeetingPage: React.FC = () => {
             <span
               className={`w-7 h-7 rounded-full text-xs font-semibold flex items-center justify-center transition-colors ${
                 step === 1
-                  ? 'bg-terracotta-500 text-white'
-                  : 'bg-sage-500 text-white'
+                  ? 'bg-emerald-500 text-white'
+                  : 'bg-mint-soft0 text-white'
               }`}
             >
               {step > 1 ? <Check className="w-3.5 h-3.5" /> : '1'}
@@ -137,7 +137,7 @@ export const CreateMeetingPage: React.FC = () => {
             <span
               className={`w-7 h-7 rounded-full text-xs font-semibold flex items-center justify-center transition-colors ${
                 step === 2
-                  ? 'bg-terracotta-500 text-white'
+                  ? 'bg-emerald-500 text-white'
                   : 'bg-subtle text-ink-muted border border-line'
               }`}
             >
@@ -164,7 +164,7 @@ export const CreateMeetingPage: React.FC = () => {
                 isRequired
                 variant="bordered"
                 classNames={{
-                  inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-xl',
+                  inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-none',
                 }}
               />
               <div className="text-right text-[11px] text-ink-muted">
@@ -182,7 +182,7 @@ export const CreateMeetingPage: React.FC = () => {
                 minRows={3}
                 variant="bordered"
                 classNames={{
-                  inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-xl',
+                  inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-none',
                 }}
               />
               <div className="text-right text-[11px] text-ink-muted">
@@ -218,15 +218,15 @@ export const CreateMeetingPage: React.FC = () => {
                       key={opt.value}
                       type="button"
                       onClick={() => setVisibility(opt.value)}
-                      className={`text-left p-3.5 rounded-xl border transition-all ${
+                      className={`text-left p-3.5 rounded-none border transition-all ${
                         active
-                          ? 'bg-terracotta-50/70 border-terracotta-400 ring-1 ring-terracotta-300'
+                          ? 'bg-emerald-50/70 border-emerald-400 ring-1 ring-emerald-300'
                           : 'bg-surface border-line hover:border-line-strong'
                       }`}
                     >
                       <div className="flex items-center gap-2 font-medium text-sm text-ink">
                         <Icon
-                          className={`w-4 h-4 ${active ? 'text-terracotta-600' : 'text-ink-muted'}`}
+                          className={`w-4 h-4 ${active ? 'text-emerald-600' : 'text-ink-muted'}`}
                         />
                         {opt.title}
                       </div>
@@ -255,7 +255,7 @@ export const CreateMeetingPage: React.FC = () => {
           <div className="lg:col-span-2 space-y-3">
             <div className="flex items-center justify-between">
               <label className="text-sm font-medium text-ink">{t('create.selectDates')}</label>
-              <span className="text-xs font-medium text-terracotta-600 bg-terracotta-50 px-2 py-0.5 rounded-md">
+              <span className="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-none">
                 {t('create.selectedDatesCount', { count: selectedDates.length })}
               </span>
             </div>
@@ -274,7 +274,7 @@ export const CreateMeetingPage: React.FC = () => {
       )}
 
       {error && (
-        <div className="text-sm text-danger bg-danger/10 border border-danger/20 px-4 py-3 rounded-xl">
+        <div className="text-sm text-danger bg-danger/10 border border-danger/20 px-4 py-3 rounded-none">
           {error}
         </div>
       )}
@@ -285,7 +285,7 @@ export const CreateMeetingPage: React.FC = () => {
           <Button
             variant="flat"
             onPress={() => navigate('/')}
-            className="rounded-xl"
+            className="rounded-none"
           >
             {t('detail.cancel')}
           </Button>
@@ -297,7 +297,7 @@ export const CreateMeetingPage: React.FC = () => {
               setStep(1);
             }}
             startContent={<ArrowLeft className="w-4 h-4" />}
-            className="rounded-xl"
+            className="rounded-none"
           >
             {t('create.prevStep')}
           </Button>
@@ -308,7 +308,7 @@ export const CreateMeetingPage: React.FC = () => {
             color="primary"
             onPress={handleNextStep}
             endContent={<ArrowRight className="w-4 h-4" />}
-            className="rounded-xl font-medium px-6"
+            className="rounded-none font-medium px-6"
           >
             {t('create.nextStep')}
           </Button>
@@ -317,7 +317,7 @@ export const CreateMeetingPage: React.FC = () => {
             color="primary"
             isLoading={submitting}
             onPress={handleSubmit}
-            className="rounded-xl font-medium px-6"
+            className="rounded-none font-medium px-6"
           >
             {submitting ? t('create.submitting') : t('create.submit')}
           </Button>

@@ -2,10 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* 背景与表面 */
+  --bg-canvas: #F2F1D7;
+  --bg-surface: #E8E7C8;
+  --bg-paper: #F7F6E3;
+
+  /* 品牌与核心色 */
+  --color-primary: #007B69;
+  --color-primary-dark: #005C4E;
+  --color-secondary: #84D2B4;
+
+  /* 强调与状态色 */
+  --color-accent-yellow: #F0BC42;
+  --color-accent-red: #D93829;
+
+  /* 文字与边框 */
+  --text-main: #1F2D2B;
+  --text-muted: #6B7A72;
+  --border-color: #1F2D2B;
+}
+
 @layer base {
   html {
-    background-color: #faf9f5;
-    color: #1f1e1d;
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
     font-family: "Inter", "Noto Sans TC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -13,55 +34,61 @@
 
   body {
     min-height: 100vh;
-    background-color: #faf9f5;
-    background-image: radial-gradient(circle at 12% 8%, rgba(217, 119, 87, 0.055), transparent 36%),
-      radial-gradient(circle at 88% 12%, rgba(95, 122, 97, 0.045), transparent 34%);
-    background-attachment: fixed;
-    color: #1f1e1d;
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
   }
 
   h1, h2, .font-display {
-    font-family: "Newsreader", "Noto Serif TC", "Noto Serif SC", Georgia, serif;
-    letter-spacing: -0.02em;
+    font-family: "Noto Serif SC", "Noto Serif TC", Georgia, serif;
+    letter-spacing: 0.01em;
   }
 
-  /* Match browser autofill background to warm card surface */
+  /* Match browser autofill background to warm parchment paper */
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus,
   input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
-    -webkit-text-fill-color: #1f1e1d !important;
+    -webkit-box-shadow: 0 0 0 1000px #F7F6E3 inset !important;
+    -webkit-text-fill-color: #1F2D2B !important;
     transition: background-color 9999s ease-in-out 0s;
-    caret-color: #1f1e1d;
+    caret-color: #1F2D2B;
   }
 }
 
-/* Warm subtle scrollbar */
+/* Crisp blueprint scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f3f1ea;
+  background: var(--bg-surface);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d5cfc2;
-  border-radius: 9999px;
+  background: var(--text-muted);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #b5afa2;
+  background: var(--text-main);
 }
 
 @layer utilities {
   .warm-card {
-    @apply bg-surface border border-line rounded-2xl shadow-card transition-all duration-200;
+    background-color: var(--bg-paper);
+    border: 1px solid var(--border-color);
+    border-radius: 0;
   }
 
   .warm-card-interactive {
-    @apply warm-card hover:border-line-strong hover:shadow-hover;
+    background-color: var(--bg-paper);
+    border: 1px solid var(--border-color);
+    border-radius: 0;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .warm-card-interactive:hover {
+    background-color: var(--bg-surface);
+    border-color: var(--color-primary);
   }
 }

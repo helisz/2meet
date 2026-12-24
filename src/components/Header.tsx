@@ -52,15 +52,15 @@ export const Header: React.FC = () => {
             className="flex items-center gap-2.5 group shrink-0"
             aria-label="TwoMeet Home"
           >
-            <div className="w-8 h-8 rounded-xl bg-terracotta-500 text-white flex items-center justify-center shadow-sm group-hover:bg-terracotta-600 transition-colors">
-              <CalendarDays className="w-4 h-4 stroke-[2.2]" />
+            <div className="w-8 h-8 rounded-none border border-ink bg-emerald-500 text-canvas flex items-center justify-center group-hover:bg-emerald-600 transition-colors">
+              <CalendarDays className="w-4 h-4 stroke-[2]" />
             </div>
-            <div className="flex items-baseline gap-2">
-              <span className="font-display text-xl font-semibold text-ink tracking-tight">
+            <div className="flex items-baseline gap-2.5">
+              <span className="font-display text-xl font-semibold text-ink tracking-wide">
                 {t('app.name')}
               </span>
               <span
-                className="hidden sm:inline-block text-[11px] font-medium text-ink-muted bg-subtle border border-line px-1.5 py-0.5 rounded-md"
+                className="hidden sm:inline-block font-mono text-[10px] font-medium tracking-wider text-ink-muted bg-subtle border border-ink/40 px-1.5 py-0.5 rounded-none"
                 title={t('app.timezoneHint')}
               >
                 {HK_TIMEZONE_LABEL}
@@ -72,7 +72,7 @@ export const Header: React.FC = () => {
           <nav className="hidden md:flex items-center gap-1">
             <Link
               to="/browse"
-              className={`px-3 py-1.5 rounded-xl text-sm font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-none text-sm font-medium transition-colors ${
                 location.pathname.startsWith('/browse')
                   ? 'bg-subtle text-ink'
                   : 'text-ink-secondary hover:text-ink hover:bg-subtle/60'
@@ -82,7 +82,7 @@ export const Header: React.FC = () => {
             </Link>
             <Link
               to="/create"
-              className={`px-3 py-1.5 rounded-xl text-sm font-medium transition-colors flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded-none text-sm font-medium transition-colors flex items-center gap-1.5 ${
                 location.pathname.startsWith('/create')
                   ? 'bg-subtle text-ink'
                   : 'text-ink-secondary hover:text-ink hover:bg-subtle/60'
@@ -101,7 +101,7 @@ export const Header: React.FC = () => {
                 <Button
                   size="sm"
                   variant="bordered"
-                  className="min-w-0 px-2.5 h-9 rounded-xl border-line bg-surface hover:bg-subtle text-ink-secondary font-medium"
+                  className="min-w-0 px-2.5 h-9 rounded-none border-line bg-surface hover:bg-subtle text-ink-secondary font-medium"
                   startContent={<Globe className="w-3.5 h-3.5" />}
                 >
                   {currentLangShort}
@@ -161,7 +161,7 @@ export const Header: React.FC = () => {
                 size="sm"
                 color="primary"
                 onPress={handleLoginClick}
-                className="h-9 rounded-xl font-medium px-3.5"
+                className="h-9 rounded-none font-medium px-3.5"
                 startContent={<LogIn className="w-3.5 h-3.5" />}
               >
                 <span className="hidden sm:inline">{t('nav.login')}</span>

@@ -1,20 +1,20 @@
 /**
- * 精选与 Claude 暖色调官网视觉风格和谐统一的头像色板
- * 包含同色系暖调（陶土、焦糖、琥珀、玫瑰棕）与柔和低饱和冷调（鼠尾草绿、石板蓝、雾霾青、深暖灰）
+ * 与复古科幻 / 工程图纸（Retro-Futurism / Technical Blueprint）配色和谐统一的头像色板
+ * 包含深翡翠绿、薄荷青、灰橄榄、深炭黑绿、琥珀芥末黄、信号朱红及低饱和工业辅色
  */
 export const AVATAR_COLOR_PRESETS = [
-  // 暖色系（同色系主调）
-  { hex: '#D97757', label: 'Terracotta' }, // Claude 经典陶土橙
-  { hex: '#B85D43', label: 'Rust' },       // 锈红
-  { hex: '#C98A4B', label: 'Ochre' },      // 暖赭石
-  { hex: '#A47551', label: 'Sienna' },     // 焦糖棕
-  { hex: '#B56E78', label: 'Dusty Rose' }, // 干枯玫瑰
-  // 柔和冷色系（冷暖平衡）
-  { hex: '#5F7A61', label: 'Sage' },       // 鼠尾草绿
-  { hex: '#4F7070', label: 'Teal Slate' }, // 灰青绿
-  { hex: '#5A7184', label: 'Slate Blue' }, // 暖石板蓝
-  { hex: '#7A6F8E', label: 'Muted Plum' }, // 雾紫灰
-  { hex: '#4A4742', label: 'Charcoal' },   // 暖炭灰
+  // 核心工业绿/青系
+  { hex: '#007B69', label: 'Emerald' },     // 深翡翠绿（主色）
+  { hex: '#005C4E', label: 'Deep Teal' },   // 深青绿
+  { hex: '#3D8C7D', label: 'Seafoam' },     // 蓝绿海泡
+  { hex: '#5E857B', label: 'Sage Slate' },  // 灰绿石板
+  { hex: '#1F2D2B', label: 'Ink Green' },   // 深炭黑绿
+  // 强调与工业暖冷平衡色
+  { hex: '#C79221', label: 'Mustard' },     // 沉稳琥珀黄
+  { hex: '#D93829', label: 'Signal Red' },  // 信号朱红
+  { hex: '#B55B3D', label: 'Rust Oxide' },  // 氧化锈橙
+  { hex: '#4B6378', label: 'Blueprint' },   // 工程蓝灰
+  { hex: '#6B7A72', label: 'Olive Muted' }, // 灰橄榄绿
 ] as const;
 
 export const QUICK_SLOT_TEMPLATES: Array<{ start_time: string; end_time: string }> = [

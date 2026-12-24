@@ -68,7 +68,7 @@ export const BrowsePage: React.FC = () => {
           color="primary"
           onPress={() => navigate('/create')}
           startContent={<Plus className="w-4 h-4" />}
-          className="rounded-xl font-medium self-start sm:self-auto"
+          className="rounded-none font-medium self-start sm:self-auto"
         >
           {t('browse.createBtn')}
         </Button>
@@ -84,11 +84,11 @@ export const BrowsePage: React.FC = () => {
           variant="bordered"
           className="sm:max-w-xs"
           classNames={{
-            inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-xl',
+            inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-none',
           }}
         />
 
-        <div className="flex flex-wrap gap-1.5 bg-subtle/80 border border-line p-1 rounded-xl self-start">
+        <div className="flex flex-wrap gap-1.5 bg-subtle/80 border border-line p-1 rounded-none self-start">
           {(
             [
               { key: 'all', label: t('browse.filterAll') },
@@ -101,9 +101,9 @@ export const BrowsePage: React.FC = () => {
               key={item.key}
               type="button"
               onClick={() => setFilter(item.key)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-none text-xs font-medium transition-colors ${
                 filter === item.key
-                  ? 'bg-surface text-ink shadow-sm'
+                  ? 'bg-surface text-ink shadow-none'
                   : 'text-ink-secondary hover:text-ink'
               }`}
             >
@@ -118,15 +118,15 @@ export const BrowsePage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className="warm-card p-5 space-y-3">
-              <Skeleton className="h-6 w-2/3 rounded-lg" />
-              <Skeleton className="h-4 w-full rounded-lg" />
-              <Skeleton className="h-4 w-1/2 rounded-lg" />
+              <Skeleton className="h-6 w-2/3 rounded-none" />
+              <Skeleton className="h-4 w-full rounded-none" />
+              <Skeleton className="h-4 w-1/2 rounded-none" />
             </div>
           ))}
         </div>
       ) : filtered.length === 0 ? (
         <div className="warm-card py-16 px-6 text-center space-y-4">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-subtle border border-line flex items-center justify-center text-ink-muted">
+          <div className="w-14 h-14 mx-auto rounded-none bg-subtle border border-line flex items-center justify-center text-ink-muted">
             <CalendarDays className="w-7 h-7 stroke-[1.6]" />
           </div>
           <div className="space-y-1">
@@ -139,7 +139,7 @@ export const BrowsePage: React.FC = () => {
             color="primary"
             onPress={() => navigate('/create')}
             startContent={<Plus className="w-4 h-4" />}
-            className="rounded-xl font-medium"
+            className="rounded-none font-medium"
           >
             {t('browse.emptyAction')}
           </Button>
@@ -154,7 +154,7 @@ export const BrowsePage: React.FC = () => {
             >
               <div className="space-y-2.5">
                 <div className="flex items-start justify-between gap-3">
-                  <h2 className="font-display text-xl font-medium text-ink group-hover:text-terracotta-600 transition-colors line-clamp-2">
+                  <h2 className="font-display text-xl font-medium text-ink group-hover:text-emerald-600 transition-colors line-clamp-2">
                     {m.title}
                   </h2>
                   <Chip
@@ -162,8 +162,8 @@ export const BrowsePage: React.FC = () => {
                     variant="flat"
                     className={`shrink-0 h-6 text-[11px] font-medium ${
                       m.visibility === 'public'
-                        ? 'bg-sage-50 text-sage-600 border border-sage-100'
-                        : 'bg-amberwarm-50 text-amberwarm-700 border border-amberwarm-100'
+                        ? 'bg-mint-soft text-emerald-600 border border-mint'
+                        : 'bg-mustard-50 text-mustard-700 border border-mustard-100'
                     }`}
                     startContent={
                       m.visibility === 'public' ? (
@@ -200,7 +200,7 @@ export const BrowsePage: React.FC = () => {
 
                 <div className="flex items-center gap-3 shrink-0">
                   {m.has_voted && (
-                    <span className="inline-flex items-center gap-1 text-sage-600 font-medium">
+                    <span className="inline-flex items-center gap-1 text-emerald-600 font-medium">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       {t('browse.votedBadge')}
                     </span>

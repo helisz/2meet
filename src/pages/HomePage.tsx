@@ -9,33 +9,40 @@ export const HomePage: React.FC = () => {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-24 space-y-12">
       {/* Hero */}
-      <section className="text-center max-w-xl mx-auto space-y-4">
-        <h1 className="font-display text-4xl sm:text-5xl font-medium text-ink leading-[1.15] whitespace-pre-line tracking-tight">
+      <section className="text-center max-w-2xl mx-auto space-y-5">
+        <div className="inline-flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] text-ink-muted uppercase">
+          <span className="w-6 h-px bg-ink" />
+          <span>TWOMEET · 00</span>
+          <span className="w-6 h-px bg-ink" />
+        </div>
+        <h1 className="font-display text-4xl sm:text-5xl font-semibold text-ink leading-[1.18] whitespace-pre-line tracking-wide">
           {t('home.heroTitle')}
         </h1>
       </section>
 
-      {/* Primary Action Cards */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-3xl mx-auto">
+      {/* Primary Action Cards — flat Swiss grid with 1px ink border */}
+      <section className="grid grid-cols-1 md:grid-cols-2 border border-ink max-w-3xl mx-auto bg-surface">
         <Link
           to="/create"
-          className="group warm-card-interactive p-7 flex flex-col justify-between min-h-[190px] border-line hover:border-terracotta-300 bg-surface"
+          className="group p-7 sm:p-8 flex flex-col justify-between min-h-[200px] border-b md:border-b-0 md:border-r border-ink bg-emerald-500 text-canvas hover:bg-emerald-600 transition-colors relative"
         >
-          <div className="space-y-4">
-            <div className="w-11 h-11 rounded-2xl bg-terracotta-50 border border-terracotta-200/70 text-terracotta-600 flex items-center justify-center group-hover:bg-terracotta-500 group-hover:text-white group-hover:border-terracotta-500 transition-all">
+          <div className="flex items-start justify-between">
+            <div className="w-11 h-11 border border-canvas/70 text-canvas flex items-center justify-center bg-emerald-600/40">
               <CalendarPlus className="w-5 h-5" />
             </div>
-            <div className="space-y-1.5">
-              <h2 className="font-display text-2xl font-medium text-ink">
-                {t('home.createCardTitle')}
-              </h2>
-              <p className="text-sm text-ink-secondary leading-relaxed">
-                {t('home.createCardDesc')}
-              </p>
-            </div>
+            <span className="font-mono text-xs tracking-widest text-mint">01</span>
           </div>
 
-          <div className="pt-6 flex items-center gap-1.5 text-sm font-medium text-terracotta-600 group-hover:text-terracotta-700">
+          <div className="space-y-1.5 pt-6">
+            <h2 className="font-display text-2xl font-semibold text-canvas">
+              {t('home.createCardTitle')}
+            </h2>
+            <p className="text-sm text-canvas/85 leading-relaxed">
+              {t('home.createCardDesc')}
+            </p>
+          </div>
+
+          <div className="pt-6 flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-mustard">
             <span>{t('home.createCardAction')}</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </div>
@@ -43,23 +50,25 @@ export const HomePage: React.FC = () => {
 
         <Link
           to="/browse"
-          className="group warm-card-interactive p-7 flex flex-col justify-between min-h-[190px] bg-surface"
+          className="group p-7 sm:p-8 flex flex-col justify-between min-h-[200px] bg-surface text-ink hover:bg-subtle transition-colors relative"
         >
-          <div className="space-y-4">
-            <div className="w-11 h-11 rounded-2xl bg-subtle border border-line text-ink-secondary flex items-center justify-center group-hover:bg-ink group-hover:text-white group-hover:border-ink transition-all">
+          <div className="flex items-start justify-between">
+            <div className="w-11 h-11 border border-ink bg-mustard text-ink flex items-center justify-center">
               <Compass className="w-5 h-5" />
             </div>
-            <div className="space-y-1.5">
-              <h2 className="font-display text-2xl font-medium text-ink">
-                {t('home.browseCardTitle')}
-              </h2>
-              <p className="text-sm text-ink-secondary leading-relaxed">
-                {t('home.browseCardDesc')}
-              </p>
-            </div>
+            <span className="font-mono text-xs tracking-widest text-ink-muted">02</span>
           </div>
 
-          <div className="pt-6 flex items-center gap-1.5 text-sm font-medium text-ink group-hover:text-terracotta-600 transition-colors">
+          <div className="space-y-1.5 pt-6">
+            <h2 className="font-display text-2xl font-semibold text-ink">
+              {t('home.browseCardTitle')}
+            </h2>
+            <p className="text-sm text-ink-secondary leading-relaxed">
+              {t('home.browseCardDesc')}
+            </p>
+          </div>
+
+          <div className="pt-6 flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-emerald-500 group-hover:text-emerald-600">
             <span>{t('home.browseCardAction')}</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </div>

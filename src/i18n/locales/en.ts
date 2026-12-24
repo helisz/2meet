@@ -52,7 +52,7 @@ const en = {
     errors: {
       INVALID_USERNAME: 'Username must be 3–24 lowercase letters, numbers, or _ . -',
       INVALID_DISPLAY_NAME: 'Display name must be 1–40 characters',
-      INVALID_COLOR: 'Enter a valid 6-digit hex color (e.g. #D97757)',
+      INVALID_COLOR: 'Enter a valid 6-digit hex color (e.g. #007B69)',
       INVALID_PIN: 'PIN must be exactly 4 digits',
       USERNAME_EXISTS: 'Username is already taken. Try signing in instead.',
       INVALID_CREDENTIALS: 'Incorrect username or 4-digit PIN',

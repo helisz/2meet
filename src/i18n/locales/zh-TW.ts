@@ -52,7 +52,7 @@ const zhTW = {
     errors: {
       INVALID_USERNAME: '使用者名稱需為 3–24 位小寫字母、數字或 _ . -',
       INVALID_DISPLAY_NAME: '請輸入 1–40 個字元的顯示名稱',
-      INVALID_COLOR: '請輸入有效的 6 位十六進位顏色值（如 #D97757）',
+      INVALID_COLOR: '請輸入有效的 6 位十六進位顏色值（如 #007B69）',
       INVALID_PIN: 'PIN 必須是 4 位純數字',
       USERNAME_EXISTS: '該使用者名稱已被使用，請換一個或直接登入',
       INVALID_CREDENTIALS: '使用者名稱或 4 位 PIN 不正確',

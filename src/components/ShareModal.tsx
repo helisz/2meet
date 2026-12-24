@@ -100,7 +100,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
       size="lg"
       placement="center"
       classNames={{
-        base: 'bg-surface border border-line rounded-2xl',
+        base: 'bg-surface border border-line rounded-none',
         header: 'border-b border-line/70',
         footer: 'border-t border-line/70',
       }}
@@ -121,7 +121,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                 value={shareUrl}
                 variant="bordered"
                 classNames={{
-                  inputWrapper: 'bg-subtle/60 border-line rounded-xl',
+                  inputWrapper: 'bg-subtle/60 border-line rounded-none',
                 }}
               />
               <Button
@@ -131,7 +131,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                 startContent={
                   linkCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />
                 }
-                className="rounded-xl shrink-0 font-medium"
+                className="rounded-none shrink-0 font-medium"
               >
                 {t('share.copyLink')}
               </Button>
@@ -151,7 +151,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                 startContent={
                   textCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />
                 }
-                className="text-terracotta-600 h-7 rounded-lg font-medium"
+                className="text-emerald-600 h-7 rounded-none font-medium"
               >
                 {t('share.copyTemplate')}
               </Button>
@@ -163,7 +163,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
               maxRows={10}
               variant="bordered"
               classNames={{
-                inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-xl',
+                inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-none',
               }}
             />
           </div>
@@ -174,7 +174,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
               as="a"
               href={mailtoHref}
               color="primary"
-              className="w-full rounded-xl font-medium h-11"
+              className="w-full rounded-none font-medium h-11"
               startContent={<Mail className="w-4 h-4" />}
             >
               {t('share.openOutlook')}
@@ -183,7 +183,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({
           </div>
         </ModalBody>
         <ModalFooter>
-          <Button variant="flat" onPress={onClose} className="rounded-xl">
+          <Button variant="flat" onPress={onClose} className="rounded-none">
             {t('detail.cancel')}
           </Button>
         </ModalFooter>

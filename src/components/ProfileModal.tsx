@@ -23,7 +23,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
   const { t } = useTranslation();
   const { user, updateProfile } = useAuth();
   const [displayName, setDisplayName] = useState(user?.display_name ?? '');
-  const [color, setColor] = useState(user?.avatar_color ?? '#D97757');
+  const [color, setColor] = useState(user?.avatar_color ?? '#007B69');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -65,7 +65,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
       onClose={onClose}
       placement="center"
       classNames={{
-        base: 'bg-surface border border-line rounded-2xl',
+        base: 'bg-surface border border-line rounded-none',
         header: 'border-b border-line/70',
         footer: 'border-t border-line/70',
       }}
@@ -75,7 +75,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
           {t('auth.profileTitle')}
         </ModalHeader>
         <ModalBody className="py-5 space-y-5">
-          <div className="flex items-center gap-4 p-3 rounded-xl bg-subtle/70 border border-line/70">
+          <div className="flex items-center gap-4 p-3 rounded-none bg-subtle/70 border border-line/70">
             <UserAvatar name={displayName || user?.username || '?'} color={color} size="lg" />
             <div>
               <p className="font-medium text-ink">{displayName || user?.display_name}</p>
@@ -90,7 +90,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
             maxLength={40}
             variant="bordered"
             classNames={{
-              inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-xl',
+              inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-none',
             }}
           />
 
@@ -102,18 +102,18 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
           </div>
 
           {error && (
-            <p className="text-sm text-danger bg-danger/10 px-3 py-2 rounded-xl">{error}</p>
+            <p className="text-sm text-danger bg-danger/10 px-3 py-2 rounded-none">{error}</p>
           )}
         </ModalBody>
         <ModalFooter>
-          <Button variant="flat" onPress={onClose} className="rounded-xl">
+          <Button variant="flat" onPress={onClose} className="rounded-none">
             {t('detail.cancel')}
           </Button>
           <Button
             color="primary"
             isLoading={saving}
             onPress={handleSave}
-            className="rounded-xl font-medium"
+            className="rounded-none font-medium"
           >
             {t('auth.saveProfile')}
           </Button>

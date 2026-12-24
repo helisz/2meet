@@ -111,20 +111,20 @@ export const SlotConfigurator: React.FC<SlotConfiguratorProps> = ({
   return (
     <div className="space-y-5">
       {/* Granularity switch */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-subtle/70 border border-line rounded-2xl px-4 py-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-subtle/70 border border-line rounded-none px-4 py-3">
         <div>
           <span className="text-sm font-medium text-ink">{t('create.granularity')}</span>
           <p className="text-xs text-ink-muted mt-0.5">{t('create.granularityNote')}</p>
         </div>
-        <div className="inline-flex rounded-xl bg-surface border border-line p-1 self-start sm:self-auto">
+        <div className="inline-flex rounded-none bg-surface border border-line p-1 self-start sm:self-auto">
           {([30, 15] as const).map((step) => (
             <button
               key={step}
               type="button"
               onClick={() => onGranularityChange(step)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-none text-xs font-medium transition-all ${
                 granularity === step
-                  ? 'bg-terracotta-500 text-white shadow-sm'
+                  ? 'bg-emerald-500 text-white shadow-none'
                   : 'text-ink-secondary hover:text-ink'
               }`}
             >
@@ -149,7 +149,7 @@ export const SlotConfigurator: React.FC<SlotConfiguratorProps> = ({
           return (
             <div
               key={date}
-              className="bg-surface border border-line rounded-2xl overflow-hidden shadow-card flex flex-col"
+              className="bg-surface border border-line rounded-none overflow-hidden shadow-none flex flex-col"
             >
               {/* Card header */}
               <div className="px-4 py-3 bg-subtle/50 border-b border-line/70 flex items-center justify-between gap-2">
@@ -159,7 +159,7 @@ export const SlotConfigurator: React.FC<SlotConfiguratorProps> = ({
                   className="flex items-center gap-2 text-left min-w-0"
                 >
                   <span className="font-medium text-ink truncate">{formatted.full}</span>
-                  <span className="text-xs text-ink-muted bg-surface border border-line px-1.5 py-0.5 rounded-md">
+                  <span className="text-xs text-ink-muted bg-surface border border-line px-1.5 py-0.5 rounded-none">
                     {ranges.length}
                   </span>
                   <span className="md:hidden text-ink-muted">
@@ -175,7 +175,7 @@ export const SlotConfigurator: React.FC<SlotConfiguratorProps> = ({
                   <button
                     type="button"
                     onClick={() => handleCopyToAll(date)}
-                    className="text-xs font-medium text-terracotta-600 hover:text-terracotta-700 inline-flex items-center gap-1 shrink-0 px-2 py-1 rounded-lg hover:bg-terracotta-50 transition-colors"
+                    className="text-xs font-medium text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-1 shrink-0 px-2 py-1 rounded-none hover:bg-emerald-50 transition-colors"
                   >
                     <Copy className="w-3 h-3" />
                     <span className="hidden sm:inline">{t('create.copyToAllDates')}</span>
@@ -195,7 +195,7 @@ export const SlotConfigurator: React.FC<SlotConfiguratorProps> = ({
                       key={`${tpl.start_time}-${tpl.end_time}`}
                       type="button"
                       onClick={() => handleAddRange(date, tpl.start_time, tpl.end_time)}
-                      className="text-[11px] font-medium px-2 py-1 rounded-lg bg-subtle hover:bg-terracotta-50 text-ink-secondary hover:text-terracotta-700 border border-line transition-colors"
+                      className="text-[11px] font-medium px-2 py-1 rounded-none bg-subtle hover:bg-emerald-50 text-ink-secondary hover:text-emerald-700 border border-line transition-colors"
                     >
                       +{tpl.start_time}-{tpl.end_time}
                     </button>
@@ -223,7 +223,7 @@ export const SlotConfigurator: React.FC<SlotConfiguratorProps> = ({
                             }}
                             className="flex-1 min-w-0"
                             classNames={{
-                              trigger: 'bg-surface border-line rounded-xl h-9 min-h-9',
+                              trigger: 'bg-surface border-line rounded-none h-9 min-h-9',
                             }}
                           >
                             {timeOptions.map((opt) => (
@@ -244,7 +244,7 @@ export const SlotConfigurator: React.FC<SlotConfiguratorProps> = ({
                             }}
                             className="flex-1 min-w-0"
                             classNames={{
-                              trigger: `bg-surface rounded-xl h-9 min-h-9 ${
+                              trigger: `bg-surface rounded-none h-9 min-h-9 ${
                                 isInvalid ? 'border-danger' : 'border-line'
                               }`,
                             }}
@@ -257,7 +257,7 @@ export const SlotConfigurator: React.FC<SlotConfiguratorProps> = ({
                           <button
                             type="button"
                             onClick={() => handleRemoveRange(date, range.id)}
-                            className="p-2 rounded-xl text-ink-muted hover:text-danger hover:bg-danger/10 transition-colors shrink-0"
+                            className="p-2 rounded-none text-ink-muted hover:text-danger hover:bg-danger/10 transition-colors shrink-0"
                             aria-label={t('create.removeSlot')}
                           >
                             <Trash2 className="w-4 h-4" />
@@ -274,7 +274,7 @@ export const SlotConfigurator: React.FC<SlotConfiguratorProps> = ({
                             <Chip
                               size="sm"
                               variant="flat"
-                              className="bg-amberwarm-100 text-amberwarm-700 h-5 text-[11px]"
+                              className="bg-mustard-100 text-mustard-700 h-5 text-[11px]"
                               startContent={<AlertTriangle className="w-3 h-3 ml-1" />}
                             >
                               {t('create.overlapBadge')}
@@ -292,7 +292,7 @@ export const SlotConfigurator: React.FC<SlotConfiguratorProps> = ({
                   variant="bordered"
                   onPress={() => handleAddRange(date, '09:30', '12:00')}
                   startContent={<Plus className="w-3.5 h-3.5" />}
-                  className="w-full rounded-xl border-dashed border-line-strong text-ink-secondary hover:text-ink hover:bg-subtle/50 h-9"
+                  className="w-full rounded-none border-dashed border-line-strong text-ink-secondary hover:text-ink hover:bg-subtle/50 h-9"
                 >
                   {t('create.addSlot')}
                 </Button>

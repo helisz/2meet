@@ -24,7 +24,7 @@ export const UserAvatar: React.FC<UserAvatarProps> = ({
   return (
     <span
       className={`inline-flex items-center justify-center rounded-full font-semibold text-white shrink-0 select-none ring-2 ring-white ${SIZE_CLASSES[size]} ${className}`}
-      style={{ backgroundColor: color || '#D97757' }}
+      style={{ backgroundColor: color || '#007B69' }}
       title={name}
       aria-label={name}
     >

@@ -92,7 +92,7 @@ export const LoginPage: React.FC = () => {
 
   return (
     <div className="max-w-md mx-auto px-4 py-12 sm:py-16">
-      <div className="warm-card p-7 sm:p-9 space-y-6 shadow-soft">
+      <div className="warm-card p-7 sm:p-9 space-y-6 shadow-none">
         <div className="space-y-2 text-center">
           <h1 className="font-display text-3xl font-medium text-ink">
             {mode === 'login' ? t('auth.titleLogin') : t('auth.titleRegister')}
@@ -103,7 +103,7 @@ export const LoginPage: React.FC = () => {
         </div>
 
         {redirectTo !== '/' && redirectTo.includes('/meetings/') && (
-          <div className="text-xs text-terracotta-700 bg-terracotta-50 border border-terracotta-200/70 rounded-xl px-3.5 py-2.5 flex items-center gap-2">
+          <div className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200/70 rounded-none px-3.5 py-2.5 flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{t('auth.redirectNotice')}</span>
           </div>
@@ -118,8 +118,8 @@ export const LoginPage: React.FC = () => {
           fullWidth
           radius="lg"
           classNames={{
-            tabList: 'bg-subtle p-1 border border-line/80 rounded-xl',
-            cursor: 'bg-surface shadow-sm rounded-lg',
+            tabList: 'bg-subtle p-1 border border-line/80 rounded-none',
+            cursor: 'bg-surface shadow-none rounded-none',
             tab: 'h-9 text-sm font-medium',
             tabContent: 'group-data-[selected=true]:text-ink text-ink-secondary',
           }}
@@ -143,7 +143,7 @@ export const LoginPage: React.FC = () => {
             classNames={{
               label: 'text-sm font-medium text-ink-secondary pb-1',
               inputWrapper:
-                'bg-surface border border-line hover:border-line-strong focus-within:!border-terracotta-500 rounded-xl h-11 shadow-none',
+                'bg-surface border border-line hover:border-line-strong focus-within:!border-emerald-500 rounded-none h-11 shadow-none',
               input: 'text-sm text-ink placeholder:text-ink-muted/70',
               description: 'text-xs text-ink-muted pt-1',
             }}
@@ -163,7 +163,7 @@ export const LoginPage: React.FC = () => {
                 classNames={{
                   label: 'text-sm font-medium text-ink-secondary pb-1',
                   inputWrapper:
-                    'bg-surface border border-line hover:border-line-strong focus-within:!border-terracotta-500 rounded-xl h-11 shadow-none',
+                    'bg-surface border border-line hover:border-line-strong focus-within:!border-emerald-500 rounded-none h-11 shadow-none',
                   input: 'text-sm text-ink placeholder:text-ink-muted/70',
                 }}
               />
@@ -179,7 +179,7 @@ export const LoginPage: React.FC = () => {
                     size="sm"
                   />
                 </div>
-                <div className="p-3.5 rounded-xl bg-subtle/50 border border-line/80">
+                <div className="p-3.5 rounded-none bg-subtle/50 border border-line/80">
                   <ColorPicker value={avatarColor} onChange={setAvatarColor} />
                 </div>
               </div>
@@ -202,13 +202,13 @@ export const LoginPage: React.FC = () => {
             classNames={{
               label: 'text-sm font-medium text-ink-secondary pb-1',
               inputWrapper:
-                'bg-surface border border-line hover:border-line-strong focus-within:!border-terracotta-500 rounded-xl h-11 shadow-none',
+                'bg-surface border border-line hover:border-line-strong focus-within:!border-emerald-500 rounded-none h-11 shadow-none',
               input: 'tracking-[0.35em] text-base font-medium text-ink placeholder:text-ink-muted/70',
             }}
           />
 
           {error && (
-            <div className="text-sm text-danger bg-danger/10 border border-danger/20 px-3.5 py-2.5 rounded-xl flex items-start gap-2">
+            <div className="text-sm text-danger bg-danger/10 border border-danger/20 px-3.5 py-2.5 rounded-none flex items-start gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
@@ -218,7 +218,7 @@ export const LoginPage: React.FC = () => {
             type="submit"
             color="primary"
             isLoading={submitting}
-            className="w-full h-11 rounded-xl font-medium text-sm bg-terracotta-500 hover:bg-terracotta-600 text-white shadow-sm mt-2"
+            className="w-full h-11 rounded-none font-medium text-sm bg-emerald-500 hover:bg-emerald-600 text-white shadow-none mt-2"
           >
             {mode === 'login' ? t('auth.submitLogin') : t('auth.submitRegister')}
           </Button>

@@ -52,7 +52,7 @@ const zhCN = {
     errors: {
       INVALID_USERNAME: '用户名需为 3–24 位小写字母、数字或 _ . -',
       INVALID_DISPLAY_NAME: '请输入 1–40 个字符的显示名称',
-      INVALID_COLOR: '请输入有效的 6 位十六进制颜色值（如 #D97757）',
+      INVALID_COLOR: '请输入有效的 6 位十六进制颜色值（如 #007B69）',
       INVALID_PIN: 'PIN 必须是 4 位纯数字',
       USERNAME_EXISTS: '该用户名已被使用，请换一个或直接登录',
       INVALID_CREDENTIALS: '用户名或 4 位 PIN 不正确',
