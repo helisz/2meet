@@ -4,15 +4,12 @@ import { ArrowRight, CalendarPlus, Compass, Lock, Mail, Radio } from 'lucide-rea
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BP_NORMAL } from '../lib/motion';
-import { VantaNetBackground } from '../components/VantaNetBackground';
 
 export const HomePage: React.FC = () => {
   const { t } = useTranslation();
 
   return (
-    <>
-      <VantaNetBackground />
-      <div className="relative overflow-x-clip">
+    <div className="relative overflow-x-clip">
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-12">
         {/* Hero: centered bold Serif title + narrower subtitle, no top badge */}
         <motion.section
@@ -131,6 +128,5 @@ export const HomePage: React.FC = () => {
         </motion.section>
       </div>
     </div>
-    </>
   );
 };
