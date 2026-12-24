@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/AuthContext';
 import { AppButton } from './AppButton';
 import { ColorPicker } from './ColorPicker';
-import { UserAvatar } from './UserAvatar';
+import { UserIdentityCard } from './UserHoverCard';
 
 interface ProfileModalProps {
   isOpen: boolean;
@@ -82,16 +82,13 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
           {t('auth.profileTitle')}
         </ModalHeader>
         <ModalBody className="py-5 space-y-5">
-          <div className="flex items-center gap-4 p-3 border border-line bg-subtle/70">
-            <UserAvatar name={displayName || user?.username || '?'} color={color} size="lg" />
-            <div className="min-w-0">
-              <p className="font-medium text-ink truncate">{displayName || user?.display_name}</p>
-              <p className="font-mono text-xs text-ink-muted truncate">@{user?.username}</p>
-              {department.trim() && (
-                <p className="text-xs text-emerald-600 font-medium truncate">{department.trim()}</p>
-              )}
-            </div>
-          </div>
+          <UserIdentityCard
+            displayName={displayName || user?.display_name || ''}
+            username={user?.username || ''}
+            department={department}
+            avatarColor={color}
+            size="lg"
+          />
 
           <div className="space-y-1.5">
             <label htmlFor="profile-display-name" className="block text-sm font-medium text-ink">

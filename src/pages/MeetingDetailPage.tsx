@@ -17,6 +17,7 @@ import {
 import { BP_FAST, BP_NORMAL } from '../lib/motion';
 import { AppButton } from '../components/AppButton';
 import { ResultsPanel } from '../components/ResultsPanel';
+import { UserHoverCard } from '../components/UserHoverCard';
 import {
   ArrowLeft,
   CalendarPlus,
@@ -559,7 +560,8 @@ export const MeetingDetailPage: React.FC = () => {
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {/* Desktop actions: same row as badges */}
+          <div className="hidden sm:flex flex-wrap items-center gap-2 shrink-0">
             <AppButton
               intent="secondary"
               size="sm"
@@ -582,29 +584,57 @@ export const MeetingDetailPage: React.FC = () => {
         </div>
 
         {/* Full-width title and description */}
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink leading-snug">
             {meeting.title}
           </h1>
 
           {meeting.description && (
-            <p className="text-sm text-ink-secondary leading-relaxed whitespace-pre-line">
+            <p className="text-[1em] text-ink-secondary leading-relaxed whitespace-pre-line">
               {meeting.description}
             </p>
           )}
         </div>
 
+        {/* Mobile actions: placed at bottom of meeting body */}
+        <div className="flex sm:hidden items-center gap-2 pt-1">
+          <AppButton
+            intent="secondary"
+            size="sm"
+            isLoading={refreshing}
+            onPress={() => loadDetail(true)}
+            startContent={!refreshing && <RefreshCw className="w-3.5 h-3.5" />}
+            className="flex-1"
+          >
+            {refreshing ? t('detail.refreshing') : t('detail.refreshBtn')}
+          </AppButton>
+
+          <AppButton
+            intent="primary"
+            size="sm"
+            onPress={() => setShareOpen(true)}
+            startContent={<Share2 className="w-3.5 h-3.5" />}
+            className="flex-1"
+          >
+            {t('detail.shareBtn')}
+          </AppButton>
+        </div>
+
         {/* Meta footer */}
         <div className="pt-3 border-t border-line flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted">
           <div className="flex items-center gap-2">
-            <UserAvatar
-              name={meeting.creator.display_name}
-              color={meeting.creator.avatar_color}
-              size="xs"
-            />
-            <span className="font-medium text-ink-secondary">
-              {meeting.creator.display_name}
-            </span>
+            <UserHoverCard user={meeting.creator}>
+              <span className="inline-flex items-center gap-2 cursor-default">
+                <UserAvatar
+                  name={meeting.creator.display_name}
+                  color={meeting.creator.avatar_color}
+                  size="xs"
+                />
+                <span className="font-medium text-ink-secondary hover:text-ink transition-colors">
+                  {meeting.creator.display_name}
+                </span>
+              </span>
+            </UserHoverCard>
             <span>·</span>
             <span>{t('detail.participantsCount', { count: totalParticipants })}</span>
           </div>
@@ -725,7 +755,7 @@ export const MeetingDetailPage: React.FC = () => {
             return (
               <section
                 key={date}
-                className={`warm-card overflow-hidden ${isPast ? 'opacity-70 bg-subtle/40' : ''}`}
+                className={`warm-card overflow-hidden ${isPast ? 'opacity-50 bg-subtle/60 text-ink-muted' : ''}`}
               >
                 {/* Compact date header */}
                 <div className="px-4 py-2.5 bg-subtle/60 border-b border-line flex items-center justify-between gap-2">
@@ -824,7 +854,7 @@ export const MeetingDetailPage: React.FC = () => {
                               <>
                                 <div className="flex -space-x-1.5">
                                   {visibleVoters.map((v) => (
-                                    <Tooltip key={v.id} content={v.user.display_name} delay={150}>
+                                    <UserHoverCard key={v.id} user={v.user}>
                                       <div>
                                         <UserAvatar
                                           name={v.user.display_name}
@@ -832,7 +862,7 @@ export const MeetingDetailPage: React.FC = () => {
                                           size="xs"
                                         />
                                       </div>
-                                    </Tooltip>
+                                    </UserHoverCard>
                                   ))}
                                   {hiddenVoters.length > 0 && (
                                     <Tooltip
@@ -947,14 +977,18 @@ export const MeetingDetailPage: React.FC = () => {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2">
-                      <UserAvatar
-                        name={sg.user.display_name}
-                        color={sg.user.avatar_color}
-                        size="xs"
-                      />
-                      <span className="text-sm font-medium text-ink">
-                        {sg.user.display_name}
-                      </span>
+                      <UserHoverCard user={sg.user}>
+                        <span className="inline-flex items-center gap-2 cursor-default">
+                          <UserAvatar
+                            name={sg.user.display_name}
+                            color={sg.user.avatar_color}
+                            size="xs"
+                          />
+                          <span className="text-sm font-medium text-ink hover:text-emerald-700 transition-colors">
+                            {sg.user.display_name}
+                          </span>
+                        </span>
+                      </UserHoverCard>
                       <span className="text-[11px] text-ink-muted">
                         {formatDateTimeHK(sg.created_at, i18n.language)}
                       </span>

@@ -9,6 +9,7 @@ import { isSupabaseConfigured } from '../lib/supabase';
 import type { MeetingSummary } from '../types';
 import { AppButton } from '../components/AppButton';
 import { UserAvatar } from '../components/UserAvatar';
+import { UserHoverCard } from '../components/UserHoverCard';
 
 type FilterType = 'all' | 'public' | 'private' | 'joined';
 
@@ -182,23 +183,25 @@ export const BrowsePage: React.FC = () => {
                 </div>
 
                 {m.description && (
-                  <p className="text-sm text-ink-secondary line-clamp-2 leading-relaxed">
+                  <p className="text-[1em] text-ink-secondary line-clamp-2 leading-relaxed">
                     {m.description}
                   </p>
                 )}
               </div>
 
               <div className="pt-3 border-t border-line flex items-center justify-between gap-3 text-xs text-ink-muted">
-                <div className="flex items-center gap-2 min-w-0">
-                  <UserAvatar
-                    name={m.creator.display_name}
-                    color={m.creator.avatar_color}
-                    size="xs"
-                  />
-                  <span className="truncate font-medium text-ink-secondary">
-                    {m.creator.display_name}
-                  </span>
-                </div>
+                <UserHoverCard user={m.creator}>
+                  <div className="flex items-center gap-2 min-w-0">
+                    <UserAvatar
+                      name={m.creator.display_name}
+                      color={m.creator.avatar_color}
+                      size="xs"
+                    />
+                    <span className="truncate font-medium text-ink-secondary hover:text-ink transition-colors">
+                      {m.creator.display_name}
+                    </span>
+                  </div>
+                </UserHoverCard>
 
                 <div className="flex items-center gap-3 shrink-0">
                   {m.has_voted && (

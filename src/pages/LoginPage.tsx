@@ -9,7 +9,7 @@ import { BP_NORMAL } from '../lib/motion';
 import { AppButton } from '../components/AppButton';
 import { ColorPicker } from '../components/ColorPicker';
 import { PinInput } from '../components/PinInput';
-import { UserAvatar } from '../components/UserAvatar';
+import { UserIdentityCard } from '../components/UserHoverCard';
 
 export const LoginPage: React.FC = () => {
   const { t } = useTranslation();
@@ -300,27 +300,13 @@ export const LoginPage: React.FC = () => {
 
                   {/* Right column: Avatar preview & color picker */}
                   <div className="flex flex-col gap-4 md:border-l md:border-line md:pl-8">
-                    {/* Live identity preview card */}
-                    <div className="flex items-center gap-4 p-4 rounded-[12px] border border-line bg-subtle/70">
-                      <UserAvatar
-                        name={displayName || username || '?'}
-                        color={avatarColor}
-                        size="lg"
-                      />
-                      <div className="min-w-0">
-                        <p className="font-medium text-ink truncate">
-                          {displayName.trim() || '—'}
-                        </p>
-                        <p className="font-mono text-xs text-ink-muted truncate">
-                          {username.trim() ? `@${username.trim()}` : '—'}
-                        </p>
-                        {department.trim() && (
-                          <p className="text-xs text-emerald-600 font-medium mt-0.5 truncate">
-                            {department.trim()}
-                          </p>
-                        )}
-                      </div>
-                    </div>
+                    <UserIdentityCard
+                      displayName={displayName}
+                      username={username}
+                      department={department}
+                      avatarColor={avatarColor}
+                      size="lg"
+                    />
 
                     {/* Color picker */}
                     <div className="space-y-2 flex-1">
