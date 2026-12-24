@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Button, Input, Switch, Textarea, addToast } from '@heroui/react';
+import { Input, Switch, Textarea, addToast } from '@heroui/react';
 import { ArrowLeft, ArrowRight, Check, Globe, Lock } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +7,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { rpcCreateMeeting } from '../lib/api';
 import { timeToMinutes } from '../lib/date';
 import type { SlotInput, Visibility } from '../types';
+import { AppButton } from '../components/AppButton';
 import { MultiCalendar } from '../components/MultiCalendar';
 import {
   SlotConfigurator,
@@ -304,41 +305,41 @@ export const CreateMeetingPage: React.FC = () => {
       {/* Footer nav */}
       <div className="flex items-center justify-between pt-4 border-t border-line">
         {step === 1 ? (
-          <Button
-            onPress={() => navigate('/')}
-            className="td-btn-secondary h-10 px-4 text-sm"
-          >
+          <AppButton intent="secondary" size="md" onPress={() => navigate('/')}>
             {t('detail.cancel')}
-          </Button>
+          </AppButton>
         ) : (
-          <Button
+          <AppButton
+            intent="secondary"
+            size="md"
             onPress={() => {
               setError(null);
               setStep(1);
             }}
             startContent={<ArrowLeft className="w-4 h-4" />}
-            className="td-btn-secondary h-10 px-4 text-sm"
           >
             {t('create.prevStep')}
-          </Button>
+          </AppButton>
         )}
 
         {step === 1 ? (
-          <Button
+          <AppButton
+            intent="primary"
+            size="md"
             onPress={handleNextStep}
             endContent={<ArrowRight className="w-4 h-4" />}
-            className="td-btn-primary h-10 px-5 text-sm"
           >
             {t('create.nextStep')}
-          </Button>
+          </AppButton>
         ) : (
-          <Button
+          <AppButton
+            intent="primary"
+            size="md"
             isLoading={submitting}
             onPress={handleSubmit}
-            className="td-btn-primary h-10 px-5 text-sm"
           >
             {submitting ? t('create.submitting') : t('create.submit')}
-          </Button>
+          </AppButton>
         )}
       </div>
     </div>

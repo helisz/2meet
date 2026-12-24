@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  Button,
   Input,
   Modal,
   ModalBody,
@@ -14,6 +13,7 @@ import { Check, Copy, Mail } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { buildMailtoUrl } from '../lib/date';
 import type { Meeting, Slot } from '../types';
+import { AppButton } from './AppButton';
 
 interface ShareModalProps {
   isOpen: boolean;
@@ -124,17 +124,17 @@ export const ShareModal: React.FC<ShareModalProps> = ({
                   inputWrapper: 'bg-subtle/60 border-line rounded-[10px]',
                 }}
               />
-              <Button
-                color="primary"
-                variant={linkCopied ? 'flat' : 'solid'}
+              <AppButton
+                intent={linkCopied ? 'secondary' : 'primary'}
+                size="md"
                 onPress={() => copyText(shareUrl, 'link')}
                 startContent={
                   linkCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />
                 }
-                className="rounded-[10px] shrink-0 font-medium"
+                className="shrink-0"
               >
                 {t('share.copyLink')}
-              </Button>
+              </AppButton>
             </div>
           </div>
 
@@ -144,17 +144,16 @@ export const ShareModal: React.FC<ShareModalProps> = ({
               <label className="text-sm font-medium text-ink-secondary">
                 {t('share.templateLabel')}
               </label>
-              <Button
+              <AppButton
+                intent="ghost"
                 size="sm"
-                variant="light"
                 onPress={() => copyText(templateText, 'text')}
                 startContent={
                   textCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />
                 }
-                className="text-emerald-600 h-7 rounded-[10px] font-medium"
               >
                 {t('share.copyTemplate')}
-              </Button>
+              </AppButton>
             </div>
             <Textarea
               value={templateText}
@@ -170,21 +169,23 @@ export const ShareModal: React.FC<ShareModalProps> = ({
 
           {/* Outlook button */}
           <div className="space-y-2 pt-1">
-            <Button
+            <AppButton
               as="a"
               href={mailtoHref}
-              className="td-btn-primary w-full h-11 text-sm"
+              intent="primary"
+              size="lg"
+              className="w-full"
               startContent={<Mail className="w-4 h-4" />}
             >
               {t('share.openOutlook')}
-            </Button>
+            </AppButton>
             <p className="text-xs text-ink-muted text-center">{t('share.outlookHint')}</p>
           </div>
         </ModalBody>
         <ModalFooter>
-          <Button onPress={onClose} className="td-btn-secondary h-9 px-4 text-sm">
+          <AppButton intent="secondary" size="md" onPress={onClose}>
             {t('detail.cancel')}
-          </Button>
+          </AppButton>
         </ModalFooter>
       </ModalContent>
     </Modal>

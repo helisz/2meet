@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  Button,
   Chip,
   Modal,
   ModalBody,
@@ -16,6 +15,7 @@ import {
   addToast,
 } from '@heroui/react';
 import { BP_FAST, BP_NORMAL } from '../lib/motion';
+import { AppButton } from '../components/AppButton';
 import { ResultsPanel } from '../components/ResultsPanel';
 import {
   ArrowLeft,
@@ -476,13 +476,14 @@ export const MeetingDetailPage: React.FC = () => {
             <h1 className="font-display text-2xl text-ink">{t('detail.privateGateTitle')}</h1>
             <p className="text-sm text-ink-secondary">{t('detail.privateGateDesc')}</p>
           </div>
-          <Button
-            color="primary"
+          <AppButton
+            intent="primary"
+            size="lg"
             onPress={handleLoginRedirect}
-            className="w-full h-11 rounded-[10px] font-medium"
+            className="w-full"
           >
             {t('detail.privateGateAction')}
-          </Button>
+          </AppButton>
         </div>
       </div>
     );
@@ -495,9 +496,9 @@ export const MeetingDetailPage: React.FC = () => {
         <div className="warm-card p-8 text-center space-y-4">
           <h1 className="font-display text-2xl text-ink">{t('detail.notFoundTitle')}</h1>
           <p className="text-sm text-ink-secondary">{t('detail.notFoundDesc')}</p>
-          <Button as={Link} to="/browse" variant="flat" className="rounded-[10px]">
+          <AppButton intent="secondary" size="md" onPress={() => navigate('/browse')}>
             {t('detail.backToBrowse')}
-          </Button>
+          </AppButton>
         </div>
       </div>
     );
@@ -559,24 +560,24 @@ export const MeetingDetailPage: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <Button
+            <AppButton
+              intent="secondary"
               size="sm"
               isLoading={refreshing}
               onPress={() => loadDetail(true)}
               startContent={!refreshing && <RefreshCw className="w-3.5 h-3.5" />}
-              className="td-btn-secondary h-8 px-3 text-xs"
             >
               {refreshing ? t('detail.refreshing') : t('detail.refreshBtn')}
-            </Button>
+            </AppButton>
 
-            <Button
+            <AppButton
+              intent="primary"
               size="sm"
               onPress={() => setShareOpen(true)}
               startContent={<Share2 className="w-3.5 h-3.5" />}
-              className="td-btn-primary h-8 px-3.5 text-xs"
             >
               {t('detail.shareBtn')}
-            </Button>
+            </AppButton>
           </div>
         </div>
 
@@ -623,42 +624,43 @@ export const MeetingDetailPage: React.FC = () => {
         {/* Host management toolbar */}
         {isHost && (
           <div className="pt-3 border-t border-line flex flex-wrap items-center gap-2">
-            <Button
+            <AppButton
+              intent="secondary"
               size="sm"
               onPress={() => openAddSlotsModal(null)}
               startContent={<CalendarPlus className="w-3.5 h-3.5" />}
-              className="td-btn-secondary h-8 px-3 text-xs"
             >
               {t('detail.addSlotsBtn')}
-            </Button>
-            <Button
+            </AppButton>
+            <AppButton
+              intent="danger"
               size="sm"
               onPress={() => setConfirmState({ type: 'meeting' })}
               startContent={<Trash2 className="w-3.5 h-3.5" />}
-              className="td-btn-danger h-8 px-3 text-xs ml-auto"
+              className="ml-auto"
             >
               {t('detail.deleteMeetingBtn')}
-            </Button>
+            </AppButton>
           </div>
         )}
       </section>
 
       {/* Private meeting manual refresh reminder */}
       {meeting.visibility === 'private' && (
-        <div className="flex items-center justify-between gap-3 bg-mustard-50 border border-mustard-100 text-mustard-700 px-4 py-2.5 rounded-[10px] text-xs sm:text-sm">
+        <div className="flex items-center justify-between gap-3 bg-mustard-50 border border-mustard-600/35 text-mustard-700 px-4 py-2.5 rounded-[10px] text-xs sm:text-sm">
           <div className="flex items-center gap-2">
             <Info className="w-4 h-4 shrink-0" />
             <span>{t('detail.privateRefreshNotice')}</span>
           </div>
-          <Button
+          <AppButton
+            intent="secondary"
             size="sm"
-            variant="light"
             isLoading={refreshing}
             onPress={() => loadDetail(true)}
-            className="text-mustard-700 font-semibold h-7 shrink-0 rounded-[10px]"
+            className="shrink-0"
           >
             {t('detail.refreshBtn')}
-          </Button>
+          </AppButton>
         </div>
       )}
 
@@ -909,24 +911,22 @@ export const MeetingDetailPage: React.FC = () => {
               {suggestionText.length} / 300
             </span>
             {user ? (
-              <Button
+              <AppButton
+                intent="primary"
                 size="sm"
-                color="primary"
                 isLoading={submittingSuggestion}
                 onPress={handleAddSuggestion}
-                className="rounded-[10px] font-medium px-4"
               >
                 {t('suggestions.submit')}
-              </Button>
+              </AppButton>
             ) : (
-              <Button
+              <AppButton
+                intent="secondary"
                 size="sm"
-                variant="flat"
                 onPress={handleLoginRedirect}
-                className="rounded-[10px] font-medium"
               >
                 {t('nav.login')}
-              </Button>
+              </AppButton>
             )}
           </div>
         </div>
@@ -966,7 +966,7 @@ export const MeetingDetailPage: React.FC = () => {
                         onClick={() =>
                           setConfirmState({ type: 'suggestion', suggestionId: sg.id })
                         }
-                        className="text-xs text-ink-muted hover:text-danger transition-colors"
+                        className="text-xs text-ink-muted hover:text-signal transition-colors"
                       >
                         {t('suggestions.deleteBtn')}
                       </button>
@@ -979,15 +979,14 @@ export const MeetingDetailPage: React.FC = () => {
 
                   {isHost && (
                     <div className="pt-1">
-                      <Button
+                      <AppButton
+                        intent="secondary"
                         size="sm"
-                        variant="bordered"
                         onPress={() => openAddSlotsModal(sg.content)}
                         startContent={<Plus className="w-3.5 h-3.5" />}
-                        className="h-7 rounded-[10px] text-xs border-emerald-200 bg-emerald-50/60 text-emerald-700 hover:bg-emerald-100 font-medium"
                       >
                         {t('suggestions.adoptBtn')}
-                      </Button>
+                      </AppButton>
                     </div>
                   )}
                 </div>
@@ -1072,19 +1071,21 @@ export const MeetingDetailPage: React.FC = () => {
             )}
           </ModalBody>
           <ModalFooter>
-            <Button
+            <AppButton
+              intent="secondary"
+              size="md"
               onPress={() => setAddSlotsOpen(false)}
-              className="td-btn-secondary h-9 px-4 text-sm"
             >
               {t('detail.cancel')}
-            </Button>
-            <Button
+            </AppButton>
+            <AppButton
+              intent="primary"
+              size="md"
               isLoading={addingSlots}
               onPress={handleConfirmAddSlots}
-              className="td-btn-primary h-9 px-4 text-sm"
             >
               {t('detail.addSlotsBtn')}
-            </Button>
+            </AppButton>
           </ModalFooter>
         </ModalContent>
       </Modal>
@@ -1146,19 +1147,21 @@ export const MeetingDetailPage: React.FC = () => {
             )}
           </ModalBody>
           <ModalFooter>
-            <Button
+            <AppButton
+              intent="secondary"
+              size="md"
               onPress={() => setConfirmState(null)}
-              className="td-btn-secondary h-9 px-4 text-sm"
             >
               {t('detail.cancel')}
-            </Button>
-            <Button
+            </AppButton>
+            <AppButton
+              intent="danger"
+              size="md"
               isLoading={confirmLoading}
               onPress={handleConfirmDelete}
-              className="h-9 px-4 rounded-[10px] font-medium text-sm bg-signal hover:bg-signal-600 text-white border border-signal-700"
             >
               {t('detail.confirmDelete')}
-            </Button>
+            </AppButton>
           </ModalFooter>
         </ModalContent>
       </Modal>

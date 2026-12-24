@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  Button,
   Chip,
   Modal,
   ModalBody,
@@ -13,6 +12,7 @@ import {
   Tooltip,
   addToast,
 } from '@heroui/react';
+import { AppButton } from './AppButton';
 import {
   AlertTriangle,
   ChevronDown,
@@ -583,15 +583,15 @@ export const SlotConfigurator: React.FC<SlotConfiguratorProps> = ({
                   </div>
 
                   {/* Add button */}
-                  <Button
+                  <AppButton
+                    intent="secondary"
                     size="sm"
-                    variant="bordered"
                     onPress={() => handleAddRange(date)}
                     startContent={<Plus className="w-3.5 h-3.5" />}
-                    className="w-full rounded-[10px] border-dashed border-line text-ink-secondary hover:text-ink hover:bg-subtle/50 h-9"
+                    className="w-full border-dashed"
                   >
                     {t('create.addSlot')}
-                  </Button>
+                  </AppButton>
                 </div>
               </div>
             );
@@ -625,18 +625,20 @@ export const SlotConfigurator: React.FC<SlotConfiguratorProps> = ({
             )}
           </ModalBody>
           <ModalFooter>
-            <Button
+            <AppButton
+              intent="secondary"
+              size="md"
               onPress={() => setCopyConfirmDate(null)}
-              className="td-btn-secondary h-9 px-4 text-sm"
             >
               {t('detail.cancel')}
-            </Button>
-            <Button
+            </AppButton>
+            <AppButton
+              intent="primary"
+              size="md"
               onPress={handleConfirmCopyToAll}
-              className="td-btn-primary h-9 px-4 text-sm"
             >
               {t('create.confirmCopy')}
-            </Button>
+            </AppButton>
           </ModalFooter>
         </ModalContent>
       </Modal>

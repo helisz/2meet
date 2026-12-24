@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Button, Input, Tab, Tabs } from '@heroui/react';
+import { Input, Tab, Tabs } from '@heroui/react';
 import { AlertCircle, Building2, User } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/AuthContext';
 import { AVATAR_COLOR_PRESETS } from '../lib/constants';
 import { BP_NORMAL } from '../lib/motion';
+import { AppButton } from '../components/AppButton';
 import { ColorPicker } from '../components/ColorPicker';
 import { PinInput } from '../components/PinInput';
 import { UserAvatar } from '../components/UserAvatar';
@@ -345,16 +346,15 @@ export const LoginPage: React.FC = () => {
           )}
 
           <div className={mode === 'register' ? 'pt-3 border-t border-line flex justify-end' : ''}>
-            <Button
+            <AppButton
               type="submit"
-              color="primary"
+              intent="primary"
+              size="lg"
               isLoading={submitting}
-              className={`td-btn-primary h-11 text-sm ${
-                mode === 'register' ? 'w-full md:w-auto md:min-w-[200px]' : 'w-full'
-              }`}
+              className={mode === 'register' ? 'w-full md:w-auto md:min-w-[200px]' : 'w-full'}
             >
               {mode === 'login' ? t('auth.submitLogin') : t('auth.submitRegister')}
-            </Button>
+            </AppButton>
           </div>
         </form>
       </div>

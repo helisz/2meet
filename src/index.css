@@ -73,69 +73,6 @@
 }
 
 @layer components {
-  /* Flat primary button */
-  .td-btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    border-radius: 10px;
-    font-weight: 500;
-    color: #FFFFFF;
-    background-color: #107A57;
-    border: 1px solid #084D37;
-    transition: background-color 140ms var(--td-ease-out), border-color 140ms var(--td-ease-out), transform 100ms var(--td-ease-out);
-  }
-  .td-btn-primary:hover {
-    background-color: #0B6346;
-    border-color: #063A2A;
-  }
-  .td-btn-primary:active {
-    transform: translateY(1px);
-  }
-
-  /* Flat secondary / light button with clearly legible deeper border */
-  .td-btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    border-radius: 10px;
-    font-weight: 500;
-    color: var(--td-ink);
-    background-color: #FDFCF8;
-    border: 1px solid #9EB0A3;
-    transition: background-color 140ms var(--td-ease-out), border-color 140ms var(--td-ease-out), transform 100ms var(--td-ease-out);
-  }
-  .td-btn-secondary:hover {
-    background-color: #EEF3EE;
-    border-color: #6E8577;
-  }
-  .td-btn-secondary:active {
-    transform: translateY(1px);
-  }
-
-  /* Flat danger button */
-  .td-btn-danger {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    border-radius: 10px;
-    font-weight: 500;
-    color: #85261D;
-    background-color: #FDF0EE;
-    border: 1px solid rgba(201, 68, 54, 0.55);
-    transition: background-color 140ms var(--td-ease-out), border-color 140ms var(--td-ease-out), transform 100ms var(--td-ease-out);
-  }
-  .td-btn-danger:hover {
-    background-color: #F8D4CF;
-    border-color: #C94436;
-  }
-  .td-btn-danger:active {
-    transform: translateY(1px);
-  }
-
   /* Tandem paper card */
   .warm-card {
     background: var(--td-grain), linear-gradient(180deg, #FFFFFF 0%, #FAF9F2 100%);

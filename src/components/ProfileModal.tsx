@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Button,
   Input,
   Modal,
   ModalBody,
@@ -11,6 +10,7 @@ import {
 } from '@heroui/react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/AuthContext';
+import { AppButton } from './AppButton';
 import { ColorPicker } from './ColorPicker';
 import { UserAvatar } from './UserAvatar';
 
@@ -149,16 +149,12 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
           )}
         </ModalBody>
         <ModalFooter>
-          <Button onPress={onClose} className="td-btn-secondary h-9 px-4 text-sm">
+          <AppButton intent="secondary" size="md" onPress={onClose}>
             {t('detail.cancel')}
-          </Button>
-          <Button
-            isLoading={saving}
-            onPress={handleSave}
-            className="td-btn-primary h-9 px-4 text-sm"
-          >
+          </AppButton>
+          <AppButton intent="primary" size="md" isLoading={saving} onPress={handleSave}>
             {t('auth.saveProfile')}
-          </Button>
+          </AppButton>
         </ModalFooter>
       </ModalContent>
     </Modal>

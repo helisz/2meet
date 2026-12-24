@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Button, Chip, Input, Skeleton } from '@heroui/react';
+import { Chip, Input, Skeleton } from '@heroui/react';
 import { CalendarDays, CheckCircle2, Globe, Lock, Plus, Search, Users } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +7,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { rpcListMeetings } from '../lib/api';
 import { isSupabaseConfigured } from '../lib/supabase';
 import type { MeetingSummary } from '../types';
+import { AppButton } from '../components/AppButton';
 import { UserAvatar } from '../components/UserAvatar';
 
 type FilterType = 'all' | 'public' | 'private' | 'joined';
@@ -64,13 +65,15 @@ export const BrowsePage: React.FC = () => {
           <p className="text-sm text-ink-secondary">{t('browse.subtitle')}</p>
         </div>
 
-        <Button
+        <AppButton
+          intent="primary"
+          size="md"
           onPress={() => navigate('/create')}
           startContent={<Plus className="w-4 h-4" />}
-          className="td-btn-primary h-9 px-4 text-sm self-start sm:self-auto"
+          className="self-start sm:self-auto"
         >
           {t('browse.createBtn')}
-        </Button>
+        </AppButton>
       </div>
 
       {/* Filters */}
@@ -100,9 +103,9 @@ export const BrowsePage: React.FC = () => {
               key={item.key}
               type="button"
               onClick={() => setFilter(item.key)}
-              className={`px-3 py-1.5 rounded-[10px] text-xs font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-[8px] text-xs font-medium transition-colors ${
                 filter === item.key
-                  ? 'bg-surface text-ink shadow-none'
+                  ? 'bg-surface text-ink shadow-sm'
                   : 'text-ink-secondary hover:text-ink'
               }`}
             >
@@ -134,14 +137,14 @@ export const BrowsePage: React.FC = () => {
               {t('browse.emptyDesc')}
             </p>
           </div>
-          <Button
-            color="primary"
+          <AppButton
+            intent="primary"
+            size="md"
             onPress={() => navigate('/create')}
             startContent={<Plus className="w-4 h-4" />}
-            className="rounded-[10px] font-medium"
           >
             {t('browse.emptyAction')}
-          </Button>
+          </AppButton>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

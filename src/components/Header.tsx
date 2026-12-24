@@ -13,6 +13,7 @@ import { setAppLanguage, type SupportedLang } from '../i18n';
 import { UserAvatar } from './UserAvatar';
 import { ProfileModal } from './ProfileModal';
 import { LogoMark } from './LogoMark';
+import { AppButton } from './AppButton';
 
 const LANG_OPTIONS: Array<{ key: SupportedLang; label: string; short: string }> = [
   { key: 'zh-TW', label: '繁體中文', short: '繁' },
@@ -91,13 +92,14 @@ export const Header: React.FC = () => {
           <div className="flex items-center gap-2.5 shrink-0">
             <Dropdown placement="bottom-end">
               <DropdownTrigger>
-                <button
-                  type="button"
-                  className="td-btn-secondary h-9 px-3 text-xs font-medium text-ink-secondary"
+                <AppButton
+                  intent="secondary"
+                  size="md"
+                  className="min-w-0 px-3"
+                  startContent={<Globe className="w-3.5 h-3.5" />}
                 >
-                  <Globe className="w-3.5 h-3.5" />
-                  <span>{currentLangShort}</span>
-                </button>
+                  {currentLangShort}
+                </AppButton>
               </DropdownTrigger>
               <DropdownMenu
                 aria-label={t('nav.language')}
@@ -114,9 +116,10 @@ export const Header: React.FC = () => {
             {user ? (
               <Dropdown placement="bottom-end">
                 <DropdownTrigger>
-                  <button
-                    type="button"
-                    className="td-btn-secondary h-9 pl-1.5 pr-3 rounded-full"
+                  <AppButton
+                    intent="secondary"
+                    size="md"
+                    className="min-w-0 pl-1.5 pr-3 rounded-full"
                   >
                     <UserAvatar
                       name={user.display_name}
@@ -126,7 +129,7 @@ export const Header: React.FC = () => {
                     <span className="hidden sm:inline text-sm font-medium text-ink max-w-[110px] truncate">
                       {user.display_name}
                     </span>
-                  </button>
+                  </AppButton>
                 </DropdownTrigger>
                 <DropdownMenu aria-label="User menu">
                   <DropdownItem
@@ -148,15 +151,15 @@ export const Header: React.FC = () => {
                 </DropdownMenu>
               </Dropdown>
             ) : (
-              <button
-                type="button"
-                onClick={handleLoginClick}
-                className="td-btn-primary h-9 px-4 text-sm"
+              <AppButton
+                intent="primary"
+                size="md"
+                onPress={handleLoginClick}
+                startContent={<LogIn className="w-3.5 h-3.5" />}
               >
-                <LogIn className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">{t('nav.login')}</span>
                 <span className="sm:hidden">{t('auth.tabLogin')}</span>
-              </button>
+              </AppButton>
             )}
           </div>
         </div>
