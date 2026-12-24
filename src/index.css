@@ -94,9 +94,9 @@
 }
 
 @layer components {
-  /* Tandem paper card */
+  /* Tandem paper card (clean surface without grain overlay) */
   .warm-card {
-    background: var(--td-grain), linear-gradient(180deg, #FFFFFF 0%, #FAF9F2 100%);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAF9F2 100%);
     border: 1px solid var(--td-rule);
     border-radius: 14px;
     box-shadow:
@@ -107,7 +107,7 @@
   }
 
   .warm-card-interactive {
-    background: var(--td-grain), linear-gradient(180deg, #FFFFFF 0%, #FAF9F2 100%);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAF9F2 100%);
     border: 1px solid var(--td-rule);
     border-radius: 14px;
     box-shadow:

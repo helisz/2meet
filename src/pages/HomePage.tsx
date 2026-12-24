@@ -27,7 +27,7 @@ export const HomePage: React.FC = () => {
           </p>
         </motion.section>
 
-        {/* Primary Action Cards — two balanced Tandem paper cards */}
+        {/* Primary Action Cards */}
         <motion.section
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -36,23 +36,23 @@ export const HomePage: React.FC = () => {
         >
           <Link
             to="/create"
-            className="group warm-card-interactive p-7 flex flex-col justify-between min-h-[210px] active:translate-y-0.5"
+            className="group p-7 rounded-[14px] border border-emerald-700 bg-emerald-500 hover:bg-emerald-600 text-[#FAFDFB] shadow-card flex flex-col justify-between min-h-[210px] transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0.5"
           >
             <div className="space-y-4">
-              <div className="w-11 h-11 rounded-[12px] bg-emerald-50 border border-emerald-200/80 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white group-hover:border-emerald-600 transition-colors">
+              <div className="w-11 h-11 rounded-[12px] bg-white/15 border border-white/25 text-white flex items-center justify-center group-hover:bg-white/20 transition-colors">
                 <CalendarPlus className="w-5 h-5" />
               </div>
               <div className="space-y-1.5">
-                <h2 className="font-display text-2xl font-bold text-ink">
+                <h2 className="font-display text-2xl font-bold text-[#FAFDFB]">
                   {t('home.createCardTitle')}
                 </h2>
-                <p className="text-sm text-ink-secondary leading-relaxed">
+                <p className="text-sm text-[#FAFDFB]/85 leading-relaxed">
                   {t('home.createCardDesc')}
                 </p>
               </div>
             </div>
 
-            <div className="pt-6 flex items-center gap-1.5 text-sm font-medium text-emerald-600 group-hover:text-emerald-700">
+            <div className="pt-6 flex items-center gap-1.5 text-sm font-medium text-mint group-hover:text-white transition-colors">
               <span>{t('home.createCardAction')}</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />
             </div>
@@ -63,7 +63,7 @@ export const HomePage: React.FC = () => {
             className="group warm-card-interactive p-7 flex flex-col justify-between min-h-[210px] active:translate-y-0.5"
           >
             <div className="space-y-4">
-              <div className="w-11 h-11 rounded-[12px] bg-subtle border border-line text-ink-secondary flex items-center justify-center group-hover:bg-ink group-hover:text-white group-hover:border-ink transition-colors">
+              <div className="w-11 h-11 rounded-[12px] bg-emerald-50 border border-emerald-200/80 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white group-hover:border-emerald-600 transition-colors">
                 <Compass className="w-5 h-5" />
               </div>
               <div className="space-y-1.5">
@@ -76,7 +76,7 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-6 flex items-center gap-1.5 text-sm font-medium text-ink group-hover:text-emerald-600 transition-colors">
+            <div className="pt-6 flex items-center gap-1.5 text-sm font-medium text-emerald-600 group-hover:text-emerald-700 transition-colors">
               <span>{t('home.browseCardAction')}</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" />
             </div>
