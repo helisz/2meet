@@ -94,8 +94,14 @@ export const SlotConfigurator: React.FC<SlotConfiguratorProps> = ({
   const [dailyStart, setDailyStart] = useState('09:00');
   const [dailyEnd, setDailyEnd] = useState('18:00');
   const [copyConfirmDate, setCopyConfirmDate] = useState<string | null>(null);
+  const [applyDurationConfirmOpen, setApplyDurationConfirmOpen] = useState(false);
 
   const fullTimeOptions = useMemo(() => buildTimeOptionsPreserving(30, []), []);
+
+  const totalSlotCount = useMemo(
+    () => dates.reduce((sum, d) => sum + (slotsByDate[d]?.length || 0), 0),
+    [dates, slotsByDate]
+  );
 
   const toggleCollapse = (date: string) => {
     setCollapsedDates((prev) => {
@@ -179,6 +185,28 @@ export const SlotConfigurator: React.FC<SlotConfiguratorProps> = ({
     setCopyConfirmDate(null);
   };
 
+  const handleConfirmApplyDurationAll = () => {
+    const next: Record<string, TimeRangeDraft[]> = { ...slotsByDate };
+    for (const d of dates) {
+      const existing = slotsByDate[d] || [];
+      next[d] = sortRanges(
+        existing.map((r) => {
+          const newEndMins = Math.min(
+            timeToMinutes(r.start_time) + durationMinutes,
+            23 * 60 + 45
+          );
+          return { ...r, end_time: minutesToTime(newEndMins) };
+        })
+      );
+    }
+    onChangeSlotsByDate(next);
+    addToast({
+      title: t('create.appliedDurationAllToast', { min: durationMinutes }),
+      color: 'success',
+    });
+    setApplyDurationConfirmOpen(false);
+  };
+
   return (
     <div className="space-y-4">
       {/* Unified 3-column Settings Bar: Time Granularity | Duration | Daily Time Range */}
@@ -209,32 +237,44 @@ export const SlotConfigurator: React.FC<SlotConfiguratorProps> = ({
           </p>
         </div>
 
-        {/* Col 2: Duration */}
+        {/* Col 2: Duration + Apply all */}
         <div className="p-4 space-y-2">
           <label className="block text-xs font-semibold text-ink-secondary">
             {t('create.duration')}
           </label>
-          <Select
-            aria-label={t('create.duration')}
-            size="sm"
-            variant="bordered"
-            selectedKeys={new Set([String(durationMinutes)])}
-            onSelectionChange={(keys) => {
-              const val = Number(Array.from(keys)[0]);
-              if (!Number.isNaN(val) && val > 0) setDurationMinutes(val);
-            }}
-            classNames={{
-              trigger:
-                'bg-surface border border-line-btn hover:border-line-btn-hover rounded-[8px] h-9 min-h-9 shadow-none',
-              value: 'font-mono text-xs',
-            }}
-          >
-            {DURATION_OPTIONS.map((mins) => (
-              <SelectItem key={String(mins)}>
-                {t('create.durationOption', { min: mins })}
-              </SelectItem>
-            ))}
-          </Select>
+          <div className="flex items-center gap-2">
+            <Select
+              aria-label={t('create.duration')}
+              size="sm"
+              variant="bordered"
+              selectedKeys={new Set([String(durationMinutes)])}
+              onSelectionChange={(keys) => {
+                const val = Number(Array.from(keys)[0]);
+                if (!Number.isNaN(val) && val > 0) setDurationMinutes(val);
+              }}
+              className="flex-1 min-w-0"
+              classNames={{
+                trigger:
+                  'bg-surface border border-line-btn hover:border-line-btn-hover rounded-[8px] h-9 min-h-9 shadow-none',
+                value: 'font-mono text-xs',
+              }}
+            >
+              {DURATION_OPTIONS.map((mins) => (
+                <SelectItem key={String(mins)}>
+                  {t('create.durationOption', { min: mins })}
+                </SelectItem>
+              ))}
+            </Select>
+            <AppButton
+              intent="secondary"
+              size="sm"
+              isDisabled={totalSlotCount === 0}
+              onPress={() => setApplyDurationConfirmOpen(true)}
+              className="h-9 px-2.5 text-xs shrink-0 whitespace-nowrap"
+            >
+              {t('create.applyDurationAll')}
+            </AppButton>
+          </div>
         </div>
 
         {/* Col 3: Daily time range */}
@@ -546,6 +586,48 @@ export const SlotConfigurator: React.FC<SlotConfiguratorProps> = ({
               onPress={handleConfirmCopyToAll}
             >
               {t('create.confirmCopy')}
+            </AppButton>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
+
+      {/* Apply-duration-to-all Confirmation Modal */}
+      <Modal
+        isOpen={applyDurationConfirmOpen}
+        onClose={() => setApplyDurationConfirmOpen(false)}
+        placement="center"
+        classNames={{
+          base: 'bg-surface border border-line rounded-[14px] shadow-card',
+          header: 'border-b border-line',
+          footer: 'border-t border-line',
+        }}
+      >
+        <ModalContent>
+          <ModalHeader className="font-display text-xl text-ink">
+            {t('create.applyDurationConfirmTitle')}
+          </ModalHeader>
+          <ModalBody className="py-5 text-sm text-ink-secondary">
+            <p>
+              {t('create.applyDurationConfirmDesc', {
+                min: durationMinutes,
+                count: totalSlotCount,
+              })}
+            </p>
+          </ModalBody>
+          <ModalFooter>
+            <AppButton
+              intent="secondary"
+              size="md"
+              onPress={() => setApplyDurationConfirmOpen(false)}
+            >
+              {t('detail.cancel')}
+            </AppButton>
+            <AppButton
+              intent="primary"
+              size="md"
+              onPress={handleConfirmApplyDurationAll}
+            >
+              {t('create.confirmApplyDuration')}
             </AppButton>
           </ModalFooter>
         </ModalContent>
