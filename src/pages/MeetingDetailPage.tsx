@@ -44,6 +44,7 @@ import {
   rpcDeleteSlot,
   rpcDeleteSuggestion,
   rpcGetMeetingDetail,
+  rpcHostDeleteGuestVotes,
   rpcToggleVote,
 } from '../lib/api';
 import { supabase } from '../lib/supabase';
@@ -55,9 +56,10 @@ import {
   isValidDateStr,
   timeToMinutes,
 } from '../lib/date';
-import type { MeetingDetail, Slot, SlotInput, Vote } from '../types';
+import type { MeetingDetail, Slot, SlotInput, UserPublic, Vote } from '../types';
 import { UserAvatar } from '../components/UserAvatar';
 import { ShareModal } from '../components/ShareModal';
+import { GuestVoteModal } from '../components/GuestVoteModal';
 import { MultiCalendar } from '../components/MultiCalendar';
 import {
   SlotConfigurator,
@@ -75,7 +77,7 @@ type ConfirmState =
 export const MeetingDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const { t, i18n } = useTranslation();
-  const { user, token } = useAuth();
+  const { user, token, isGuest, createGuest } = useAuth();
   const navigate = useNavigate();
 
   const [detail, setDetail] = useState<MeetingDetail | null>(null);
@@ -85,6 +87,8 @@ export const MeetingDetailPage: React.FC = () => {
   const [errorCode, setErrorCode] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<'vote' | 'results'>('vote');
   const [shareOpen, setShareOpen] = useState(false);
+  const [guestModalOpen, setGuestModalOpen] = useState(false);
+  const [pendingVoteSlot, setPendingVoteSlot] = useState<Slot | null>(null);
   const [confirmState, setConfirmState] = useState<ConfirmState>(null);
   const [confirmLoading, setConfirmLoading] = useState(false);
 
@@ -231,17 +235,28 @@ export const MeetingDetailPage: React.FC = () => {
     navigate(`/login?redirect=${redirect}`);
   };
 
-  // Optimistic Vote Toggle
-  const handleToggleVote = async (slot: Slot) => {
+  // Optimistic Vote Toggle (supports overrideAuth right after guest creation)
+  const handleToggleVote = async (
+    slot: Slot,
+    overrideAuth?: { user: UserPublic; token: string }
+  ) => {
     if (isPastDateHK(slot.date)) return;
-    if (!user || !token) {
+    const activeUser = overrideAuth?.user ?? user;
+    const activeToken = overrideAuth?.token ?? token;
+
+    if (!activeUser || !activeToken) {
+      if (detail?.meeting.visibility === 'public') {
+        setPendingVoteSlot(slot);
+        setGuestModalOpen(true);
+        return;
+      }
       handleLoginRedirect();
       return;
     }
     if (!detail) return;
 
     const currentVotes = votesBySlot.get(slot.id) || [];
-    const alreadyVoted = currentVotes.some((v) => v.user_id === user.id);
+    const alreadyVoted = currentVotes.some((v) => v.user_id === activeUser.id);
 
     const prevVotesSnapshot = detail.votes;
     pendingSlotIdsRef.current.add(slot.id);
@@ -253,16 +268,16 @@ export const MeetingDetailPage: React.FC = () => {
         return {
           ...prev,
           votes: prev.votes.filter(
-            (v) => !(v.slot_id === slot.id && v.user_id === user.id)
+            (v) => !(v.slot_id === slot.id && v.user_id === activeUser.id)
           ),
         };
       }
       const optimisticVote: Vote = {
         id: `temp-${Date.now()}`,
         slot_id: slot.id,
-        user_id: user.id,
+        user_id: activeUser.id,
         created_at: new Date().toISOString(),
-        user,
+        user: activeUser,
       };
       return {
         ...prev,
@@ -270,13 +285,17 @@ export const MeetingDetailPage: React.FC = () => {
       };
     });
 
-    const res = await rpcToggleVote(token, slot.id);
+    const res = await rpcToggleVote(activeToken, slot.id);
     pendingSlotIdsRef.current.delete(slot.id);
 
     if (!res.ok) {
       // Revert on failure
       setDetail((prev) => (prev ? { ...prev, votes: prevVotesSnapshot } : prev));
-      addToast({ title: t('detail.voteError'), color: 'danger' });
+      if (res.error === 'GUEST_NAME_TAKEN') {
+        addToast({ title: t('guest.errors.GUEST_NAME_TAKEN'), color: 'warning' });
+      } else {
+        addToast({ title: t('detail.voteError'), color: 'danger' });
+      }
       return;
     }
 
@@ -287,11 +306,59 @@ export const MeetingDetailPage: React.FC = () => {
         return {
           ...prev,
           votes: [
-            ...prev.votes.filter((v) => !(v.slot_id === slot.id && v.user_id === user.id)),
+            ...prev.votes.filter((v) => !(v.slot_id === slot.id && v.user_id === activeUser.id)),
             serverVote,
           ],
         };
       });
+    }
+  };
+
+  const handleConfirmGuest = async (
+    displayName: string,
+    avatarColor: string
+  ): Promise<string | null> => {
+    if (!detail) return 'GENERIC';
+    const res = await createGuest({
+      display_name: displayName,
+      meeting_id: detail.meeting.id,
+      avatar_color: avatarColor,
+    });
+    if (!res.ok || !res.data) {
+      return res.error || 'GENERIC';
+    }
+
+    const slotToVote = pendingVoteSlot;
+    setGuestModalOpen(false);
+    setPendingVoteSlot(null);
+
+    if (slotToVote) {
+      await handleToggleVote(slotToVote, {
+        user: res.data.user,
+        token: res.data.token,
+      });
+    }
+    return null;
+  };
+
+  const handleDeleteGuestVotes = async (guestUser: UserPublic) => {
+    if (!token || !detail || !isHost) return;
+    const res = await rpcHostDeleteGuestVotes(token, detail.meeting.id, guestUser.id);
+    if (res.ok) {
+      setDetail((prev) =>
+        prev
+          ? {
+              ...prev,
+              votes: prev.votes.filter((v) => v.user_id !== guestUser.id),
+            }
+          : prev
+      );
+      addToast({
+        title: t('guest.deleteVotesSuccess', { name: guestUser.display_name }),
+        color: 'success',
+      });
+    } else {
+      addToast({ title: t('errors.GENERIC'), color: 'danger' });
     }
   };
 
@@ -734,6 +801,7 @@ export const MeetingDetailPage: React.FC = () => {
               slots={detail.slots}
               votes={detail.votes}
               currentUserId={user?.id}
+              onDeleteGuestVotes={isHost ? handleDeleteGuestVotes : undefined}
             />
           </motion.div>
         ) : (
@@ -854,7 +922,13 @@ export const MeetingDetailPage: React.FC = () => {
                               <>
                                 <div className="flex -space-x-1.5">
                                   {visibleVoters.map((v) => (
-                                    <UserHoverCard key={v.id} user={v.user}>
+                                    <UserHoverCard
+                                      key={v.id}
+                                      user={v.user}
+                                      onDeleteGuestVotes={
+                                        isHost ? handleDeleteGuestVotes : undefined
+                                      }
+                                    >
                                       <div>
                                         <UserAvatar
                                           name={v.user.display_name}
@@ -925,12 +999,18 @@ export const MeetingDetailPage: React.FC = () => {
         <div className="space-y-2">
           <Textarea
             aria-label={t('suggestions.title')}
-            placeholder={user ? undefined : t('suggestions.loginToSuggest')}
+            placeholder={
+              !user
+                ? t('suggestions.loginToSuggest')
+                : isGuest
+                  ? t('guest.noSuggestions')
+                  : undefined
+            }
             value={suggestionText}
             onValueChange={setSuggestionText}
             maxLength={300}
             minRows={2}
-            isDisabled={!user}
+            isDisabled={!user || isGuest}
             variant="bordered"
             classNames={{
               inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-[10px]',
@@ -940,7 +1020,7 @@ export const MeetingDetailPage: React.FC = () => {
             <span className="text-[11px] text-ink-muted">
               {suggestionText.length} / 300
             </span>
-            {user ? (
+            {user && !isGuest ? (
               <AppButton
                 intent="primary"
                 size="sm"
@@ -1190,6 +1270,19 @@ export const MeetingDetailPage: React.FC = () => {
           </ModalFooter>
         </ModalContent>
       </Modal>
+      <GuestVoteModal
+        isOpen={guestModalOpen}
+        onClose={() => {
+          setGuestModalOpen(false);
+          setPendingVoteSlot(null);
+        }}
+        onLoginClick={() => {
+          setGuestModalOpen(false);
+          setPendingVoteSlot(null);
+          handleLoginRedirect();
+        }}
+        onConfirmGuest={handleConfirmGuest}
+      />
     </div>
   );
 };

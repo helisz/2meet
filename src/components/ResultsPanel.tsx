@@ -16,6 +16,7 @@ interface ResultsPanelProps {
   slots: Slot[];
   votes: Vote[];
   currentUserId?: string;
+  onDeleteGuestVotes?: (guestUser: UserPublic) => Promise<void>;
 }
 
 function getTierBarColor(count: number, pct: number, isGlobalMax: boolean): string {
@@ -29,6 +30,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
   slots,
   votes,
   currentUserId,
+  onDeleteGuestVotes,
 }) => {
   const { t, i18n } = useTranslation();
   const [sortMode, setSortMode] = useState<SortMode>('date');
@@ -235,7 +237,11 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
         {slotVotes.length > 0 && (
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-ink-secondary">
             {slotVotes.map((v) => (
-              <UserHoverCard key={v.id} user={v.user}>
+              <UserHoverCard
+                key={v.id}
+                user={v.user}
+                onDeleteGuestVotes={onDeleteGuestVotes}
+              >
                 <span className="inline-flex items-center gap-1 bg-subtle/80 border border-line px-2 py-0.5 rounded-full cursor-default hover:border-line-btn transition-colors">
                   <span
                     className="w-1.5 h-1.5 rounded-full shrink-0"
@@ -253,7 +259,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
                 </span>
                 {missingUsers.map((u, idx) => (
                   <React.Fragment key={u.id}>
-                    <UserHoverCard user={u}>
+                    <UserHoverCard user={u} onDeleteGuestVotes={onDeleteGuestVotes}>
                       <span className="cursor-default hover:text-ink transition-colors">
                         {u.display_name}
                       </span>
@@ -425,7 +431,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
                     key={p.id}
                     className="px-2.5 py-2 text-center border-r border-line min-w-[56px]"
                   >
-                    <UserHoverCard user={p}>
+                    <UserHoverCard user={p} onDeleteGuestVotes={onDeleteGuestVotes}>
                       <div className="flex flex-col items-center gap-1 cursor-default">
                         <UserAvatar name={p.display_name} color={p.avatar_color} size="xs" />
                         <span className="text-[10px] text-ink-secondary max-w-[52px] truncate font-normal">

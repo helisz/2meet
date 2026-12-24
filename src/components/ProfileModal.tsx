@@ -14,6 +14,9 @@ import { AppButton } from './AppButton';
 import { ColorPicker } from './ColorPicker';
 import { UserIdentityCard } from './UserHoverCard';
 
+const WEEKDAY_ORDER = [1, 2, 3, 4, 5, 6, 0] as const;
+const DEFAULT_WORKING_DAYS = [1, 2, 3, 4, 5];
+
 interface ProfileModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -25,17 +28,31 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
   const [displayName, setDisplayName] = useState(user?.display_name ?? '');
   const [department, setDepartment] = useState(user?.department ?? '');
   const [color, setColor] = useState(user?.avatar_color ?? '#107A57');
+  const [workingDays, setWorkingDays] = useState<number[]>(
+    user?.working_days?.length ? user.working_days : DEFAULT_WORKING_DAYS
+  );
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const weekdaysShort = t('create.weekdaysShort', { returnObjects: true }) as string[];
 
   useEffect(() => {
     if (isOpen && user) {
       setDisplayName(user.display_name);
       setDepartment(user.department ?? '');
       setColor(user.avatar_color);
+      setWorkingDays(
+        Array.isArray(user.working_days) ? user.working_days : DEFAULT_WORKING_DAYS
+      );
       setError(null);
     }
   }, [isOpen, user]);
+
+  const toggleWorkingDay = (dayIdx: number) => {
+    setWorkingDays((prev) =>
+      prev.includes(dayIdx) ? prev.filter((d) => d !== dayIdx) : [...prev, dayIdx]
+    );
+  };
 
   const handleSave = async () => {
     setError(null);
@@ -55,7 +72,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
     }
 
     setSaving(true);
-    const res = await updateProfile(trimmed, color, trimmedDept || undefined);
+    const res = await updateProfile(trimmed, color, trimmedDept || undefined, workingDays);
     setSaving(false);
 
     if (res.ok) {
@@ -71,6 +88,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
       isOpen={isOpen}
       onClose={onClose}
       placement="center"
+      scrollBehavior="inside"
       classNames={{
         base: 'bg-surface border border-line rounded-[14px] shadow-card',
         header: 'border-b border-line',
@@ -134,13 +152,43 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
             <label className="block text-sm font-medium text-ink">
               {t('auth.avatarColor')}
             </label>
-            <div className="p-3 border border-line bg-subtle/40">
+            <div className="p-3 rounded-[10px] border border-line bg-subtle/40">
               <ColorPicker value={color} onChange={setColor} />
             </div>
           </div>
 
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <label className="block text-sm font-medium text-ink">
+                {t('create.workingDays')}
+              </label>
+              <span className="text-[11px] text-ink-muted">
+                {t('auth.workingDaysHint')}
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {WEEKDAY_ORDER.map((dayIdx) => {
+                const active = workingDays.includes(dayIdx);
+                return (
+                  <button
+                    key={dayIdx}
+                    type="button"
+                    onClick={() => toggleWorkingDay(dayIdx)}
+                    className={`px-2.5 h-8 rounded-[8px] border text-xs font-medium transition-colors ${
+                      active
+                        ? 'bg-emerald-500 border-emerald-700 text-[#FAFDFB]'
+                        : 'bg-surface border-line-btn text-ink-secondary hover:border-line-btn-hover'
+                    }`}
+                  >
+                    {weekdaysShort[dayIdx]}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           {error && (
-            <p className="text-sm text-signal bg-signal-50 border border-signal px-3 py-2">
+            <p className="text-sm text-signal bg-signal-50 border border-signal rounded-[10px] px-3 py-2">
               {error}
             </p>
           )}

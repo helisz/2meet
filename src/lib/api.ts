@@ -89,7 +89,8 @@ export async function rpcUpdateProfile(
   token: string,
   display_name: string,
   avatar_color: string,
-  department?: string
+  department?: string,
+  working_days?: number[]
 ): Promise<ApiResult<UserPublic>> {
   try {
     const client = ensureClient();
@@ -98,10 +99,54 @@ export async function rpcUpdateProfile(
       p_display_name: display_name,
       p_avatar_color: avatar_color,
       p_department: department?.trim() || null,
+      p_working_days: working_days ?? null,
     });
     if (error) return { ok: false, error: 'NETWORK_ERROR' };
     if (!data?.ok) return { ok: false, error: data?.error || 'GENERIC' };
     return { ok: true, data: data.user };
+  } catch {
+    return { ok: false, error: 'NETWORK_ERROR' };
+  }
+}
+
+export async function rpcCreateGuest(params: {
+  display_name: string;
+  meeting_id: string;
+  avatar_color?: string;
+}): Promise<ApiResult<{ token: string; expires_at: string; user: UserPublic }>> {
+  try {
+    const client = ensureClient();
+    const { data, error } = await client.rpc('twomeet_create_guest', {
+      p_display_name: params.display_name,
+      p_meeting_id: params.meeting_id,
+      p_avatar_color: params.avatar_color || null,
+    });
+    if (error) return { ok: false, error: 'NETWORK_ERROR' };
+    if (!data?.ok) return { ok: false, error: data?.error || 'GENERIC' };
+    return {
+      ok: true,
+      data: { token: data.token, expires_at: data.expires_at, user: data.user },
+    };
+  } catch {
+    return { ok: false, error: 'NETWORK_ERROR' };
+  }
+}
+
+export async function rpcHostDeleteGuestVotes(
+  token: string,
+  meetingId: string,
+  guestUserId: string
+): Promise<ApiResult<{ deleted_count: number }>> {
+  try {
+    const client = ensureClient();
+    const { data, error } = await client.rpc('twomeet_host_delete_guest_votes', {
+      p_token: token,
+      p_meeting_id: meetingId,
+      p_guest_user_id: guestUserId,
+    });
+    if (error) return { ok: false, error: 'NETWORK_ERROR' };
+    if (!data?.ok) return { ok: false, error: data?.error || 'GENERIC' };
+    return { ok: true, data: { deleted_count: data.deleted_count ?? 0 } };
   } catch {
     return { ok: false, error: 'NETWORK_ERROR' };
   }

@@ -129,16 +129,31 @@ export const Header: React.FC = () => {
                     <span className="hidden sm:inline text-sm font-medium text-ink max-w-[110px] truncate">
                       {user.display_name}
                     </span>
+                    {user.is_guest && (
+                      <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-mustard-50 border border-mustard-100 text-mustard-700 leading-none">
+                        {t('guest.badgeShort')}
+                      </span>
+                    )}
                   </AppButton>
                 </DropdownTrigger>
                 <DropdownMenu aria-label="User menu">
-                  <DropdownItem
-                    key="profile"
-                    startContent={<Settings className="w-4 h-4" />}
-                    onPress={() => setProfileOpen(true)}
-                  >
-                    {t('nav.profile')}
-                  </DropdownItem>
+                  {user.is_guest ? (
+                    <DropdownItem
+                      key="login-formal"
+                      startContent={<LogIn className="w-4 h-4" />}
+                      onPress={handleLoginClick}
+                    >
+                      {t('guest.switchToAccount')}
+                    </DropdownItem>
+                  ) : (
+                    <DropdownItem
+                      key="profile"
+                      startContent={<Settings className="w-4 h-4" />}
+                      onPress={() => setProfileOpen(true)}
+                    >
+                      {t('nav.profile')}
+                    </DropdownItem>
+                  )}
                   <DropdownItem
                     key="logout"
                     color="danger"
@@ -146,7 +161,7 @@ export const Header: React.FC = () => {
                     startContent={<LogOut className="w-4 h-4" />}
                     onPress={handleLogout}
                   >
-                    {t('nav.logout')}
+                    {user.is_guest ? t('guest.exitGuest') : t('nav.logout')}
                   </DropdownItem>
                 </DropdownMenu>
               </Dropdown>
@@ -165,7 +180,9 @@ export const Header: React.FC = () => {
         </div>
       </header>
 
-      <ProfileModal isOpen={profileOpen} onClose={() => setProfileOpen(false)} />
+      {!user?.is_guest && (
+        <ProfileModal isOpen={profileOpen} onClose={() => setProfileOpen(false)} />
+      )}
     </>
   );
 };

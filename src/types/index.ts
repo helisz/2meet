@@ -4,6 +4,8 @@ export interface UserPublic {
   display_name: string;
   department?: string | null;
   avatar_color: string;
+  working_days?: number[];
+  is_guest?: boolean;
   created_at?: string;
 }
 

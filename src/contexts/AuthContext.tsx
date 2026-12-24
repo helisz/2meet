@@ -1,6 +1,13 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { SESSION_STORAGE_KEY } from '../lib/constants';
-import { rpcGetMe, rpcLogin, rpcLogout, rpcRegister, rpcUpdateProfile } from '../lib/api';
+import {
+  rpcCreateGuest,
+  rpcGetMe,
+  rpcLogin,
+  rpcLogout,
+  rpcRegister,
+  rpcUpdateProfile,
+} from '../lib/api';
 import { isSupabaseConfigured } from '../lib/supabase';
 import type { ApiResult, UserPublic } from '../types';
 
@@ -13,6 +20,7 @@ interface StoredSession {
 interface AuthContextValue {
   user: UserPublic | null;
   token: string | null;
+  isGuest: boolean;
   initializing: boolean;
   login: (username: string, pin: string) => Promise<ApiResult<UserPublic>>;
   register: (payload: {
@@ -22,10 +30,16 @@ interface AuthContextValue {
     avatar_color: string;
     pin: string;
   }) => Promise<ApiResult<UserPublic>>;
+  createGuest: (payload: {
+    display_name: string;
+    meeting_id: string;
+    avatar_color?: string;
+  }) => Promise<ApiResult<{ token: string; user: UserPublic }>>;
   updateProfile: (
     display_name: string,
     avatar_color: string,
-    department?: string
+    department?: string,
+    working_days?: number[]
   ) => Promise<ApiResult<UserPublic>>;
   logout: () => Promise<void>;
 }
@@ -137,14 +151,39 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     []
   );
 
+  const createGuest = useCallback(
+    async (payload: {
+      display_name: string;
+      meeting_id: string;
+      avatar_color?: string;
+    }): Promise<ApiResult<{ token: string; user: UserPublic }>> => {
+      const res = await rpcCreateGuest(payload);
+      if (res.ok && res.data) {
+        setToken(res.data.token);
+        setUser(res.data.user);
+        writeStoredSession(res.data);
+        return { ok: true, data: { token: res.data.token, user: res.data.user } };
+      }
+      return { ok: false, error: res.error };
+    },
+    []
+  );
+
   const updateProfile = useCallback(
     async (
       display_name: string,
       avatar_color: string,
-      department?: string
+      department?: string,
+      working_days?: number[]
     ): Promise<ApiResult<UserPublic>> => {
       if (!token) return { ok: false, error: 'UNAUTHORIZED' };
-      const res = await rpcUpdateProfile(token, display_name, avatar_color, department);
+      const res = await rpcUpdateProfile(
+        token,
+        display_name,
+        avatar_color,
+        department,
+        working_days
+      );
       if (res.ok && res.data) {
         setUser(res.data);
         const stored = readStoredSession();
@@ -167,9 +206,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     writeStoredSession(null);
   }, [token]);
 
+  const isGuest = Boolean(user?.is_guest);
+
   return (
     <AuthContext.Provider
-      value={{ user, token, initializing, login, register, updateProfile, logout }}
+      value={{
+        user,
+        token,
+        isGuest,
+        initializing,
+        login,
+        register,
+        createGuest,
+        updateProfile,
+        logout,
+      }}
     >
       {children}
     </AuthContext.Provider>
