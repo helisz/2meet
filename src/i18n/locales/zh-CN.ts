@@ -224,10 +224,11 @@ const zhCN = {
     outlookHint: '若内容过长未完整带入，请使用「复制文案」。',
     defaultSubject: '【会议时间协调】{{title}}',
     defaultBody:
-      '大家好，\n\n邀请大家参与「{{title}}」的时间协调：{{desc}}\n候选日期：{{dateRange}}\n时区：GMT+8\n\n请点击链接选择你方便的时段：\n{{url}}',
+      '大家好，\n\n邀请大家参与「{{title}}」的时间协调：{{desc}}\n候选日期：{{dateRange}}\n\n请点击链接选择你方便的时段：\n{{url}}',
     noDesc: '',
     posterHostLabel: '发起人',
     posterDatesLabel: '候选日期',
+    posterSlotsCount: '{{count}} 个时段',
     posterSlogan: '告别反复沟通，轻松敲定会议时间',
     posterScanHint: '扫码参与时间投票',
     posterHint: '适合在手机端发送至微信 / 群聊，也可长按图片保存',

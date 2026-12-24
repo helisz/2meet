@@ -15,7 +15,6 @@ export interface SharePosterParams {
   appName: string;
   slogan: string;
   scanHint: string;
-  timezoneLabel: string;
 }
 
 const FONT_SERIF = '"Newsreader", "Noto Serif SC", "Noto Serif TC", Georgia, serif';
@@ -184,7 +183,6 @@ export async function generateSharePosterDataUrl(
   const sloganLineH = 29;
 
   // Compute vertical layout positions
-  const topAccentH = 8;
   const badgeRowH = 38;
   const metaBoxH = 92;
   const footerContentH = Math.max(
@@ -193,7 +191,7 @@ export async function generateSharePosterDataUrl(
   );
   const footerBoxH = footerContentH + footerPad * 2;
 
-  let cursorY = outerPad + topAccentH + 38; // start inside card
+  let cursorY = outerPad + 40; // start inside card
   cursorY += badgeRowH + 26; // badges
   cursorY += titleBlockH + 28; // title
   cursorY += metaBoxH + 30; // host & date range meta box
@@ -203,7 +201,7 @@ export async function generateSharePosterDataUrl(
     cursorY += 12;
   }
   cursorY += 1 + 32; // divider + gap
-  cursorY += footerBoxH + 38; // footer card + bottom card padding
+  cursorY += footerBoxH + 40; // footer card + bottom card padding
 
   const cardH = cursorY - outerPad;
   const totalHeight = Math.ceil(outerPad + cardH + outerPad);
@@ -251,22 +249,15 @@ export async function generateSharePosterDataUrl(
   ctx.fill();
   ctx.restore();
 
-  // Clip inside card for top emerald accent bar & subtle grain
+  // Clip inside card for subtle grain
   ctx.save();
   drawRoundedRect(ctx, cardX, outerPad, cardW, cardH, 22);
   ctx.clip();
 
-  const accentGrad = ctx.createLinearGradient(cardX, outerPad, cardX + cardW, outerPad);
-  accentGrad.addColorStop(0, '#107A57');
-  accentGrad.addColorStop(1, '#0C6548');
-  ctx.fillStyle = accentGrad;
-  ctx.fillRect(cardX, outerPad, cardW, topAccentH);
-
-  // Very subtle paper grain across card too so the whole poster feels unified
   if (grain) {
     ctx.globalAlpha = 0.45;
     ctx.fillStyle = grain;
-    ctx.fillRect(cardX, outerPad + topAccentH, cardW, cardH - topAccentH);
+    ctx.fillRect(cardX, outerPad, cardW, cardH);
     ctx.globalAlpha = 1;
   }
   ctx.restore();
@@ -279,9 +270,9 @@ export async function generateSharePosterDataUrl(
 
   // 3. Draw content
   const contentX = cardX + innerPadX;
-  let y = outerPad + topAccentH + 38;
+  let y = outerPad + 40;
 
-  // 3a. Top badge row (Visibility pill + GMT+8)
+  // 3a. Top badge row (Visibility pill)
   ctx.font = `600 18px ${FONT_SANS}`;
   const pillTextW = ctx.measureText(params.visibilityLabel).width;
   const pillW = pillTextW + 30;
@@ -297,11 +288,6 @@ export async function generateSharePosterDataUrl(
   ctx.fillStyle = params.isPublic ? '#084D37' : '#78540D';
   ctx.textBaseline = 'middle';
   ctx.fillText(params.visibilityLabel, contentX + 15, y + pillH / 2 + 0.5);
-
-  ctx.font = `500 18px ${FONT_MONO}`;
-  ctx.fillStyle = '#5F746C';
-  const tzW = ctx.measureText(params.timezoneLabel).width;
-  ctx.fillText(params.timezoneLabel, contentX + contentW - tzW, y + pillH / 2 + 0.5);
 
   y += badgeRowH + 26;
 
@@ -325,19 +311,24 @@ export async function generateSharePosterDataUrl(
   ctx.stroke();
 
   const metaCol1X = contentX + 20;
-  const metaCol2X = contentX + Math.floor(contentW * 0.42);
+  const metaCol2X = contentX + Math.floor(contentW * 0.36);
+  const metaCol1MaxW = metaCol2X - metaCol1X - 24;
+  const metaCol2MaxW = contentX + contentW - 20 - metaCol2X;
   ctx.textBaseline = 'top';
 
   // Host column
-  ctx.font = `500 15px ${FONT_MONO}`;
+  ctx.font = `500 14px ${FONT_MONO}`;
   ctx.fillStyle = '#5F746C';
-  ctx.fillText(params.hostLabel.toUpperCase(), metaCol1X, y + 16);
+  ctx.fillText(params.hostLabel.toUpperCase(), metaCol1X, y + 17);
 
-  ctx.font = `600 21px ${FONT_SANS}`;
+  ctx.font = `600 20px ${FONT_SANS}`;
   ctx.fillStyle = '#172622';
-  const hostDisplay =
-    params.hostName.length > 16 ? params.hostName.slice(0, 15) + '…' : params.hostName;
-  ctx.fillText(hostDisplay, metaCol1X, y + 46);
+  let hostDisplay = params.hostName;
+  while (hostDisplay.length > 1 && ctx.measureText(hostDisplay).width > metaCol1MaxW) {
+    hostDisplay = hostDisplay.slice(0, -1);
+  }
+  if (hostDisplay !== params.hostName) hostDisplay = hostDisplay.slice(0, -1) + '…';
+  ctx.fillText(hostDisplay, metaCol1X, y + 47);
 
   // Vertical divider inside meta box
   ctx.beginPath();
@@ -347,14 +338,20 @@ export async function generateSharePosterDataUrl(
   ctx.lineWidth = 1;
   ctx.stroke();
 
-  // Date range column
-  ctx.font = `500 15px ${FONT_MONO}`;
+  // Date range column (slots count neatly on the label row, date range cleanly fitted on value row)
+  ctx.font = `500 14px ${FONT_MONO}`;
   ctx.fillStyle = '#5F746C';
-  ctx.fillText(params.dateRangeLabel.toUpperCase(), metaCol2X, y + 16);
+  const dateHeaderText = `${params.dateRangeLabel.toUpperCase()} · ${params.slotsSummary}`;
+  ctx.fillText(dateHeaderText, metaCol2X, y + 17, metaCol2MaxW);
 
-  ctx.font = `600 20px ${FONT_MONO}`;
+  let dateFontSize = 19;
+  ctx.font = `600 ${dateFontSize}px ${FONT_MONO}`;
+  while (dateFontSize > 14 && ctx.measureText(params.dateRange).width > metaCol2MaxW) {
+    dateFontSize -= 1;
+    ctx.font = `600 ${dateFontSize}px ${FONT_MONO}`;
+  }
   ctx.fillStyle = '#107A57';
-  ctx.fillText(`${params.dateRange}  ·  ${params.slotsSummary}`, metaCol2X, y + 47);
+  ctx.fillText(params.dateRange, metaCol2X, y + 48, metaCol2MaxW);
 
   y += metaBoxH + 30;
 

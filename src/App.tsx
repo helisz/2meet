@@ -50,7 +50,6 @@ const AppShell: React.FC = () => {
             </span>
             <span className="font-mono tabular-nums text-ink-muted">· {__APP_VERSION__}</span>
           </div>
-          <span className="font-mono">{t('app.timezone')}</span>
         </div>
       </footer>
     </div>

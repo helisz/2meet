@@ -224,10 +224,11 @@ const zhTW = {
     outlookHint: '若內容過長未完整帶入，請使用「複製文案」。',
     defaultSubject: '【會議時間協調】{{title}}',
     defaultBody:
-      '大家好，\n\n邀請大家參與「{{title}}」的時間協調：{{desc}}\n候選日期：{{dateRange}}\n時區：GMT+8\n\n請點擊連結選擇你方便的時段：\n{{url}}',
+      '大家好，\n\n邀請大家參與「{{title}}」的時間協調：{{desc}}\n候選日期：{{dateRange}}\n\n請點擊連結選擇你方便的時段：\n{{url}}',
     noDesc: '',
     posterHostLabel: '發起人',
     posterDatesLabel: '候選日期',
+    posterSlotsCount: '{{count}} 個時段',
     posterSlogan: '告別反覆溝通，輕鬆敲定會議時間',
     posterScanHint: '掃碼參與時間投票',
     posterHint: '適合在手機端傳送至群組聊天，也可長按圖片儲存',

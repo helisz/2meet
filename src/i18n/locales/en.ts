@@ -226,10 +226,11 @@ const en = {
     outlookHint: 'If content is truncated in your mail app, please use Copy text.',
     defaultSubject: '[Time Poll] {{title}}',
     defaultBody:
-      'Hi team,\n\nPlease help pick a time for "{{title}}".{{desc}}\nCandidate dates: {{dateRange}}\nTime zone: GMT+8\n\nVote here:\n{{url}}',
+      'Hi team,\n\nPlease help pick a time for "{{title}}".{{desc}}\nCandidate dates: {{dateRange}}\n\nVote here:\n{{url}}',
     noDesc: '',
     posterHostLabel: 'Host',
     posterDatesLabel: 'Candidate Dates',
+    posterSlotsCount: '{{count}} slots',
     posterSlogan: 'Find a meeting time without the back-and-forth',
     posterScanHint: 'Scan QR code to vote',
     posterHint: 'Ready to send in mobile chat apps — download or long-press to save',

@@ -22,7 +22,6 @@ import {
   ArrowLeft,
   CalendarPlus,
   Check,
-  Clock,
   Globe,
   Lock,
   MessageSquarePlus,
@@ -626,11 +625,6 @@ export const MeetingDetailPage: React.FC = () => {
                 {t('detail.hostBadge')}
               </Chip>
             )}
-
-            <span className="font-mono text-xs text-ink-muted inline-flex items-center gap-1">
-              <Clock className="w-3 h-3" />
-              GMT+8
-            </span>
           </div>
 
           {/* Desktop action: same row as badges */}

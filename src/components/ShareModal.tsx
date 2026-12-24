@@ -100,12 +100,11 @@ export const ShareModal: React.FC<ShareModalProps> = ({
       hostLabel: t('share.posterHostLabel'),
       dateRange,
       dateRangeLabel: t('share.posterDatesLabel'),
-      slotsSummary: t('browse.slotsCount', { count: slots.length }),
+      slotsSummary: t('share.posterSlotsCount', { count: slots.length }),
       shareUrl,
       appName: t('app.name'),
       slogan: t('share.posterSlogan'),
       scanHint: t('share.posterScanHint'),
-      timezoneLabel: 'GMT+8',
     })
       .then((dataUrl) => {
         if (!cancelled) {
