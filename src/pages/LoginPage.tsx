@@ -10,6 +10,7 @@ import { AppButton } from '../components/AppButton';
 import { ColorPicker } from '../components/ColorPicker';
 import { PinInput } from '../components/PinInput';
 import { UserIdentityCard } from '../components/UserHoverCard';
+import { VantaNetBackground } from '../components/VantaNetBackground';
 
 export const LoginPage: React.FC = () => {
   const { t } = useTranslation();
@@ -105,11 +106,13 @@ export const LoginPage: React.FC = () => {
     'bg-surface border border-line hover:border-line-strong focus-within:!border-emerald-500 rounded-[10px] h-11 shadow-none';
 
   return (
-    <div
-      className={`mx-auto px-4 py-10 sm:py-16 transition-all duration-200 ${
-        mode === 'register' ? 'max-w-3xl' : 'max-w-md'
-      }`}
-    >
+    <>
+      <VantaNetBackground />
+      <div
+        className={`mx-auto px-4 py-10 sm:py-16 transition-all duration-200 ${
+          mode === 'register' ? 'max-w-3xl' : 'max-w-md'
+        }`}
+      >
       <div className="warm-card p-6 sm:p-8 space-y-6">
         {/* Header */}
         <div className="space-y-1.5 text-center">
@@ -344,5 +347,6 @@ export const LoginPage: React.FC = () => {
         </form>
       </div>
     </div>
+    </>
   );
 };
