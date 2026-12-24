@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Button, Input, Tab, Tabs } from '@heroui/react';
 import { AlertCircle, Building2, KeyRound, User } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/AuthContext';
 import { AVATAR_COLOR_PRESETS } from '../lib/constants';
+import { BP_NORMAL } from '../lib/motion';
 import { ColorPicker } from '../components/ColorPicker';
 import { UserAvatar } from '../components/UserAvatar';
 
@@ -148,6 +150,14 @@ export const LoginPage: React.FC = () => {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6" autoComplete="off">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={mode}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={BP_NORMAL}
+            >
           {mode === 'login' ? (
             /* Single-column Sign In */
             <div className="space-y-5">
@@ -350,6 +360,8 @@ export const LoginPage: React.FC = () => {
               </div>
             </div>
           )}
+            </motion.div>
+          </AnimatePresence>
 
           {error && (
             <div className="text-sm text-signal bg-signal-50 border border-signal px-3.5 py-2.5 flex items-start gap-2">

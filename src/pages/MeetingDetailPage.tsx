@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Button,
   Chip,
@@ -7,7 +8,6 @@ import {
   ModalContent,
   ModalFooter,
   ModalHeader,
-  Progress,
   Skeleton,
   Tab,
   Tabs,
@@ -15,6 +15,7 @@ import {
   Tooltip,
   addToast,
 } from '@heroui/react';
+import { BP_BAR, BP_FAST, BP_NORMAL } from '../lib/motion';
 import {
   ArrowLeft,
   CalendarPlus,
@@ -669,10 +670,10 @@ export const MeetingDetailPage: React.FC = () => {
         <Tabs
           selectedKey={viewMode}
           onSelectionChange={(k) => setViewMode(k as 'vote' | 'results')}
-          radius="lg"
+          radius="none"
           classNames={{
-            tabList: 'bg-subtle p-1 border border-line/70',
-            cursor: 'bg-surface shadow-none rounded-none',
+            tabList: 'bg-subtle p-1 border border-ink',
+            cursor: 'bg-surface border border-ink/40 shadow-none rounded-none',
           }}
         >
           <Tab key="vote" title={t('detail.tabVote')} />
@@ -691,162 +692,180 @@ export const MeetingDetailPage: React.FC = () => {
       </div>
 
       {/* Slots grouped by date */}
-      <div className="space-y-4">
-        {groupedDates.map(({ date, isPast, slots }) => {
-          const formatted = formatDateWithWeekday(date, i18n.language);
-          const dayVoteCount = slots.reduce(
-            (sum, s) => sum + (votesBySlot.get(s.id)?.length || 0),
-            0
-          );
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={viewMode}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -4 }}
+          transition={BP_NORMAL}
+          className="space-y-4"
+        >
+          {groupedDates.map(({ date, isPast, slots }) => {
+            const formatted = formatDateWithWeekday(date, i18n.language);
+            const dayVoteCount = slots.reduce(
+              (sum, s) => sum + (votesBySlot.get(s.id)?.length || 0),
+              0
+            );
 
-          return (
-            <section
-              key={date}
-              className={`warm-card overflow-hidden ${isPast ? 'opacity-70 bg-subtle/40' : ''}`}
-            >
-              {/* Date header */}
-              <div className="px-5 py-3 bg-subtle/50 border-b border-line/70 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <span className="font-medium text-ink">{formatted.full}</span>
-                  {isPast && (
-                    <Chip
-                      size="sm"
-                      variant="flat"
-                      className="bg-line/70 text-ink-muted h-5 text-[11px] font-medium"
+            return (
+              <section
+                key={date}
+                className={`warm-card overflow-hidden ${isPast ? 'opacity-70 bg-subtle/40' : ''}`}
+              >
+                {/* Date header */}
+                <div className="px-5 py-3 bg-subtle/50 border-b border-line/70 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <span className="font-medium text-ink font-mono text-sm">{formatted.full}</span>
+                    {isPast && (
+                      <Chip
+                        size="sm"
+                        variant="flat"
+                        className="bg-line/15 text-ink-muted h-5 text-[11px] font-medium"
+                      >
+                        {t('detail.pastBadge')}
+                      </Chip>
+                    )}
+                  </div>
+
+                  {isHost && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setConfirmState({
+                          type: 'day',
+                          date,
+                          slotCount: slots.length,
+                          voteCount: dayVoteCount,
+                        })
+                      }
+                      className="text-xs text-ink-muted hover:text-danger inline-flex items-center gap-1 px-2 py-1 rounded-none hover:bg-danger/10 transition-colors"
                     >
-                      {t('detail.pastBadge')}
-                    </Chip>
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span className="hidden sm:inline">{t('detail.deleteDayBtn')}</span>
+                    </button>
                   )}
                 </div>
 
-                {isHost && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setConfirmState({
-                        type: 'day',
-                        date,
-                        slotCount: slots.length,
-                        voteCount: dayVoteCount,
-                      })
-                    }
-                    className="text-xs text-ink-muted hover:text-danger inline-flex items-center gap-1 px-2 py-1 rounded-none hover:bg-danger/10 transition-colors"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">{t('detail.deleteDayBtn')}</span>
-                  </button>
-                )}
-              </div>
+                {/* Slots */}
+                <div className="divide-y divide-line/20">
+                  {slots.map((slot) => {
+                    const slotVotes = votesBySlot.get(slot.id) || [];
+                    const isMine = Boolean(user && slotVotes.some((v) => v.user_id === user.id));
+                    const pct =
+                      totalParticipants > 0
+                        ? Math.round((slotVotes.length / totalParticipants) * 100)
+                        : 0;
 
-              {/* Slots */}
-              <div className="divide-y divide-line/60">
-                {slots.map((slot) => {
-                  const slotVotes = votesBySlot.get(slot.id) || [];
-                  const isMine = Boolean(user && slotVotes.some((v) => v.user_id === user.id));
-                  const pct =
-                    totalParticipants > 0
-                      ? Math.round((slotVotes.length / totalParticipants) * 100)
-                      : 0;
+                    const visibleVoters = slotVotes.slice(0, 5);
+                    const hiddenVoters = slotVotes.slice(5);
 
-                  const visibleVoters = slotVotes.slice(0, 5);
-                  const hiddenVoters = slotVotes.slice(5);
-
-                  if (viewMode === 'results') {
-                    return (
-                      <div key={slot.id} className="p-4 sm:px-5 space-y-2.5">
-                        <div className="flex items-center justify-between gap-3">
-                          <div className="flex items-center gap-2.5">
-                            <span className="font-medium text-ink tabular-nums">
-                              {slot.start_time} – {slot.end_time}
-                            </span>
-                            {isMine && (
-                              <Chip
-                                size="sm"
-                                className="bg-mint-soft text-emerald-600 h-5 text-[11px]"
-                              >
-                                {t('detail.selectedYou')}
-                              </Chip>
-                            )}
-                          </div>
-                          <span className="text-sm font-medium text-ink-secondary tabular-nums">
-                            {slotVotes.length === 0
-                              ? t('detail.noVotes')
-                              : `${t('detail.votesCount', { count: slotVotes.length })} (${pct}%)`}
-                          </span>
-                        </div>
-
-                        <Progress
-                          value={pct}
-                          size="sm"
-                          color={slotVotes.length > 0 ? 'primary' : 'default'}
-                          aria-label="Vote progress"
-                          classNames={{
-                            track: 'bg-subtle',
-                          }}
-                        />
-
-                        {slotVotes.length > 0 && (
-                          <div className="flex flex-wrap gap-1.5 pt-0.5">
-                            {slotVotes.map((v) => (
-                              <span
-                                key={v.id}
-                                className="inline-flex items-center gap-1.5 text-xs bg-subtle border border-line/80 px-2 py-0.5 rounded-full text-ink-secondary"
-                              >
-                                <span
-                                  className="w-2 h-2 rounded-full"
-                                  style={{ backgroundColor: v.user.avatar_color }}
-                                />
-                                {v.user.display_name}
+                    if (viewMode === 'results') {
+                      return (
+                        <div key={slot.id} className="p-4 sm:px-5 space-y-2.5">
+                          <div className="flex items-center justify-between gap-3">
+                            <div className="flex items-center gap-2.5">
+                              <span className="font-mono font-medium text-ink tabular-nums">
+                                {slot.start_time} – {slot.end_time}
                               </span>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  }
-
-                  // Vote View
-                  return (
-                    <div
-                      key={slot.id}
-                      className="flex items-center justify-between gap-3 p-3.5 sm:px-5 hover:bg-subtle/30 transition-colors"
-                    >
-                      <button
-                        type="button"
-                        disabled={isPast}
-                        onClick={() => handleToggleVote(slot)}
-                        className={`flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-left rounded-none p-2 -m-2 transition-all ${
-                          isPast
-                            ? 'cursor-not-allowed'
-                            : 'cursor-pointer active:scale-[0.99]'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3">
-                          <span
-                            className={`w-6 h-6 rounded-none border flex items-center justify-center shrink-0 transition-all ${
-                              isMine
-                                ? 'bg-emerald-500 border-emerald-500 text-white shadow-none'
-                                : isPast
-                                  ? 'bg-subtle border-line text-transparent'
-                                  : 'bg-surface border-line-strong text-transparent hover:border-emerald-400'
-                            }`}
-                          >
-                            <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-                          </span>
-
-                          <div>
-                            <div className="font-medium text-ink tabular-nums">
-                              {slot.start_time} – {slot.end_time}
+                              {isMine && (
+                                <Chip
+                                  size="sm"
+                                  className="bg-mint-soft text-emerald-600 h-5 text-[11px] border border-emerald-500/30"
+                                >
+                                  {t('detail.selectedYou')}
+                                </Chip>
+                              )}
                             </div>
-                            <div className="text-[11px] text-ink-muted">
-                              {isPast
-                                ? t('detail.pastBadge')
-                                : isMine
-                                  ? t('detail.selectedYou')
-                                  : t('detail.clickToVote')}
-                            </div>
+                            <span className="font-mono text-xs sm:text-sm font-medium text-ink-secondary tabular-nums">
+                              {slotVotes.length === 0
+                                ? t('detail.noVotes')
+                                : `${t('detail.votesCount', { count: slotVotes.length })} (${pct}%)`}
+                            </span>
                           </div>
+
+                          {/* Crisp blueprint animated progress bar */}
+                          <div className="w-full h-2.5 bg-subtle border border-ink/40 overflow-hidden">
+                            <motion.div
+                              initial={{ scaleX: 0 }}
+                              animate={{ scaleX: pct / 100 }}
+                              transition={BP_BAR}
+                              className={`h-full origin-left ${
+                                slotVotes.length > 0 ? 'bg-emerald-500' : 'bg-transparent'
+                              }`}
+                            />
+                          </div>
+
+                          {slotVotes.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5 pt-0.5">
+                              {slotVotes.map((v) => (
+                                <span
+                                  key={v.id}
+                                  className="inline-flex items-center gap-1.5 text-xs bg-subtle border border-ink/30 px-2 py-0.5 rounded-none text-ink-secondary"
+                                >
+                                  <span
+                                    className="w-2 h-2 rounded-full"
+                                    style={{ backgroundColor: v.user.avatar_color }}
+                                  />
+                                  {v.user.display_name}
+                                </span>
+                              ))}
+                            </div>
+                          )}
                         </div>
+                      );
+                    }
+
+                    // Vote View
+                    return (
+                      <div
+                        key={slot.id}
+                        className="flex items-center justify-between gap-3 p-3.5 sm:px-5 hover:bg-subtle/40 transition-colors"
+                      >
+                        <button
+                          type="button"
+                          disabled={isPast}
+                          onClick={() => handleToggleVote(slot)}
+                          className={`flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-left rounded-none p-2 -m-2 transition-colors ${
+                            isPast
+                              ? 'cursor-not-allowed'
+                              : 'cursor-pointer active:translate-y-px'
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <motion.span
+                              animate={isMine ? { scale: [1, 0.86, 1.08, 1] } : { scale: 1 }}
+                              transition={BP_FAST}
+                              className={`w-6 h-6 rounded-none border flex items-center justify-center shrink-0 transition-colors duration-150 ${
+                                isMine
+                                  ? 'bg-emerald-500 border-ink text-canvas'
+                                  : isPast
+                                    ? 'bg-subtle border-ink/30 text-transparent'
+                                    : 'bg-surface border-ink text-transparent hover:border-emerald-500 hover:bg-mint-soft/50'
+                              }`}
+                            >
+                              <motion.span
+                                initial={false}
+                                animate={{ scale: isMine ? 1 : 0.3, opacity: isMine ? 1 : 0 }}
+                                transition={BP_FAST}
+                              >
+                                <Check className="w-3.5 h-3.5 stroke-[2.6]" />
+                              </motion.span>
+                            </motion.span>
+
+                            <div>
+                              <div className="font-mono font-medium text-ink tabular-nums">
+                                {slot.start_time} – {slot.end_time}
+                              </div>
+                              <div className="text-[11px] text-ink-muted">
+                                {isPast
+                                  ? t('detail.pastBadge')
+                                  : isMine
+                                    ? t('detail.selectedYou')
+                                    : t('detail.clickToVote')}
+                              </div>
+                            </div>
+                          </div>
 
                         {/* Avatar stack */}
                         <div className="flex items-center gap-2 pl-9 sm:pl-0">
@@ -911,7 +930,8 @@ export const MeetingDetailPage: React.FC = () => {
             </section>
           );
         })}
-      </div>
+        </motion.div>
+      </AnimatePresence>
 
       {/* Time Suggestions Section */}
       <section className="warm-card p-6 space-y-5">
