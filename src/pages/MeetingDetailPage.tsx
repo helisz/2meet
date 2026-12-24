@@ -15,7 +15,8 @@ import {
   Tooltip,
   addToast,
 } from '@heroui/react';
-import { BP_BAR, BP_FAST, BP_NORMAL } from '../lib/motion';
+import { BP_FAST, BP_NORMAL } from '../lib/motion';
+import { ResultsPanel } from '../components/ResultsPanel';
 import {
   ArrowLeft,
   CalendarPlus,
@@ -691,10 +692,25 @@ export const MeetingDetailPage: React.FC = () => {
         )}
       </div>
 
-      {/* Slots grouped by date */}
+      {/* Slots view: Vote vs Results */}
       <AnimatePresence mode="wait">
+        {viewMode === 'results' ? (
+          <motion.div
+            key="results"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={BP_NORMAL}
+          >
+            <ResultsPanel
+              slots={detail.slots}
+              votes={detail.votes}
+              currentUserId={user?.id}
+            />
+          </motion.div>
+        ) : (
         <motion.div
-          key={viewMode}
+          key="vote"
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -4 }}
@@ -752,69 +768,8 @@ export const MeetingDetailPage: React.FC = () => {
                   {slots.map((slot) => {
                     const slotVotes = votesBySlot.get(slot.id) || [];
                     const isMine = Boolean(user && slotVotes.some((v) => v.user_id === user.id));
-                    const pct =
-                      totalParticipants > 0
-                        ? Math.round((slotVotes.length / totalParticipants) * 100)
-                        : 0;
-
                     const visibleVoters = slotVotes.slice(0, 5);
                     const hiddenVoters = slotVotes.slice(5);
-
-                    if (viewMode === 'results') {
-                      return (
-                        <div key={slot.id} className="p-4 sm:px-5 space-y-2.5">
-                          <div className="flex items-center justify-between gap-3">
-                            <div className="flex items-center gap-2.5">
-                              <span className="font-mono font-medium text-ink tabular-nums">
-                                {slot.start_time} – {slot.end_time}
-                              </span>
-                              {isMine && (
-                                <Chip
-                                  size="sm"
-                                  className="bg-mint-soft text-emerald-600 h-5 text-[11px] border border-emerald-500/30"
-                                >
-                                  {t('detail.selectedYou')}
-                                </Chip>
-                              )}
-                            </div>
-                            <span className="font-mono text-xs sm:text-sm font-medium text-ink-secondary tabular-nums">
-                              {slotVotes.length === 0
-                                ? t('detail.noVotes')
-                                : `${t('detail.votesCount', { count: slotVotes.length })} (${pct}%)`}
-                            </span>
-                          </div>
-
-                          {/* Crisp blueprint animated progress bar */}
-                          <div className="w-full h-2.5 bg-subtle border border-ink/40 overflow-hidden">
-                            <motion.div
-                              initial={{ scaleX: 0 }}
-                              animate={{ scaleX: pct / 100 }}
-                              transition={BP_BAR}
-                              className={`h-full origin-left ${
-                                slotVotes.length > 0 ? 'bg-emerald-500' : 'bg-transparent'
-                              }`}
-                            />
-                          </div>
-
-                          {slotVotes.length > 0 && (
-                            <div className="flex flex-wrap gap-1.5 pt-0.5">
-                              {slotVotes.map((v) => (
-                                <span
-                                  key={v.id}
-                                  className="inline-flex items-center gap-1.5 text-xs bg-subtle border border-ink/30 px-2 py-0.5 rounded-none text-ink-secondary"
-                                >
-                                  <span
-                                    className="w-2 h-2 rounded-full"
-                                    style={{ backgroundColor: v.user.avatar_color }}
-                                  />
-                                  {v.user.display_name}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      );
-                    }
 
                     // Vote View
                     return (
@@ -931,6 +886,7 @@ export const MeetingDetailPage: React.FC = () => {
           );
         })}
         </motion.div>
+        )}
       </AnimatePresence>
 
       {/* Time Suggestions Section */}
