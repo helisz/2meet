@@ -1,0 +1,328 @@
+import React, { useEffect, useState } from 'react';
+import { Button, Input, Switch, Textarea, addToast } from '@heroui/react';
+import { ArrowLeft, ArrowRight, Check, Globe, Lock } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { useAuth } from '../contexts/AuthContext';
+import { rpcCreateMeeting } from '../lib/api';
+import { timeToMinutes } from '../lib/date';
+import type { SlotInput, Visibility } from '../types';
+import { MultiCalendar } from '../components/MultiCalendar';
+import {
+  SlotConfigurator,
+  createDraftRange,
+  type TimeRangeDraft,
+} from '../components/SlotConfigurator';
+
+export const CreateMeetingPage: React.FC = () => {
+  const { t } = useTranslation();
+  const { user, token, initializing } = useAuth();
+  const navigate = useNavigate();
+
+  const [step, setStep] = useState<1 | 2>(1);
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [visibility, setVisibility] = useState<Visibility>('public');
+  const [selectedDates, setSelectedDates] = useState<string[]>([]);
+  const [autoVoteCreator, setAutoVoteCreator] = useState(true);
+
+  const [granularity, setGranularity] = useState<15 | 30>(30);
+  const [slotsByDate, setSlotsByDate] = useState<Record<string, TimeRangeDraft[]>>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!initializing && !user) {
+      navigate('/login?redirect=/create', { replace: true });
+    }
+  }, [user, initializing, navigate]);
+
+  // Keep slotsByDate synced with selectedDates (adding default slot for newly selected dates)
+  const handleDatesChange = (dates: string[]) => {
+    setSelectedDates(dates);
+    setSlotsByDate((prev) => {
+      const next: Record<string, TimeRangeDraft[]> = {};
+      for (const d of dates) {
+        next[d] = prev[d]?.length ? prev[d] : [createDraftRange('14:00', '16:00')];
+      }
+      return next;
+    });
+  };
+
+  const handleNextStep = () => {
+    setError(null);
+    if (!title.trim()) {
+      setError(t('create.errors.titleRequired'));
+      return;
+    }
+    if (selectedDates.length === 0) {
+      setError(t('create.errors.datesRequired'));
+      return;
+    }
+    setStep(2);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSubmit = async () => {
+    setError(null);
+    if (!token) {
+      navigate('/login?redirect=/create');
+      return;
+    }
+
+    const flatSlots: SlotInput[] = [];
+    for (const date of selectedDates) {
+      const ranges = slotsByDate[date] || [];
+      if (ranges.length === 0) {
+        setError(t('create.errors.slotsRequired'));
+        return;
+      }
+      for (const r of ranges) {
+        if (timeToMinutes(r.end_time) <= timeToMinutes(r.start_time)) {
+          setError(t('create.errors.invalidRange'));
+          return;
+        }
+        flatSlots.push({
+          date,
+          start_time: r.start_time,
+          end_time: r.end_time,
+        });
+      }
+    }
+
+    setSubmitting(true);
+    const res = await rpcCreateMeeting(token, {
+      title: title.trim(),
+      description: description.trim(),
+      visibility,
+      granularity_minutes: granularity,
+      slots: flatSlots,
+      auto_vote_creator: autoVoteCreator,
+    });
+    setSubmitting(false);
+
+    if (res.ok && res.data?.meeting_id) {
+      addToast({ title: t('app.name') + ' ✓', color: 'success' });
+      navigate(`/meetings/${res.data.meeting_id}`);
+    } else {
+      setError(t(`errors.${res.error || 'GENERIC'}`, t('errors.GENERIC')));
+    }
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+      {/* Page Title & Step Indicator */}
+      <div className="space-y-4">
+        <h1 className="font-display text-3xl font-medium text-ink">{t('create.title')}</h1>
+
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            <span
+              className={`w-7 h-7 rounded-full text-xs font-semibold flex items-center justify-center transition-colors ${
+                step === 1
+                  ? 'bg-terracotta-500 text-white'
+                  : 'bg-sage-500 text-white'
+              }`}
+            >
+              {step > 1 ? <Check className="w-3.5 h-3.5" /> : '1'}
+            </span>
+            <span className={`text-sm font-medium ${step === 1 ? 'text-ink' : 'text-ink-muted'}`}>
+              {t('create.step1Label')}
+            </span>
+          </div>
+
+          <div className="h-px w-8 bg-line-strong" />
+
+          <div className="flex items-center gap-2">
+            <span
+              className={`w-7 h-7 rounded-full text-xs font-semibold flex items-center justify-center transition-colors ${
+                step === 2
+                  ? 'bg-terracotta-500 text-white'
+                  : 'bg-subtle text-ink-muted border border-line'
+              }`}
+            >
+              2
+            </span>
+            <span className={`text-sm font-medium ${step === 2 ? 'text-ink' : 'text-ink-muted'}`}>
+              {t('create.step2Label')}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {step === 1 ? (
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          {/* Left: Form fields */}
+          <div className="lg:col-span-3 warm-card p-6 space-y-5">
+            <div className="space-y-1">
+              <Input
+                label={t('create.meetingTitle')}
+                placeholder={t('create.meetingTitlePlaceholder')}
+                value={title}
+                onValueChange={setTitle}
+                maxLength={200}
+                isRequired
+                variant="bordered"
+                classNames={{
+                  inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-xl',
+                }}
+              />
+              <div className="text-right text-[11px] text-ink-muted">
+                {title.length} / 200
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <Textarea
+                label={t('create.meetingDesc')}
+                placeholder={t('create.meetingDescPlaceholder')}
+                value={description}
+                onValueChange={setDescription}
+                maxLength={1000}
+                minRows={3}
+                variant="bordered"
+                classNames={{
+                  inputWrapper: 'bg-surface border-line hover:border-line-strong rounded-xl',
+                }}
+              />
+              <div className="text-right text-[11px] text-ink-muted">
+                {description.length} / 1000
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-ink-secondary">
+                {t('create.visibility')}
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {(
+                  [
+                    {
+                      value: 'public' as const,
+                      title: t('create.publicTitle'),
+                      desc: t('create.publicDesc'),
+                      icon: Globe,
+                    },
+                    {
+                      value: 'private' as const,
+                      title: t('create.privateTitle'),
+                      desc: t('create.privateDesc'),
+                      icon: Lock,
+                    },
+                  ]
+                ).map((opt) => {
+                  const Icon = opt.icon;
+                  const active = visibility === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => setVisibility(opt.value)}
+                      className={`text-left p-3.5 rounded-xl border transition-all ${
+                        active
+                          ? 'bg-terracotta-50/70 border-terracotta-400 ring-1 ring-terracotta-300'
+                          : 'bg-surface border-line hover:border-line-strong'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 font-medium text-sm text-ink">
+                        <Icon
+                          className={`w-4 h-4 ${active ? 'text-terracotta-600' : 'text-ink-muted'}`}
+                        />
+                        {opt.title}
+                      </div>
+                      <p className="text-xs text-ink-muted mt-1 leading-relaxed">{opt.desc}</p>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="pt-2 border-t border-line/70">
+              <Switch
+                isSelected={autoVoteCreator}
+                onValueChange={setAutoVoteCreator}
+                size="sm"
+                color="primary"
+              >
+                <span className="text-sm text-ink-secondary">
+                  {t('create.autoVoteCreator')}
+                </span>
+              </Switch>
+            </div>
+          </div>
+
+          {/* Right: Calendar */}
+          <div className="lg:col-span-2 space-y-3">
+            <div className="flex items-center justify-between">
+              <label className="text-sm font-medium text-ink">{t('create.selectDates')}</label>
+              <span className="text-xs font-medium text-terracotta-600 bg-terracotta-50 px-2 py-0.5 rounded-md">
+                {t('create.selectedDatesCount', { count: selectedDates.length })}
+              </span>
+            </div>
+            <MultiCalendar selectedDates={selectedDates} onChange={handleDatesChange} />
+            <p className="text-xs text-ink-muted">{t('create.selectDatesHint')}</p>
+          </div>
+        </div>
+      ) : (
+        <SlotConfigurator
+          dates={selectedDates}
+          slotsByDate={slotsByDate}
+          granularity={granularity}
+          onGranularityChange={setGranularity}
+          onChangeSlotsByDate={setSlotsByDate}
+        />
+      )}
+
+      {error && (
+        <div className="text-sm text-danger bg-danger/10 border border-danger/20 px-4 py-3 rounded-xl">
+          {error}
+        </div>
+      )}
+
+      {/* Footer nav */}
+      <div className="flex items-center justify-between pt-4 border-t border-line">
+        {step === 1 ? (
+          <Button
+            variant="flat"
+            onPress={() => navigate('/')}
+            className="rounded-xl"
+          >
+            {t('detail.cancel')}
+          </Button>
+        ) : (
+          <Button
+            variant="flat"
+            onPress={() => {
+              setError(null);
+              setStep(1);
+            }}
+            startContent={<ArrowLeft className="w-4 h-4" />}
+            className="rounded-xl"
+          >
+            {t('create.prevStep')}
+          </Button>
+        )}
+
+        {step === 1 ? (
+          <Button
+            color="primary"
+            onPress={handleNextStep}
+            endContent={<ArrowRight className="w-4 h-4" />}
+            className="rounded-xl font-medium px-6"
+          >
+            {t('create.nextStep')}
+          </Button>
+        ) : (
+          <Button
+            color="primary"
+            isLoading={submitting}
+            onPress={handleSubmit}
+            className="rounded-xl font-medium px-6"
+          >
+            {submitting ? t('create.submitting') : t('create.submit')}
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+};

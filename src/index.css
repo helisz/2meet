@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #faf9f5;
+    color: #1f1e1d;
+    font-family: "Inter", "Noto Sans TC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #faf9f5;
+    background-image: radial-gradient(circle at 12% 8%, rgba(217, 119, 87, 0.055), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(95, 122, 97, 0.045), transparent 34%);
+    background-attachment: fixed;
+    color: #1f1e1d;
+  }
+
+  h1, h2, .font-display {
+    font-family: "Newsreader", "Noto Serif TC", "Noto Serif SC", Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Warm subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3f1ea;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d5cfc2;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b5afa2;
+}
+
+@layer utilities {
+  .warm-card {
+    @apply bg-surface border border-line rounded-2xl shadow-card transition-all duration-200;
+  }
+
+  .warm-card-interactive {
+    @apply warm-card hover:border-line-strong hover:shadow-hover;
+  }
+}
