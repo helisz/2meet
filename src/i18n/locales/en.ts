@@ -213,7 +213,9 @@ const en = {
     notFoundDesc: 'It may have been deleted by the host or the link is incorrect.',
   },
   share: {
-    title: 'Share meeting & Outlook invite',
+    title: 'Share',
+    tabLink: 'Link & Email',
+    tabPoster: 'Mobile Poster',
     linkLabel: 'Meeting link',
     copyLink: 'Copy link',
     linkCopied: 'Link copied',
@@ -226,6 +228,16 @@ const en = {
     defaultBody:
       'Hi team,\n\nPlease help pick a time for "{{title}}".{{desc}}\nCandidate dates: {{dateRange}}\nTime zone: GMT+8\n\nVote here:\n{{url}}',
     noDesc: '',
+    posterHostLabel: 'Host',
+    posterDatesLabel: 'Candidate Dates',
+    posterSlogan: 'Find a meeting time without the back-and-forth',
+    posterScanHint: 'Scan QR code to vote',
+    posterHint: 'Ready to send in mobile chat apps — download or long-press to save',
+    downloadPoster: 'Download PNG',
+    copyPoster: 'Copy image',
+    posterDownloaded: 'Poster download started',
+    posterCopied: 'Poster copied to clipboard',
+    posterCopyUnsupported: 'Image copy is not supported in this browser — please download instead',
   },
   suggestions: {
     title: 'Time suggestions',

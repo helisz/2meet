@@ -24,7 +24,6 @@ import {
   Check,
   Clock,
   Globe,
-  Info,
   Lock,
   MessageSquarePlus,
   Plus,
@@ -575,7 +574,7 @@ export const MeetingDetailPage: React.FC = () => {
   const { meeting } = detail;
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div className="max-w-5xl min-[1600px]:max-w-[1600px] mx-auto px-4 sm:px-6 py-8 space-y-6">
       {/* Back link */}
       <Link
         to="/browse"
@@ -585,9 +584,11 @@ export const MeetingDetailPage: React.FC = () => {
         {t('detail.backToBrowse')}
       </Link>
 
+      {/* Responsive layout: single column <1600px; 2/3 left (detail + suggestions) & 1/3 right (vote/results) >=1600px */}
+      <div className="flex flex-col gap-6 min-[1600px]:grid min-[1600px]:grid-cols-3 min-[1600px]:grid-rows-[auto_1fr] min-[1600px]:gap-6 min-[1600px]:items-start">
       {/* Meeting header card */}
-      <section className="warm-card p-5 sm:p-6 space-y-4">
-        {/* Top row: Badges (left) + Refresh & Share actions (right) on the exact same row */}
+      <section className="warm-card p-5 sm:p-6 space-y-4 min-[1600px]:col-span-2 min-[1600px]:col-start-1 min-[1600px]:row-start-1">
+        {/* Top row: Badges (left) + Share action (right) on the exact same row */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <Chip
@@ -627,18 +628,8 @@ export const MeetingDetailPage: React.FC = () => {
             </span>
           </div>
 
-          {/* Desktop actions: same row as badges */}
+          {/* Desktop action: same row as badges */}
           <div className="hidden sm:flex flex-wrap items-center gap-2 shrink-0">
-            <AppButton
-              intent="secondary"
-              size="sm"
-              isLoading={refreshing}
-              onPress={() => loadDetail(true)}
-              startContent={!refreshing && <RefreshCw className="w-3.5 h-3.5" />}
-            >
-              {refreshing ? t('detail.refreshing') : t('detail.refreshBtn')}
-            </AppButton>
-
             <AppButton
               intent="primary"
               size="sm"
@@ -663,25 +654,14 @@ export const MeetingDetailPage: React.FC = () => {
           )}
         </div>
 
-        {/* Mobile actions: placed at bottom of meeting body */}
+        {/* Mobile action: placed at bottom of meeting body */}
         <div className="flex sm:hidden items-center gap-2 pt-1">
-          <AppButton
-            intent="secondary"
-            size="sm"
-            isLoading={refreshing}
-            onPress={() => loadDetail(true)}
-            startContent={!refreshing && <RefreshCw className="w-3.5 h-3.5" />}
-            className="flex-1"
-          >
-            {refreshing ? t('detail.refreshing') : t('detail.refreshBtn')}
-          </AppButton>
-
           <AppButton
             intent="primary"
             size="sm"
             onPress={() => setShareOpen(true)}
             startContent={<Share2 className="w-3.5 h-3.5" />}
-            className="flex-1"
+            className="w-full"
           >
             {t('detail.shareBtn')}
           </AppButton>
@@ -742,27 +722,10 @@ export const MeetingDetailPage: React.FC = () => {
         )}
       </section>
 
-      {/* Private meeting manual refresh reminder */}
-      {meeting.visibility === 'private' && (
-        <div className="flex items-center justify-between gap-3 bg-mustard-50 border border-mustard-600/35 text-mustard-700 px-4 py-2.5 rounded-[10px] text-xs sm:text-sm">
-          <div className="flex items-center gap-2">
-            <Info className="w-4 h-4 shrink-0" />
-            <span>{t('detail.privateRefreshNotice')}</span>
-          </div>
-          <AppButton
-            intent="secondary"
-            size="sm"
-            isLoading={refreshing}
-            onPress={() => loadDetail(true)}
-            className="shrink-0"
-          >
-            {t('detail.refreshBtn')}
-          </AppButton>
-        </div>
-      )}
-
-      {/* Mode toggle (Vote / Results) */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      {/* Vote / Results column (right 1/3 on >=1600px) */}
+      <div className="space-y-4 min-[1600px]:col-span-1 min-[1600px]:col-start-3 min-[1600px]:row-start-1 min-[1600px]:row-span-2 min-w-0">
+      {/* Mode toggle (Vote / Results) + Primary Refresh button on the same row */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <Tabs
           selectedKey={viewMode}
           onSelectionChange={(k) => setViewMode(k as 'vote' | 'results')}
@@ -776,15 +739,16 @@ export const MeetingDetailPage: React.FC = () => {
           <Tab key="results" title={t('detail.tabResults')} />
         </Tabs>
 
-        {!user && meeting.visibility === 'public' && (
-          <button
-            type="button"
-            onClick={handleLoginRedirect}
-            className="text-xs text-emerald-600 hover:underline text-left sm:text-right font-medium"
-          >
-            {t('detail.loginToVote')} →
-          </button>
-        )}
+        <AppButton
+          intent="primary"
+          size="sm"
+          isLoading={refreshing}
+          onPress={() => loadDetail(true)}
+          startContent={!refreshing && <RefreshCw className="w-3.5 h-3.5" />}
+          className="shrink-0"
+        >
+          {refreshing ? t('detail.refreshing') : t('detail.refreshBtn')}
+        </AppButton>
       </div>
 
       {/* Slots view: Vote vs Results */}
@@ -984,9 +948,10 @@ export const MeetingDetailPage: React.FC = () => {
         </motion.div>
         )}
       </AnimatePresence>
+      </div>
 
-      {/* Time Suggestions Section */}
-      <section className="warm-card p-6 space-y-5">
+      {/* Time Suggestions Section (left 2/3 below meeting detail on >=1600px) */}
+      <section className="warm-card p-6 space-y-5 min-[1600px]:col-span-2 min-[1600px]:col-start-1 min-[1600px]:row-start-2">
         <div className="space-y-1">
           <h2 className="font-display text-2xl font-bold text-ink flex items-center gap-2">
             <MessageSquarePlus className="w-5 h-5 text-emerald-500" />
@@ -1109,6 +1074,7 @@ export const MeetingDetailPage: React.FC = () => {
           </div>
         )}
       </section>
+      </div>
 
       {/* Share Modal */}
       <ShareModal

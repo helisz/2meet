@@ -302,7 +302,7 @@ export const ResultsPanel: React.FC<ResultsPanelProps> = ({
             <span>{t('detail.results.topPicksTitle')}</span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-line">
+          <div className="grid grid-cols-1 sm:grid-cols-3 min-[1600px]:grid-cols-1 divide-y sm:divide-y-0 sm:divide-x min-[1600px]:divide-y min-[1600px]:divide-x-0 divide-line">
             {topPicks.map((slot, idx) => {
               const slotVotes = votesBySlot.get(slot.id) || [];
               const pct =

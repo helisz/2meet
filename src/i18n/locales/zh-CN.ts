@@ -211,7 +211,9 @@ const zhCN = {
     notFoundDesc: '会议可能已被主持人删除，或链接有误。',
   },
   share: {
-    title: '分享会议与 Outlook 邀约',
+    title: '分享',
+    tabLink: '链接与邮件',
+    tabPoster: '分享长图',
     linkLabel: '会议链接',
     copyLink: '复制链接',
     linkCopied: '会议链接已复制',
@@ -224,6 +226,16 @@ const zhCN = {
     defaultBody:
       '大家好，\n\n邀请大家参与「{{title}}」的时间协调：{{desc}}\n候选日期：{{dateRange}}\n时区：GMT+8\n\n请点击链接选择你方便的时段：\n{{url}}',
     noDesc: '',
+    posterHostLabel: '发起人',
+    posterDatesLabel: '候选日期',
+    posterSlogan: '告别反复沟通，轻松敲定会议时间',
+    posterScanHint: '扫码参与时间投票',
+    posterHint: '适合在手机端发送至微信 / 群聊，也可长按图片保存',
+    downloadPoster: '下载长图 (PNG)',
+    copyPoster: '复制图片',
+    posterDownloaded: '分享长图已开始下载',
+    posterCopied: '分享长图已复制到剪贴板',
+    posterCopyUnsupported: '当前浏览器不支持复制图片，请点击下载或长按保存',
   },
   suggestions: {
     title: '时间建议',

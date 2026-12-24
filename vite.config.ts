@@ -18,9 +18,9 @@ function buildVersionHK(): string {
   return `${get('year')}${get('month')}${get('day')}${get('hour')}${get('minute')}`;
 }
 
-// Use relative base so GitHub Pages works under /<repo>/ or a custom domain seamlessly.
+// Use /2meet/ base for GitHub Pages BrowserRouter (override via VITE_BASE_PATH for custom root domains)
 export default defineConfig({
-  base: './',
+  base: process.env.VITE_BASE_PATH || '/2meet/',
   plugins: [react()],
   define: {
     __APP_VERSION__: JSON.stringify(buildVersionHK()),

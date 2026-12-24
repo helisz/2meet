@@ -211,7 +211,9 @@ const zhTW = {
     notFoundDesc: '會議可能已被主持人刪除，或連結有誤。',
   },
   share: {
-    title: '分享會議與 Outlook 邀約',
+    title: '分享',
+    tabLink: '連結與郵件',
+    tabPoster: '分享長圖',
     linkLabel: '會議連結',
     copyLink: '複製連結',
     linkCopied: '會議連結已複製',
@@ -224,6 +226,16 @@ const zhTW = {
     defaultBody:
       '大家好，\n\n邀請大家參與「{{title}}」的時間協調：{{desc}}\n候選日期：{{dateRange}}\n時區：GMT+8\n\n請點擊連結選擇你方便的時段：\n{{url}}',
     noDesc: '',
+    posterHostLabel: '發起人',
+    posterDatesLabel: '候選日期',
+    posterSlogan: '告別反覆溝通，輕鬆敲定會議時間',
+    posterScanHint: '掃碼參與時間投票',
+    posterHint: '適合在手機端傳送至群組聊天，也可長按圖片儲存',
+    downloadPoster: '下載長圖 (PNG)',
+    copyPoster: '複製圖片',
+    posterDownloaded: '分享長圖已開始下載',
+    posterCopied: '分享長圖已複製到剪貼簿',
+    posterCopyUnsupported: '目前瀏覽器不支援複製圖片，請點擊下載或長按儲存',
   },
   suggestions: {
     title: '時間建議',
